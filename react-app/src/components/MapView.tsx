@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   MapContainer,
-  TileLayer,
   Marker,
   Tooltip,
   GeoJSON,
   useMap,
 } from 'react-leaflet';
+import BaseMapLayers from '../vendor/basemaps/BaseMapLayers';
+import type { BaseMapId, TileSpec } from '../vendor/basemaps/basemaps';
 import L from 'leaflet';
 import type { FeatureCollection } from 'geojson';
 import type { Institution } from '../types';
@@ -18,6 +19,15 @@ import {
   type BoundaryLayerId,
 } from '../data/boundaries';
 
+// Streets stays the OpenStreetMap tiles the app has always used; the aerial
+// choices come from vendor/basemaps.
+const OSM_STREETS: TileSpec = {
+  url: 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+  attribution:
+    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  maxNativeZoom: 19,
+};
+
 export interface UserLocation {
   lat: number;
   lng: number;
@@ -25,6 +35,8 @@ export interface UserLocation {
 }
 
 interface MapViewProps {
+  /** Base map choice (streets / aerial / hybrid) from useBaseMap(). */
+  baseMap?: BaseMapId;
   institutions: Institution[];
   highlighted: Institution | null;
   flyTarget: Institution | null;
@@ -177,6 +189,7 @@ function BoundaryLayer({ id }: { id: BoundaryLayerId }) {
 }
 
 export default function MapView({
+  baseMap = 'streets',
   institutions,
   highlighted,
   flyTarget,
@@ -188,11 +201,9 @@ export default function MapView({
 }: MapViewProps) {
   return (
     <MapContainer id="map" center={OHIO_CENTER} zoom={7} zoomControl={true}>
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        maxZoom={19}
-      />
+      {/* OSM streets, or OSIP aerial (+ CARTO labels for hybrid); see
+          vendor/basemaps. Moves maxZoom with the choice (aerial to 21). */}
+      <BaseMapLayers baseMap={baseMap} streets={OSM_STREETS} streetsLabels={null} />
 
       {BOUNDARY_LAYERS.filter((l) => activeBoundaries.has(l.id)).map((layer) => (
         <BoundaryLayer key={layer.id} id={layer.id} />

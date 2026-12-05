@@ -1,6 +1,7 @@
 import { useMemo, useState, useCallback, useEffect } from 'react';
 import Header from './components/Header';
 import MainMenu from './components/MainMenu';
+import { useBaseMap } from './vendor/basemaps/useBaseMap';
 import TotalsPanel from './components/TotalsPanel';
 import Legend from './components/Legend';
 import DetailModal from './components/DetailModal';
@@ -26,6 +27,7 @@ type View = 'map' | 'list';
 export default function App() {
   const [filters, setFilters] = useState<Filters>(defaultFilters);
   const [view, setView] = useState<View>('map');
+  const [baseMap, setBaseMap] = useBaseMap();
   const [menuOpen, setMenuOpen] = useState(false);
   const [selected, setSelected] = useState<Institution | null>(null);
   const [highlighted, setHighlighted] = useState<Institution | null>(null);
@@ -123,6 +125,8 @@ export default function App() {
           setView(v);
           setMenuOpen(false);
         }}
+        baseMap={baseMap}
+        onSetBaseMap={setBaseMap}
         filters={filters}
         onFiltersChange={setFilters}
         onResetFilters={() => setFilters(defaultFilters())}
@@ -134,6 +138,7 @@ export default function App() {
 
       {view === 'map' ? (
         <MapView
+          baseMap={baseMap}
           institutions={visible}
           highlighted={highlighted}
           flyTarget={flyTarget}

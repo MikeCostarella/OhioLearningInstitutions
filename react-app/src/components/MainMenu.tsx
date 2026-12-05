@@ -2,6 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import { ALL_TYPES, ALL_CONTROLS } from '../types';
 import type { Filters, InstitutionType, Control } from '../types';
 import { BOUNDARY_LAYERS, type BoundaryLayerId } from '../data/boundaries';
+import BaseMapPicker from '../vendor/basemaps/BaseMapPicker';
+import type { BaseMapId } from '../vendor/basemaps/basemaps';
 
 type View = 'map' | 'list';
 type SectionId = 'views' | 'filters' | 'layers';
@@ -11,6 +13,9 @@ interface MainMenuProps {
   onClose: () => void;
   view: View;
   onViewChange: (v: View) => void;
+  /** Base map choice and its setter (useBaseMap in App). */
+  baseMap: BaseMapId;
+  onSetBaseMap: (id: BaseMapId) => void;
   filters: Filters;
   onFiltersChange: (f: Filters) => void;
   onResetFilters: () => void;
@@ -25,6 +30,8 @@ export default function MainMenu({
   onClose,
   view,
   onViewChange,
+  baseMap,
+  onSetBaseMap,
   filters,
   onFiltersChange,
   onResetFilters,
@@ -148,6 +155,13 @@ export default function MainMenu({
       {sec('layers', 'Layers')}
       {expanded.has('layers') && (
         <div className="accordion-body">
+          <BaseMapPicker
+            value={baseMap}
+            onChange={onSetBaseMap}
+            optionClassName="menu-check"
+            titleClassName="menu-group-title"
+            hints={false}
+          />
           <div className="menu-group-title">Boundary Overlays</div>
           {BOUNDARY_LAYERS.map((layer) => (
             <label className="menu-check" key={layer.id}>
