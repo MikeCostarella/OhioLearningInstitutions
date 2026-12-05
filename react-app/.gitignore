@@ -9,3 +9,6 @@ npm-debug.log*
 
 # TypeScript incremental build cache
 *.tsbuildinfo
+
+# Build leftovers (fleet standard gitignore)
+vite.config.*.timestamp-*
