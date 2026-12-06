@@ -160,6 +160,10 @@ body {
 .legend-item { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; font-size: 11px; color: #333; }
 .legend-icon { width: 24px; height: 24px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
 .legend-icon svg { width: 100%; height: 100%; }
+.legend-check { cursor: pointer; }
+.legend-check input { width: 14px; height: 14px; flex-shrink: 0; cursor: pointer; accent-color: #002868; }
+.legend-check.off .legend-icon, .legend-check.off .color-swatch { opacity: 0.3; }
+.legend-check.off span { color: #999; }
 .color-swatch { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.2); flex-shrink: 0; }
 
 

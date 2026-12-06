@@ -153,10 +153,6 @@ export default function App() {
           }}
           baseMap={baseMap}
           onSetBaseMap={setBaseMap}
-          filters={filters}
-          onFiltersChange={setFilters}
-          onResetFilters={() => setFilters(defaultFilters())}
-          onExport={() => exportInstitutionsCSV(visible)}
           activeBoundaries={activeBoundaries}
           onToggleBoundary={toggleBoundary}
           showNeighbors={showNeighbors}
@@ -206,7 +202,13 @@ export default function App() {
             onLocateError={handleLocateError}
           />
         )}
-        {view === 'list' && <ListView institutions={visible} onSelect={setSelected} />}
+        {view === 'list' && (
+          <ListView
+            institutions={visible}
+            onSelect={setSelected}
+            onExport={exportInstitutionsCSV}
+          />
+        )}
         {view === 'reports' && (
           <ReportsView
             institutions={visible}
@@ -239,7 +241,13 @@ export default function App() {
 
         {view === 'map' && (
           <div id="right-rail">
-            <Legend defaultCollapsed={isMobile} showNeighbors={showNeighbors} />
+            <Legend
+              defaultCollapsed={isMobile}
+              filters={filters}
+              onFiltersChange={setFilters}
+              showNeighbors={showNeighbors}
+              onToggleNeighbors={() => setShowNeighbors((s) => !s)}
+            />
             <TotalsPanel visible={visible} defaultCollapsed={isMobile} />
           </div>
         )}

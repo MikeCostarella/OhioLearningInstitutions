@@ -15,8 +15,8 @@ interface FilterBarProps {
 /**
  * The strip under the tabs, on every tab: a Filters button that opens the
  * filter choices, and a chip for each filter that is on. A chip's x turns that
- * one off; Clear all turns them all off. The same filters as the menu's
- * Filters section.
+ * one off; Clear all turns them all off. The Legend's check boxes on the Map
+ * tab change the same filters.
  */
 export default function FilterBar({ filters, onChange, onReset, shown, total }: FilterBarProps) {
   const [open, setOpen] = useState(false);

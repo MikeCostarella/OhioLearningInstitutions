@@ -6,6 +6,8 @@ import SortableTable, { type Column } from './SortableTable';
 interface ListViewProps {
   institutions: Institution[];
   onSelect: (inst: Institution) => void;
+  /** Download the rows now listed (after the filters and the search) as CSV. */
+  onExport: (rows: Institution[]) => void;
 }
 
 // Same breakpoint as the CSS: above it the list is a sortable table, at or
@@ -62,7 +64,7 @@ const COLUMNS: Column<Institution>[] = [
   },
 ];
 
-export default function ListView({ institutions, onSelect }: ListViewProps) {
+export default function ListView({ institutions, onSelect, onExport }: ListViewProps) {
   const [query, setQuery] = useState('');
   const wide = useIsWide();
 
@@ -90,6 +92,15 @@ export default function ListView({ institutions, onSelect }: ListViewProps) {
           onChange={(e) => setQuery(e.target.value)}
         />
         <span className="list-count" title="Institutions matching the filters and the search">{filtered.length} shown</span>
+        <button
+          type="button"
+          className="report-export"
+          title="Download the institutions listed here as a CSV file that opens in Excel"
+          disabled={filtered.length === 0}
+          onClick={() => onExport(filtered)}
+        >
+          &#11015; Export CSV
+        </button>
       </div>
 
       {wide ? (

@@ -189,3 +189,10 @@ Brought the app up to the required checks in `FleetStandards/STANDARDS.md`.
   list of federal records to leave out (two duplicate campus records so far).
 - **Locate me button on the map**, under the zoom buttons, so "You are here"
   no longer needs the menu (menu > Layers > Locate Me still works).
+- **Legend check boxes:** every Legend row (the four institution types, public
+  / private, and the out-of-state layer) has a check box that shows or hides
+  those markers. They are the same filters as the filter bar, so the two stay
+  in step.
+- **Menu's Filters section removed.** It duplicated the filter bar (and now the
+  Legend). The menu is Views / Layers / Links. **Export CSV** moved to the List
+  tab's toolbar and now exports exactly the rows listed, search included.

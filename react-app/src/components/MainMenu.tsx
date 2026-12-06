@@ -1,12 +1,10 @@
 import { useState, useEffect, useRef } from 'react';
-import { ALL_TYPES, ALL_CONTROLS } from '../types';
-import type { Filters, InstitutionType, Control } from '../types';
 import { BOUNDARY_LAYERS, type BoundaryLayerId } from '../data/boundaries';
 import BaseMapPicker from '../vendor/basemaps/BaseMapPicker';
 import type { BaseMapId } from '../vendor/basemaps/basemaps';
 import { TABS, type AppView } from '../routes';
 
-type SectionId = 'views' | 'filters' | 'layers' | 'links';
+type SectionId = 'views' | 'layers' | 'links';
 
 const GITHUB_REPO_URL = 'https://github.com/MikeCostarella/OhioLearningInstitutions';
 
@@ -27,10 +25,6 @@ interface MainMenuProps {
   /** Base map choice and its setter (useBaseMap in App). */
   baseMap: BaseMapId;
   onSetBaseMap: (id: BaseMapId) => void;
-  filters: Filters;
-  onFiltersChange: (f: Filters) => void;
-  onResetFilters: () => void;
-  onExport: () => void;
   activeBoundaries: Set<BoundaryLayerId>;
   onToggleBoundary: (id: BoundaryLayerId) => void;
   showNeighbors: boolean;
@@ -46,10 +40,6 @@ export default function MainMenu({
   onViewChange,
   baseMap,
   onSetBaseMap,
-  filters,
-  onFiltersChange,
-  onResetFilters,
-  onExport,
   activeBoundaries,
   onToggleBoundary,
   showNeighbors,
@@ -92,17 +82,6 @@ export default function MainMenu({
     });
   }
 
-  function toggleType(t: InstitutionType) {
-    const types = new Set(filters.types);
-    types.has(t) ? types.delete(t) : types.add(t);
-    onFiltersChange({ ...filters, types });
-  }
-  function toggleControl(c: Control) {
-    const controls = new Set(filters.controls);
-    controls.has(c) ? controls.delete(c) : controls.add(c);
-    onFiltersChange({ ...filters, controls });
-  }
-
   if (!open) return null;
 
   const sec = (id: SectionId, label: string) => (
@@ -133,41 +112,6 @@ export default function MainMenu({
               {t.label}
             </button>
           ))}
-        </div>
-      )}
-
-      {/* ── FILTERS ── */}
-      {sec('filters', 'Filters')}
-      {expanded.has('filters') && (
-        <div className="accordion-body">
-          <div className="menu-group-title">Institution Type</div>
-          {ALL_TYPES.map((t) => (
-            <label className="menu-check" key={t} title={`Show or hide ${t} institutions`}>
-              <input
-                type="checkbox"
-                checked={filters.types.has(t)}
-                onChange={() => toggleType(t)}
-              />
-              {t}
-            </label>
-          ))}
-          <div className="menu-group-title">Control</div>
-          {ALL_CONTROLS.map((c) => (
-            <label className="menu-check" key={c} title={`Show or hide ${c.toLowerCase()} institutions`}>
-              <input
-                type="checkbox"
-                checked={filters.controls.has(c)}
-                onChange={() => toggleControl(c)}
-              />
-              {c}
-            </label>
-          ))}
-          <button className="menu-btn" title="Turn every filter off and show all institutions" onClick={onResetFilters}>
-            Reset All
-          </button>
-          <button className="menu-btn secondary" title="Download the institutions now showing as a CSV file that opens in Excel" onClick={onExport}>
-            &#11015; Export CSV
-          </button>
         </div>
       )}
 
