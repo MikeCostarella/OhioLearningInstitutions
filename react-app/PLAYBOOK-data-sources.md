@@ -8,19 +8,29 @@ Provenance and processing notes for the data behind OhioLearningInstitutions.
 
 **Hand-kept** (edit the JSON directly): which institutions are listed, and each
 one's name, type (University / University Branch / College / Community
-College), control (Public / Private), sector, Fall 2024 enrollment, address,
+College), control (Public / Private), sector, address,
 ZIP, institution website, city-government website and parent university.
 These came from the `PrototypeHTML/Index.html` prototype. University of
 Cincinnati - Blue Ash and - Clermont were added on Dec 6 2026 from the IPEDS
-directory and have no enrollment figure yet.
+directory.
 
 **From IPEDS** (never edit by hand; `tools/build-data.py` rewrites them):
-`lat`, `lng`, `unitid`, `county`, `countyFips`, `hbcu`, and `sector` where it
-was blank.
+`lat`, `lng`, `unitid`, `county`, `countyFips`, `hbcu`, `sector` where it
+was blank, and `enrollment` with `enrYear`.
 
 - **Source:** the institution directory file (`HD<year>`) of IPEDS, the U.S.
   Department of Education's Integrated Postsecondary Education Data System.
-  Public domain. Currently HD2024.
+  Public domain. Currently HD2025.
+- **Enrollment:** the fall enrollment file (`EF<year>A`), the "All students
+  total" row (EFALEVEL 1, EFTOTLT): everyone enrolled at that campus that
+  fall, undergraduate and graduate. Currently EF2024A (Fall 2024). It is a
+  per-campus count: a main campus's figure does not include its regional
+  campuses, which are listed (and counted) on their own. The prototype's
+  figures for five main campuses were whole-university totals and counted
+  those students twice; that was corrected on Dec 6 2026.
+- **Where NCES keeps the files:** releases from 2026 on are under
+  `nces.ed.gov/ipeds/complete-data-files/`, older years under
+  `nces.ed.gov/ipeds/datacenter/data/`. The fetch script tries both.
 - **Fetch:** `python tools\fetch-ipeds.py` downloads the directory (HD), fall
   enrollment (EF) and completions (C) files with their dictionaries into
   `SourceData/ipeds/raw/` (git-ignored) and writes `SourceData/ipeds/manifest.json`.

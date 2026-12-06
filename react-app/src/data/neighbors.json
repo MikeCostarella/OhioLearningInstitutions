@@ -1,7 +1,7 @@
 [
   {
     "unitid": 237437,
-    "name": "Huntington Junior College",
+    "name": "Ameritas College",
     "address": "900 Fifth Ave",
     "city": "Huntington",
     "state": "WV",
@@ -10,7 +10,7 @@
     "type": "College",
     "control": "Private",
     "sector": "2-Year",
-    "website": "https://www.hjc.edu",
+    "website": "https://www.ameritas.edu",
     "lat": 38.419732,
     "lng": -82.443234,
     "milesToOhio": 0.1,

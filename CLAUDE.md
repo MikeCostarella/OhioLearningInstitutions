@@ -61,9 +61,9 @@ From `C:\projects\Statehouse\design\how-this-fleet-goes-wrong.md`:
 ## This repo's specifics
 
 - `react-app/src/data/institutions.json` is hand-kept for **which** institutions exist and their
-  name, type, control, sector, address, website and enrollment. `tools/build-data.py` owns `lat`,
-  `lng`, `unitid`, `county`, `countyFips` and `hbcu`, taken from the newest IPEDS directory file.
-  Never hand-edit those six; change `tools/ipeds-crosswalk.csv` (institution -> UNITID) and re-run.
+  name, type, control, sector, address and website. `tools/build-data.py` owns `lat`, `lng`,
+  `unitid`, `county`, `countyFips`, `hbcu` (newest IPEDS directory file) and `enrollment`, `enrYear`
+  (newest IPEDS fall enrollment file). Never hand-edit those eight; change `tools/ipeds-crosswalk.csv` (institution -> UNITID) and re-run.
 - Data refresh: `python tools\fetch-ipeds.py` (downloads to the git-ignored
   `SourceData/ipeds/raw/`; run it on lvp-01, the session shell may not reach nces.ed.gov), then
   `python tools\build-data.py` (report), then `--apply`. To add an institution: add its row to
@@ -71,10 +71,16 @@ From `C:\projects\Statehouse\design\how-this-fleet-goes-wrong.md`:
 - `react-app/src/data/neighbors.json` (out-of-state schools within 25 miles of Ohio) is written
   entirely by `tools/build-data.py`; never edit it. To drop a school, add its UNITID to
   `tools/neighbors-exclude.csv`. Neighbors are context only: keep them out of every Ohio count.
-- Miami University - West Chester (VOA) has no IPEDS record; its row, county included, is all by hand.
+- Miami University - West Chester (VOA) has no IPEDS record; its row, county and enrollment
+  included, is all by hand.
 - The 14 schools IPEDS calls 4-Year but the app labels 2-Year are deliberate (decided Dec 6 2026).
-- Enrollment is still the hand-typed Fall 2024 figures (the two UC regional campuses have none yet).
-  The EF and C files are already downloaded for the planned enrollment-trend and completions steps.
+- Enrollment is the federal per-campus fall headcount. Do not swap in a university's own
+  system-wide total: the branch campuses are listed separately and would be counted twice.
+  The C (completions) files and five years of EF files are already downloaded for the planned
+  trend and completions steps.
+- NCES serves 2026-and-later releases from `/ipeds/complete-data-files/` and older years from
+  `/ipeds/datacenter/data/`; `fetch-ipeds.py` tries both. A MISS is "not at either address",
+  not proof the file is unpublished: check the IPEDS data release schedule.
 - The header and footer say "Fall 2024". Change both (and the og tags' count) when the data changes.
 - `react-app/public/og-image.png` is drawn by `tools/make-og-image.py` (needs Pillow) from the
   institutions and the county boundary file. Re-run it after a data change and commit the PNG.

@@ -217,3 +217,20 @@ Brought the app up to the required checks in `FleetStandards/STANDARDS.md`.
   see what living somewhere would put within reach. The pin can be dragged,
   clicked again for its details, moved with the button, or removed from its
   dialog.
+
+## 2025 Directory and Federal Fall 2024 Enrollment (Dec 6 2026)
+
+- **Download fixed:** NCES serves files released from 2026 on (HD2025,
+  EF2024A, C2025_A) from `/ipeds/complete-data-files/`; older years are only in
+  `/ipeds/datacenter/data/`. `tools/fetch-ipeds.py` now tries both, reports the
+  HTTP status instead of guessing "not published", and has a `--check` mode.
+- **Directory moved from HD2024 to HD2025.** No change to any of the 117; one
+  out-of-state school was renamed (Huntington Junior College is now Ameritas
+  College).
+- **Enrollment now comes from IPEDS** (EF2024A, Fall 2024, all students at
+  that campus) for the 116 matched institutions; `tools/build-data.py` owns
+  `enrollment` and `enrYear`. 28 figures changed. The hand-typed figures for
+  five main campuses (Cincinnati, Kent State, Ohio University, Ohio State,
+  Miami) were whole-university totals that also counted the branch campuses
+  listed separately, so the listed total drops from 630,318 to 595,180. The two
+  University of Cincinnati regional campuses now have figures.

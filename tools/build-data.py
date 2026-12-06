@@ -9,6 +9,8 @@ record, the facts the federal directory (HD file) is the better source for:
     county       county name, and countyFips (5-digit)
     sector       filled in only where it is blank (4-Year / 2-Year)
     hbcu         true for the historically Black institutions
+    enrollment   fall headcount of all students at that campus, and enrYear,
+                 from the newest fall enrollment file (EF<year>A)
 
 Which federal record belongs to which institution is decided in
 tools/ipeds-crosswalk.csv, a hand-kept file: one row per institution, with the
@@ -72,12 +74,39 @@ def newest_hd() -> tuple[int, Path]:
     return max(found)
 
 
-def read_hd_all(path: Path) -> list[dict]:
+def read_zip_csv(path: Path) -> list[dict]:
+    """The rows of the CSV in an IPEDS zip; the revised (_rv) file when there is one."""
     with zipfile.ZipFile(path) as z:
-        name = next(n for n in z.namelist() if n.lower().endswith(".csv"))
+        names = [n for n in z.namelist() if n.lower().endswith(".csv")]
+        name = next((n for n in names if n.lower().endswith("_rv.csv")), names[0])
         raw = z.read(name)
     text = raw.decode("utf-8-sig") if raw[:3] == b"\xef\xbb\xbf" else raw.decode("latin-1")
     return list(csv.DictReader(io.StringIO(text)))
+
+
+def read_hd_all(path: Path) -> list[dict]:
+    return read_zip_csv(path)
+
+
+def newest_fall_enrollment() -> tuple[int, dict[str, int]]:
+    """(year, UNITID -> all-students fall headcount) from the newest EF<year>A.zip.
+
+    EFALEVEL 1 is the "All students total" row; EFTOTLT is its grand total.
+    Returns (0, {}) when no enrollment file has been fetched.
+    """
+    found = []
+    for p in RAW.glob("EF*A.zip"):
+        m = re.fullmatch(r"EF(\d{4})A\.zip", p.name)
+        if m:
+            found.append((int(m.group(1)), p))
+    if not found:
+        return 0, {}
+    year, path = max(found)
+    totals: dict[str, int] = {}
+    for r in read_zip_csv(path):
+        if r["EFALEVEL"].strip() == "1" and r["EFTOTLT"].strip():
+            totals[r["UNITID"].strip()] = int(r["EFTOTLT"])
+    return year, totals
 
 
 def outer_rings(geom: dict) -> list[list]:
@@ -182,6 +211,7 @@ def main() -> None:
     year, hd_path = newest_hd()
     hd_rows = read_hd_all(hd_path)
     hd = {r["UNITID"].strip(): r for r in hd_rows if r["STABBR"] == STATE}
+    ef_year, ef = newest_fall_enrollment()
     insts = json.loads(INSTITUTIONS.read_text(encoding="utf-8"))
     with CROSSWALK.open(encoding="utf-8", newline="") as f:
         xw = {r["name"]: r for r in csv.DictReader(f)}
@@ -212,6 +242,7 @@ def main() -> None:
 
     out, moves, notes = [], [], []
     no_record, filled_sector, counties = [], 0, set()
+    enr_changes, enr_missing = [], []
     for i in insts:
         u = xw[i["name"]]["unitid"].strip()
         rec = hd.get(u)
@@ -236,6 +267,13 @@ def main() -> None:
             filled_sector += 1
         elif new.get("sector") and level and new["sector"] != level:
             notes.append(f"sector kept as {new['sector']} (IPEDS level: {level}): {i['name']}")
+        if u in ef:
+            old = i.get("enrollment")
+            if old != ef[u] or i.get("enrYear") != ef_year:
+                enr_changes.append((abs((old or 0) - ef[u]), i["name"], old, ef[u]))
+            new["enrollment"], new["enrYear"] = ef[u], ef_year
+        elif ef:
+            enr_missing.append(i["name"])
         if CONTROL.get(rec["CONTROL"].strip()) != i["control"]:
             notes.append(f"control differs (IPEDS {rec['CONTROL']}): {i['name']}")
         if rec["CYACTIVE"].strip() != "1":
@@ -254,6 +292,17 @@ def main() -> None:
           f"median move {moves[len(moves) // 2][0]:.1f} mi; largest:")
     for d, n in moves[:6]:
         print(f"  {d:5.1f} mi  {n}")
+    if ef:
+        total = sum(o.get("enrollment") or 0 for o in out)
+        differ = [c for c in enr_changes if c[2] != c[3]]
+        print(f"Enrollment from EF{ef_year}A (Fall {ef_year}): {matched - len(enr_missing)} institutions; "
+              f"{len(differ)} figures change; listed total {total:,}")
+        for _, n, old, val in sorted(differ, reverse=True)[:8]:
+            print(f"  {old if old is not None else 'none':>7} -> {val:>7,}  {n}")
+        for n in enr_missing:
+            print(f"  no fall enrollment row (figure left as is): {n}")
+    else:
+        print("No EF<year>A.zip fetched: enrollment figures left as they are.")
     if notes:
         print(f"Notes ({len(notes)}):")
         for n in notes:
