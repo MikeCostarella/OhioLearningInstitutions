@@ -154,3 +154,18 @@ Brought the app up to the required checks in `FleetStandards/STANDARDS.md`.
   buttons, Export CSV, every menu item and link, panel headers, and the
   dialog's buttons. The vendored base-map picker gets one hint for the whole
   group, from a wrapper in the menu.
+
+## Federal IPEDS Directory (Dec 6 2026)
+
+- **Exact pins, county and federal ID** for 116 of 117 institutions, from the
+  IPEDS HD2024 directory file: `lat`/`lng` replaced (61 pins moved more than a
+  mile), `unitid`, `county`, `countyFips`, `hbcu` added, blank sectors filled.
+- **Two campuses added:** University of Cincinnati - Blue Ash and - Clermont
+  (117 institutions, 25 branches). No enrollment figure for them yet.
+- **County everywhere:** a County filter in the filter bar (with its chip), a
+  County column in the List table, County / County FIPS / IPEDS UNITID columns
+  in the CSV export, and the By county report now uses the IPEDS county, so no
+  campus is unplaced.
+- **Pipeline:** `tools/fetch-ipeds.py` (download), `tools/ipeds-crosswalk.csv`
+  (hand-kept institution -> UNITID), `tools/build-data.py` (report, then
+  `--apply`). Raw downloads are git-ignored.

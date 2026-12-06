@@ -88,8 +88,10 @@ export default function ReportsView({
     }
     let unplaced = 0;
     for (const i of institutions) {
-      const hit = findJurisdiction(i.lat, i.lng, counties);
-      const row = hit ? rows.get(hit.name) : undefined;
+      // The county comes from the IPEDS directory; the map lookup is only a
+      // fallback for a record that has none.
+      const name = i.county ?? findJurisdiction(i.lat, i.lng, counties)?.name;
+      const row = name ? rows.get(name) : undefined;
       if (!row) {
         unplaced += 1;
         continue;

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ALL_TYPES, ALL_CONTROLS } from '../types';
 import type { Filters, InstitutionType, Control } from '../types';
 import { TYPE_BADGE_COLOR, CONTROL_COLOR } from '../utils/icons';
+import { COUNTIES } from '../data';
 
 interface FilterBarProps {
   filters: Filters;
@@ -22,7 +23,8 @@ export default function FilterBar({ filters, onChange, onReset, shown, total }: 
 
   const typesOn = filters.types.size < ALL_TYPES.length;
   const controlsOn = filters.controls.size < ALL_CONTROLS.length;
-  const anyOn = typesOn || controlsOn;
+  const countyOn = filters.county !== null;
+  const anyOn = typesOn || controlsOn || countyOn;
 
   function toggleType(t: InstitutionType) {
     const types = new Set(filters.types);
@@ -47,7 +49,7 @@ export default function FilterBar({ filters, onChange, onReset, shown, total }: 
     onChange({ ...filters, controls: controls.size ? controls : new Set(ALL_CONTROLS) });
   }
 
-  const onCount = (typesOn ? 1 : 0) + (controlsOn ? 1 : 0);
+  const onCount = (typesOn ? 1 : 0) + (controlsOn ? 1 : 0) + (countyOn ? 1 : 0);
 
   return (
     <div className="filter-bar">
@@ -57,7 +59,7 @@ export default function FilterBar({ filters, onChange, onReset, shown, total }: 
           className={`filter-toggle ${open ? 'open' : ''}`}
           aria-expanded={open}
           aria-controls="filter-panel"
-          title={open ? 'Hide the filter choices' : 'Show the filter choices: institution type and control'}
+          title={open ? 'Hide the filter choices' : 'Show the filter choices: county, institution type and control'}
           onClick={() => setOpen((o) => !o)}
         >
           <span className="filter-chevron" aria-hidden="true">&#9656;</span>
@@ -90,6 +92,19 @@ export default function FilterBar({ filters, onChange, onReset, shown, total }: 
                 </button>
               </span>
             ))}
+          {countyOn && (
+            <span className="filter-chip">
+              {filters.county} County
+              <button
+                type="button"
+                aria-label={`Remove ${filters.county} County`}
+                title="Show every county again"
+                onClick={() => onChange({ ...filters, county: null })}
+              >
+                &#10005;
+              </button>
+            </span>
+          )}
           {anyOn && (
             <button type="button" className="filter-clear" title="Turn every filter off and show all institutions" onClick={onReset}>
               Clear all
@@ -104,6 +119,25 @@ export default function FilterBar({ filters, onChange, onReset, shown, total }: 
 
       {open && (
         <div className="filter-panel" id="filter-panel">
+          <div className="filter-group">
+            <label className="filter-group-title" htmlFor="filter-county">
+              County
+            </label>
+            <select
+              id="filter-county"
+              className="filter-select"
+              title="Show only the institutions in one county"
+              value={filters.county ?? ''}
+              onChange={(e) => onChange({ ...filters, county: e.target.value || null })}
+            >
+              <option value="">All counties</option>
+              {COUNTIES.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          </div>
           <div className="filter-group">
             <div className="filter-group-title">Institution type</div>
             {ALL_TYPES.map((t) => (

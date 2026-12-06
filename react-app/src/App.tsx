@@ -23,6 +23,7 @@ function defaultFilters(): Filters {
   return {
     types: new Set(ALL_TYPES),
     controls: new Set(ALL_CONTROLS),
+    county: null,
   };
 }
 
@@ -70,7 +71,10 @@ export default function App() {
   const visible = useMemo(
     () =>
       institutions.filter(
-        (i) => filters.types.has(i.type) && filters.controls.has(i.control)
+        (i) =>
+          filters.types.has(i.type) &&
+          filters.controls.has(i.control) &&
+          (filters.county === null || i.county === filters.county)
       ),
     [filters]
   );

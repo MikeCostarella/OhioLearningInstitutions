@@ -1,0 +1,3 @@
+# IPEDS downloads: re-fetch with tools/fetch-ipeds.py (see SourceData/ipeds/manifest.json)
+SourceData/ipeds/raw/
+__pycache__/

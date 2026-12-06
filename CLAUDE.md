@@ -5,9 +5,9 @@ machine (lvp-01, lvp-02).
 
 ## What this is
 
-A statewide map and list of Ohio's 115 universities, colleges, community colleges and university
-branch campuses, public and private, with Fall 2024 enrollment. The institution list was ported by
-hand from the original single-file prototype (`PrototypeHTML/Index.html`); there is no data pipeline.
+A statewide map and list of Ohio's 117 universities, colleges, community colleges and university
+branch campuses, public and private, with Fall 2024 enrollment. The list is hand-kept; coordinates, county and
+the federal ID come from the IPEDS directory (`tools/build-data.py`).
 
 - Live: https://mikecostarella.github.io/OhioLearningInstitutions/
 - Category (Statehouse manifest): statewide-topic
@@ -60,9 +60,18 @@ From `C:\projects\Statehouse\design\how-this-fleet-goes-wrong.md`:
 
 ## This repo's specifics
 
-- `react-app/src/data/institutions.json` is **hand-kept**. Nothing regenerates it; edit it directly.
-  Its coordinates are approximate. `SourceData/ohio_colleges_geocoordinates.csv` holds a geocoded
-  set that has not been merged in.
+- `react-app/src/data/institutions.json` is hand-kept for **which** institutions exist and their
+  name, type, control, sector, address, website and enrollment. `tools/build-data.py` owns `lat`,
+  `lng`, `unitid`, `county`, `countyFips` and `hbcu`, taken from the newest IPEDS directory file.
+  Never hand-edit those six; change `tools/ipeds-crosswalk.csv` (institution -> UNITID) and re-run.
+- Data refresh: `python tools\fetch-ipeds.py` (downloads to the git-ignored
+  `SourceData/ipeds/raw/`; run it on lvp-01, the session shell may not reach nces.ed.gov), then
+  `python tools\build-data.py` (report), then `--apply`. To add an institution: add its row to
+  `institutions.json` and to the crosswalk, then run the build.
+- Miami University - West Chester (VOA) has no IPEDS record; its row, county included, is all by hand.
+- The 14 schools IPEDS calls 4-Year but the app labels 2-Year are deliberate (decided Dec 6 2026).
+- Enrollment is still the hand-typed Fall 2024 figures (the two UC regional campuses have none yet).
+  The EF and C files are already downloaded for the planned enrollment-trend and completions steps.
 - The header and footer say "Fall 2024". Change both (and the og tags' count) when the data changes.
 - `react-app/public/og-image.png` is drawn by `tools/make-og-image.py` (needs Pillow) from the
   institutions and the county boundary file. Re-run it after a data change and commit the PNG.

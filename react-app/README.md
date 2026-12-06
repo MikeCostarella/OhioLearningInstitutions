@@ -7,7 +7,7 @@ university branch campuses. Built as part of the civic-tech portfolio.
 
 ## Data
 
-115 institutions (94 main + 21 branch campuses) with Fall 2024 enrollment,
+117 institutions (92 main + 25 branch campuses) with Fall 2024 enrollment,
 control (Public/Private), sector, address, geocoded coordinates, institution
 website, and city government website.
 

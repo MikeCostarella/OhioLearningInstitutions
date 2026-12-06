@@ -4,18 +4,38 @@ Provenance and processing notes for the data behind OhioLearningInstitutions.
 
 ## Institutions (`src/data/institutions.json`)
 
-115 records: 94 main institutions + 21 university branch campuses.
+117 records: 92 main institutions and 25 university branch campuses.
 
-- **Attributes:** name, type (University / University Branch / College /
-  Community College), control (Public / Private), sector, Fall 2024 enrollment,
-  address, ZIP, institution website, city-government website, parent university
-  (branches), and geocoded lat/lng.
-- **Origin:** ported from the `PrototypeHTML/Index.html` single-file prototype,
-  merging its `INSTITUTIONS`, `BRANCHES`, and `COORDS` structures into one typed
-  array.
-- **Caveat — coordinates are approximate.** Several branch campuses share
-  rounded coordinate values. These are good enough for a statewide overview but
-  are **not survey-grade**. Refining pin placement = editing this one file.
+**Hand-kept** (edit the JSON directly): which institutions are listed, and each
+one's name, type (University / University Branch / College / Community
+College), control (Public / Private), sector, Fall 2024 enrollment, address,
+ZIP, institution website, city-government website and parent university.
+These came from the `PrototypeHTML/Index.html` prototype. University of
+Cincinnati - Blue Ash and - Clermont were added on Dec 6 2026 from the IPEDS
+directory and have no enrollment figure yet.
+
+**From IPEDS** (never edit by hand; `tools/build-data.py` rewrites them):
+`lat`, `lng`, `unitid`, `county`, `countyFips`, `hbcu`, and `sector` where it
+was blank.
+
+- **Source:** the institution directory file (`HD<year>`) of IPEDS, the U.S.
+  Department of Education's Integrated Postsecondary Education Data System.
+  Public domain. Currently HD2024.
+- **Fetch:** `python tools\fetch-ipeds.py` downloads the directory (HD), fall
+  enrollment (EF) and completions (C) files with their dictionaries into
+  `SourceData/ipeds/raw/` (git-ignored) and writes `SourceData/ipeds/manifest.json`.
+- **Crosswalk:** `tools/ipeds-crosswalk.csv` is the hand-kept decision of which
+  federal record (UNITID) each institution is. 96 matched by exact name, 18 by
+  name and city, 3 set by hand. One row has no UNITID: Miami University - West
+  Chester (VOA) has no federal record of its own, so its county is typed by hand.
+- **Build:** `python tools\build-data.py` reports what would change;
+  `--apply` writes `institutions.json`. It stops if the crosswalk and the list
+  disagree or a UNITID is used twice.
+- **Deliberate differences from IPEDS:** 14 community and technical colleges
+  keep the app's 2-Year label although IPEDS lists them as 4-Year (they award
+  at least one bachelor's degree). IPEDS also has about 46 more active
+  degree-granting Ohio schools (seminaries, nursing colleges, for-profit and
+  career schools) that this app does not list.
 
 ## Boundary layers (`public/boundaries/`)
 
@@ -47,7 +67,8 @@ demand (cached per layer).
 
 `src/utils/geo.ts` performs offline point-in-polygon (ray-casting, handles
 Polygon + MultiPolygon and interior holes). Given an institution's lat/lng it
-resolves the containing county, municipality, and township. Spot-checked 9/9
+resolves the containing county, municipality, and township (the dialog uses this;
+the county filter, list column and By county report use the IPEDS county). Spot-checked 9/9
 against known institution locations (OSU→Franklin, UC→Hamilton, YSU→Mahoning,
 Kent State→Portage, etc.).
 

@@ -1,6 +1,6 @@
 # OhioLearningInstitutions
 
-Interactive map and directory of **Ohio's colleges and universities** — 115
+Interactive map and directory of **Ohio's colleges and universities** — 117
 institutions (public and private universities, colleges, community colleges, and
 university branch campuses) plotted across the state, filterable by type and
 control. Built as a React + TypeScript + Vite app and deployed to GitHub Pages.
@@ -26,13 +26,16 @@ Innovations, LLC. Linked from the
 
 ## Data
 
-`src/data/institutions.json` holds the 115 institutions — name, address,
+`src/data/institutions.json` holds the 117 institutions — name, address,
 city/ZIP, type, control, sector, enrollment (with year), website, and
-latitude/longitude. The current mix:
+latitude/longitude, plus the federal IPEDS ID and county. Coordinates, county and the ID come
+from the U.S. Department of Education's IPEDS directory (`tools/fetch-ipeds.py`, then
+`tools/build-data.py`; `tools/ipeds-crosswalk.csv` ties each institution to its federal record).
+The current mix:
 
 - University — 47
 - College — 32
-- University Branch — 23
+- University Branch — 25
 - Community College — 13
 
 ## Develop

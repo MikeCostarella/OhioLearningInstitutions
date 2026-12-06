@@ -368,6 +368,10 @@ body {
   border-radius: 16px; border: 1.5px solid #c3cde0; background: white;
   color: #5b6577; font-size: 12px; font-weight: 600; cursor: pointer;
 }
+.filter-select {
+  padding: 5px 8px; border-radius: 6px; border: 1.5px solid #c3cde0; background: white;
+  color: #002868; font-size: 12px; font-weight: 600; cursor: pointer;
+}
 .filter-pill .chip-dot { opacity: 0.35; }
 .filter-pill.on { border-color: #002868; color: #002868; background: #eef3fb; }
 .filter-pill.on .chip-dot { opacity: 1; }

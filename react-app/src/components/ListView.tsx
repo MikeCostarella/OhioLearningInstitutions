@@ -31,7 +31,7 @@ const COLUMNS: Column<Institution>[] = [
     render: (i) => <span className="list-name">{i.name}</span>,
   },
   { key: 'city', label: 'City', value: (i) => i.city },
-  { key: 'zip', label: 'ZIP', value: (i) => i.zip },
+  { key: 'county', label: 'County', value: (i) => i.county ?? '' },
   {
     key: 'type',
     label: 'Type',

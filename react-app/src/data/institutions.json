@@ -13,8 +13,11 @@
     "website": "https://www.afit.edu",
     "cityWebsite": "https://www.wpafb.af.mil",
     "tab": "main",
-    "lat": 39.8283,
-    "lng": -84.0522
+    "lat": 39.782221,
+    "lng": -84.082618,
+    "unitid": 200697,
+    "county": "Greene",
+    "countyFips": "39057"
   },
   {
     "name": "Allegheny Wesleyan College",
@@ -30,8 +33,11 @@
     "website": "https://www.awc.edu",
     "cityWebsite": "https://www.cityofsalemohio.org",
     "tab": "main",
-    "lat": 40.9012,
-    "lng": -80.8634
+    "lat": 40.86722,
+    "lng": -80.861232,
+    "unitid": 200873,
+    "county": "Columbiana",
+    "countyFips": "39029"
   },
   {
     "name": "American Institute of Alternative Medicine",
@@ -47,8 +53,11 @@
     "website": "https://www.aiam.edu",
     "cityWebsite": "https://www.columbus.gov",
     "tab": "main",
-    "lat": 40.092,
-    "lng": -82.9813
+    "lat": 40.102442,
+    "lng": -82.988733,
+    "unitid": 441636,
+    "county": "Franklin",
+    "countyFips": "39049"
   },
   {
     "name": "Antioch College",
@@ -64,8 +73,11 @@
     "website": "https://www.antiochcollege.edu",
     "cityWebsite": "https://www.yellowspringsohio.org",
     "tab": "main",
-    "lat": 39.8015,
-    "lng": -83.8921
+    "lat": 39.799806,
+    "lng": -83.888077,
+    "unitid": 483018,
+    "county": "Greene",
+    "countyFips": "39057"
   },
   {
     "name": "Antioch University",
@@ -81,8 +93,11 @@
     "website": "https://www.antioch.edu",
     "cityWebsite": "https://www.yellowspringsohio.org",
     "tab": "main",
-    "lat": 39.801,
-    "lng": -83.893
+    "lat": 39.80321,
+    "lng": -83.908684,
+    "unitid": 245892,
+    "county": "Greene",
+    "countyFips": "39057"
   },
   {
     "name": "Art Academy of Cincinnati",
@@ -98,8 +113,11 @@
     "website": "https://www.artacademy.edu",
     "cityWebsite": "https://www.cincinnati-oh.gov",
     "tab": "main",
-    "lat": 39.104,
-    "lng": -84.512
+    "lat": 39.108805,
+    "lng": -84.513913,
+    "unitid": 201061,
+    "county": "Hamilton",
+    "countyFips": "39061"
   },
   {
     "name": "Ashland University",
@@ -115,8 +133,11 @@
     "website": "https://www.ashland.edu",
     "cityWebsite": "https://www.ashland.oh.us",
     "tab": "main",
-    "lat": 40.8684,
-    "lng": -82.3182
+    "lat": 40.861755,
+    "lng": -82.321061,
+    "unitid": 201104,
+    "county": "Ashland",
+    "countyFips": "39005"
   },
   {
     "name": "Athenaeum of Ohio",
@@ -132,8 +153,11 @@
     "website": "https://www.athenaeum.edu",
     "cityWebsite": "https://www.cincinnati-oh.gov",
     "tab": "main",
-    "lat": 39.068,
-    "lng": -84.401
+    "lat": 39.082926,
+    "lng": -84.371927,
+    "unitid": 201140,
+    "county": "Hamilton",
+    "countyFips": "39061"
   },
   {
     "name": "Aultman College of Nursing and Health Sciences",
@@ -149,8 +173,11 @@
     "website": "https://www.aultmancollege.edu",
     "cityWebsite": "https://www.cantonohio.gov",
     "tab": "main",
-    "lat": 40.792,
-    "lng": -81.384
+    "lat": 40.796186,
+    "lng": -81.404053,
+    "unitid": 201177,
+    "county": "Stark",
+    "countyFips": "39151"
   },
   {
     "name": "Baldwin Wallace University",
@@ -166,8 +193,11 @@
     "website": "https://www.bw.edu",
     "cityWebsite": "https://www.cityofberea.org",
     "tab": "main",
-    "lat": 41.3718,
-    "lng": -81.8567
+    "lat": 41.373017,
+    "lng": -81.851145,
+    "unitid": 201195,
+    "county": "Cuyahoga",
+    "countyFips": "39035"
   },
   {
     "name": "Belmont College",
@@ -183,8 +213,11 @@
     "website": "https://www.belmontcollege.edu",
     "cityWebsite": "https://www.stclairsvilleohio.gov",
     "tab": "main",
-    "lat": 40.0812,
-    "lng": -80.9023
+    "lat": 40.07695,
+    "lng": -80.964901,
+    "unitid": 201283,
+    "county": "Belmont",
+    "countyFips": "39013"
   },
   {
     "name": "Bluffton University",
@@ -200,8 +233,11 @@
     "website": "https://www.bluffton.edu",
     "cityWebsite": "https://www.blufftonohio.org",
     "tab": "main",
-    "lat": 40.8959,
-    "lng": -83.8871
+    "lat": 40.895606,
+    "lng": -83.899439,
+    "unitid": 201371,
+    "county": "Allen",
+    "countyFips": "39003"
   },
   {
     "name": "Bowling Green State University",
@@ -217,8 +253,11 @@
     "website": "https://www.bgsu.edu",
     "cityWebsite": "https://www.bgohio.org",
     "tab": "main",
-    "lat": 41.3756,
-    "lng": -83.6513
+    "lat": 41.375513,
+    "lng": -83.640896,
+    "unitid": 201441,
+    "county": "Wood",
+    "countyFips": "39173"
   },
   {
     "name": "Bowling Green State University - Firelands",
@@ -234,8 +273,11 @@
     "website": "https://www.bgsu.edu/firelands",
     "cityWebsite": "https://www.cityofhuron.org",
     "tab": "main",
-    "lat": 41.3934,
-    "lng": -82.5518
+    "lat": 41.397566,
+    "lng": -82.594266,
+    "unitid": 201432,
+    "county": "Erie",
+    "countyFips": "39043"
   },
   {
     "name": "Capital University",
@@ -251,8 +293,11 @@
     "website": "https://www.capital.edu",
     "cityWebsite": "https://www.bexley.org",
     "tab": "main",
-    "lat": 39.9607,
-    "lng": -82.9318
+    "lat": 39.954875,
+    "lng": -82.937867,
+    "unitid": 201548,
+    "county": "Franklin",
+    "countyFips": "39049"
   },
   {
     "name": "Case Western Reserve University",
@@ -268,8 +313,11 @@
     "website": "https://www.case.edu",
     "cityWebsite": "https://www.clevelandohio.gov",
     "tab": "main",
-    "lat": 41.5038,
-    "lng": -81.6088
+    "lat": 41.507419,
+    "lng": -81.609596,
+    "unitid": 201645,
+    "county": "Cuyahoga",
+    "countyFips": "39035"
   },
   {
     "name": "Cedarville University",
@@ -285,8 +333,11 @@
     "website": "https://www.cedarville.edu",
     "cityWebsite": "https://www.cedarville.gov",
     "tab": "main",
-    "lat": 39.7442,
-    "lng": -83.9972
+    "lat": 39.749237,
+    "lng": -83.814692,
+    "unitid": 201654,
+    "county": "Greene",
+    "countyFips": "39057"
   },
   {
     "name": "Central Ohio Technical College",
@@ -302,8 +353,11 @@
     "website": "https://www.cotc.edu",
     "cityWebsite": "https://www.newarkohio.net",
     "tab": "main",
-    "lat": 40.076,
-    "lng": -82.3996
+    "lat": 40.069314,
+    "lng": -82.447441,
+    "unitid": 201672,
+    "county": "Licking",
+    "countyFips": "39089"
   },
   {
     "name": "Central State University",
@@ -319,8 +373,12 @@
     "website": "https://www.centralstate.edu",
     "cityWebsite": "https://www.xenia.oh.us",
     "tab": "main",
-    "lat": 39.7173,
-    "lng": -83.8771
+    "lat": 39.715787,
+    "lng": -83.880186,
+    "unitid": 201690,
+    "county": "Greene",
+    "countyFips": "39057",
+    "hbcu": true
   },
   {
     "name": "Cincinnati State Technical and Community College",
@@ -336,8 +394,11 @@
     "website": "https://www.cincinnatistate.edu",
     "cityWebsite": "https://www.cincinnati-oh.gov",
     "tab": "main",
-    "lat": 39.1323,
-    "lng": -84.534
+    "lat": 39.149915,
+    "lng": -84.536936,
+    "unitid": 201928,
+    "county": "Hamilton",
+    "countyFips": "39061"
   },
   {
     "name": "Clark State College",
@@ -353,8 +414,11 @@
     "website": "https://www.clarkstate.edu",
     "cityWebsite": "https://www.springfieldohio.gov",
     "tab": "main",
-    "lat": 39.9117,
-    "lng": -83.811
+    "lat": 39.896411,
+    "lng": -83.799788,
+    "unitid": 201973,
+    "county": "Clark",
+    "countyFips": "39023"
   },
   {
     "name": "Cleveland Institute of Art",
@@ -370,8 +434,11 @@
     "website": "https://www.cia.edu",
     "cityWebsite": "https://www.clevelandohio.gov",
     "tab": "main",
-    "lat": 41.5085,
-    "lng": -81.5993
+    "lat": 41.510435,
+    "lng": -81.602416,
+    "unitid": 202046,
+    "county": "Cuyahoga",
+    "countyFips": "39035"
   },
   {
     "name": "Cleveland Institute of Music",
@@ -387,8 +454,11 @@
     "website": "https://www.cim.edu",
     "cityWebsite": "https://www.clevelandohio.gov",
     "tab": "main",
-    "lat": 41.508,
-    "lng": -81.607
+    "lat": 41.512444,
+    "lng": -81.608878,
+    "unitid": 202073,
+    "county": "Cuyahoga",
+    "countyFips": "39035"
   },
   {
     "name": "Cleveland State University",
@@ -404,8 +474,11 @@
     "website": "https://www.csuohio.edu",
     "cityWebsite": "https://www.clevelandohio.gov",
     "tab": "main",
-    "lat": 41.4997,
-    "lng": -81.6773
+    "lat": 41.502281,
+    "lng": -81.674355,
+    "unitid": 202134,
+    "county": "Cuyahoga",
+    "countyFips": "39035"
   },
   {
     "name": "Columbus College of Art and Design",
@@ -421,8 +494,11 @@
     "website": "https://www.ccad.edu",
     "cityWebsite": "https://www.columbus.gov",
     "tab": "main",
-    "lat": 39.962,
-    "lng": -82.999
+    "lat": 39.966074,
+    "lng": -82.989479,
+    "unitid": 202170,
+    "county": "Franklin",
+    "countyFips": "39049"
   },
   {
     "name": "Columbus State Community College",
@@ -438,8 +514,11 @@
     "website": "https://www.cscc.edu",
     "cityWebsite": "https://www.columbus.gov",
     "tab": "main",
-    "lat": 39.9612,
-    "lng": -82.996
+    "lat": 39.96887,
+    "lng": -82.98766,
+    "unitid": 202222,
+    "county": "Franklin",
+    "countyFips": "39049"
   },
   {
     "name": "Cuyahoga Community College",
@@ -455,8 +534,11 @@
     "website": "https://www.tri-c.edu",
     "cityWebsite": "https://www.clevelandohio.gov",
     "tab": "main",
-    "lat": 41.4993,
-    "lng": -81.686
+    "lat": 41.494906,
+    "lng": -81.683533,
+    "unitid": 202356,
+    "county": "Cuyahoga",
+    "countyFips": "39035"
   },
   {
     "name": "Defiance College",
@@ -472,8 +554,11 @@
     "website": "https://www.defiance.edu",
     "cityWebsite": "https://www.cityofdefiance.com",
     "tab": "main",
-    "lat": 41.2856,
-    "lng": -84.364
+    "lat": 41.296842,
+    "lng": -84.357075,
+    "unitid": 202514,
+    "county": "Defiance",
+    "countyFips": "39039"
   },
   {
     "name": "Denison University",
@@ -489,8 +574,11 @@
     "website": "https://www.denison.edu",
     "cityWebsite": "https://www.granville.oh.us",
     "tab": "main",
-    "lat": 40.0707,
-    "lng": -82.5176
+    "lat": 40.071505,
+    "lng": -82.523272,
+    "unitid": 202523,
+    "county": "Licking",
+    "countyFips": "39089"
   },
   {
     "name": "Edison State Community College",
@@ -506,8 +594,11 @@
     "website": "https://www.edisonohio.edu",
     "cityWebsite": "https://www.piquaoh.org",
     "tab": "main",
-    "lat": 40.1453,
-    "lng": -84.239
+    "lat": 40.157699,
+    "lng": -84.212385,
+    "unitid": 202648,
+    "county": "Miami",
+    "countyFips": "39109"
   },
   {
     "name": "Franciscan University of Steubenville",
@@ -523,8 +614,11 @@
     "website": "https://www.franciscan.edu",
     "cityWebsite": "https://www.cityofsteubenville.us",
     "tab": "main",
-    "lat": 40.3601,
-    "lng": -80.6343
+    "lat": 40.376919,
+    "lng": -80.620524,
+    "unitid": 205957,
+    "county": "Jefferson",
+    "countyFips": "39081"
   },
   {
     "name": "Franklin University",
@@ -540,8 +634,11 @@
     "website": "https://www.franklin.edu",
     "cityWebsite": "https://www.columbus.gov",
     "tab": "main",
-    "lat": 39.96,
-    "lng": -82.998
+    "lat": 39.95831,
+    "lng": -82.990375,
+    "unitid": 202806,
+    "county": "Franklin",
+    "countyFips": "39049"
   },
   {
     "name": "Heidelberg University",
@@ -557,8 +654,11 @@
     "website": "https://www.heidelberg.edu",
     "cityWebsite": "https://www.tiffinohio.gov",
     "tab": "main",
-    "lat": 41.1148,
-    "lng": -83.1792
+    "lat": 41.114833,
+    "lng": -83.168387,
+    "unitid": 203085,
+    "county": "Seneca",
+    "countyFips": "39147"
   },
   {
     "name": "Hiram College",
@@ -574,8 +674,11 @@
     "website": "https://www.hiram.edu",
     "cityWebsite": "https://www.hiramohio.org",
     "tab": "main",
-    "lat": 41.314,
-    "lng": -81.1368
+    "lat": 41.3107,
+    "lng": -81.143981,
+    "unitid": 203128,
+    "county": "Portage",
+    "countyFips": "39133"
   },
   {
     "name": "Hocking College",
@@ -591,8 +694,11 @@
     "website": "https://www.hocking.edu",
     "cityWebsite": "https://www.nelsonvilleohio.net",
     "tab": "main",
-    "lat": 39.459,
-    "lng": -82.229
+    "lat": 39.441954,
+    "lng": -82.220791,
+    "unitid": 203155,
+    "county": "Athens",
+    "countyFips": "39009"
   },
   {
     "name": "Hondros College of Nursing",
@@ -608,8 +714,11 @@
     "website": "https://www.hondros.edu",
     "cityWebsite": "https://www.westerville.org",
     "tab": "main",
-    "lat": 40.102,
-    "lng": -82.9283
+    "lat": 40.101816,
+    "lng": -82.984937,
+    "unitid": 203386,
+    "county": "Franklin",
+    "countyFips": "39049"
   },
   {
     "name": "James A. Rhodes State College",
@@ -625,8 +734,11 @@
     "website": "https://www.rhodesstate.edu",
     "cityWebsite": "https://www.cityhall.lima.oh.us",
     "tab": "main",
-    "lat": 40.73,
-    "lng": -84.094
+    "lat": 40.738347,
+    "lng": -84.026319,
+    "unitid": 203678,
+    "county": "Allen",
+    "countyFips": "39003"
   },
   {
     "name": "John Carroll University",
@@ -642,8 +754,11 @@
     "website": "https://www.jcu.edu",
     "cityWebsite": "https://www.universityheights.com",
     "tab": "main",
-    "lat": 41.4919,
-    "lng": -81.523
+    "lat": 41.490259,
+    "lng": -81.531224,
+    "unitid": 203368,
+    "county": "Cuyahoga",
+    "countyFips": "39035"
   },
   {
     "name": "Kent State University",
@@ -659,8 +774,11 @@
     "website": "https://www.kent.edu",
     "cityWebsite": "https://www.kentohio.org",
     "tab": "main",
-    "lat": 41.1534,
-    "lng": -81.3397
+    "lat": 41.146653,
+    "lng": -81.342533,
+    "unitid": 203517,
+    "county": "Portage",
+    "countyFips": "39133"
   },
   {
     "name": "Kenyon College",
@@ -676,8 +794,11 @@
     "website": "https://www.kenyon.edu",
     "cityWebsite": "https://www.gambierohio.org",
     "tab": "main",
-    "lat": 40.3736,
-    "lng": -82.392
+    "lat": 40.374408,
+    "lng": -82.397977,
+    "unitid": 203535,
+    "county": "Knox",
+    "countyFips": "39083"
   },
   {
     "name": "Kettering College",
@@ -693,8 +814,11 @@
     "website": "https://www.kc.edu",
     "cityWebsite": "https://www.ketteringoh.org",
     "tab": "main",
-    "lat": 39.687,
-    "lng": -84.168
+    "lat": 39.695052,
+    "lng": -84.192006,
+    "unitid": 203544,
+    "county": "Montgomery",
+    "countyFips": "39113"
   },
   {
     "name": "Lake Erie College",
@@ -710,8 +834,11 @@
     "website": "https://www.lec.edu",
     "cityWebsite": "https://www.painesville.com",
     "tab": "main",
-    "lat": 41.7234,
-    "lng": -81.2432
+    "lat": 41.717841,
+    "lng": -81.251817,
+    "unitid": 203580,
+    "county": "Lake",
+    "countyFips": "39085"
   },
   {
     "name": "Lakeland Community College",
@@ -727,8 +854,11 @@
     "website": "https://www.lakelandcc.edu",
     "cityWebsite": "https://www.kirtlandohio.com",
     "tab": "main",
-    "lat": 41.606,
-    "lng": -81.34
+    "lat": 41.637463,
+    "lng": -81.364723,
+    "unitid": 203599,
+    "county": "Lake",
+    "countyFips": "39085"
   },
   {
     "name": "Lorain County Community College",
@@ -744,8 +874,11 @@
     "website": "https://www.lorainccc.edu",
     "cityWebsite": "https://www.cityofelyria.org",
     "tab": "main",
-    "lat": 41.363,
-    "lng": -82.0834
+    "lat": 41.413293,
+    "lng": -82.073549,
+    "unitid": 203748,
+    "county": "Lorain",
+    "countyFips": "39093"
   },
   {
     "name": "Lourdes University",
@@ -761,8 +894,11 @@
     "website": "https://www.lourdes.edu",
     "cityWebsite": "https://www.sylvaniaohio.net",
     "tab": "main",
-    "lat": 41.7013,
-    "lng": -83.7132
+    "lat": 41.710009,
+    "lng": -83.706108,
+    "unitid": 203757,
+    "county": "Lucas",
+    "countyFips": "39095"
   },
   {
     "name": "Malone University",
@@ -778,8 +914,11 @@
     "website": "https://www.malone.edu",
     "cityWebsite": "https://www.cantonohio.gov",
     "tab": "main",
-    "lat": 40.813,
-    "lng": -81.398
+    "lat": 40.825662,
+    "lng": -81.376863,
+    "unitid": 203775,
+    "county": "Stark",
+    "countyFips": "39151"
   },
   {
     "name": "Marietta College",
@@ -795,8 +934,11 @@
     "website": "https://www.marietta.edu",
     "cityWebsite": "https://www.mariettaoh.net",
     "tab": "main",
-    "lat": 39.4153,
-    "lng": -81.4533
+    "lat": 39.41668,
+    "lng": -81.450045,
+    "unitid": 203845,
+    "county": "Washington",
+    "countyFips": "39167"
   },
   {
     "name": "Marion Technical College",
@@ -812,8 +954,11 @@
     "website": "https://www.mtc.edu",
     "cityWebsite": "https://www.marionohio.us",
     "tab": "main",
-    "lat": 40.586,
-    "lng": -82.983
+    "lat": 40.577017,
+    "lng": -83.089156,
+    "unitid": 203881,
+    "county": "Marion",
+    "countyFips": "39101"
   },
   {
     "name": "Mercy College of Ohio",
@@ -829,8 +974,11 @@
     "website": "https://www.mercycollege.edu",
     "cityWebsite": "https://www.toledo.oh.gov",
     "tab": "main",
-    "lat": 41.655,
-    "lng": -83.548
+    "lat": 41.658319,
+    "lng": -83.552538,
+    "unitid": 203960,
+    "county": "Lucas",
+    "countyFips": "39095"
   },
   {
     "name": "Miami University",
@@ -846,8 +994,11 @@
     "website": "https://www.miamioh.edu",
     "cityWebsite": "https://www.oxford.oh.us",
     "tab": "main",
-    "lat": 39.5092,
-    "lng": -84.734
+    "lat": 39.507757,
+    "lng": -84.732954,
+    "unitid": 204024,
+    "county": "Butler",
+    "countyFips": "39017"
   },
   {
     "name": "Mount Carmel College of Nursing",
@@ -863,8 +1014,11 @@
     "website": "https://www.mccn.edu",
     "cityWebsite": "https://www.columbus.gov",
     "tab": "main",
-    "lat": 39.954,
-    "lng": -83.032
+    "lat": 39.956625,
+    "lng": -83.021501,
+    "unitid": 204176,
+    "county": "Franklin",
+    "countyFips": "39049"
   },
   {
     "name": "Mount St. Joseph University",
@@ -880,8 +1034,11 @@
     "website": "https://www.msj.edu",
     "cityWebsite": "https://www.cincinnati-oh.gov",
     "tab": "main",
-    "lat": 39.1113,
-    "lng": -84.657
+    "lat": 39.095893,
+    "lng": -84.639453,
+    "unitid": 204200,
+    "county": "Hamilton",
+    "countyFips": "39061"
   },
   {
     "name": "Mount Vernon Nazarene University",
@@ -897,8 +1054,11 @@
     "website": "https://www.mvnu.edu",
     "cityWebsite": "https://www.mountvernonohio.org",
     "tab": "main",
-    "lat": 40.396,
-    "lng": -82.464
+    "lat": 40.372901,
+    "lng": -82.471074,
+    "unitid": 204194,
+    "county": "Knox",
+    "countyFips": "39083"
   },
   {
     "name": "Muskingum University",
@@ -914,8 +1074,11 @@
     "website": "https://www.muskingum.edu",
     "cityWebsite": "https://www.newconcordohio.org",
     "tab": "main",
-    "lat": 40.001,
-    "lng": -81.736
+    "lat": 39.996585,
+    "lng": -81.737127,
+    "unitid": 204264,
+    "county": "Muskingum",
+    "countyFips": "39119"
   },
   {
     "name": "North Central State College",
@@ -931,8 +1094,11 @@
     "website": "https://www.ncstatecollege.edu",
     "cityWebsite": "https://www.ci.mansfield.oh.us",
     "tab": "main",
-    "lat": 40.745,
-    "lng": -82.52
+    "lat": 40.798777,
+    "lng": -82.581582,
+    "unitid": 204422,
+    "county": "Richland",
+    "countyFips": "39139"
   },
   {
     "name": "Northeast Ohio Medical University",
@@ -948,8 +1114,11 @@
     "website": "https://www.neomed.edu",
     "cityWebsite": "https://www.rootstowntwp.com",
     "tab": "main",
-    "lat": 41.095,
-    "lng": -81.219
+    "lat": 41.102919,
+    "lng": -81.245302,
+    "unitid": 204477,
+    "county": "Portage",
+    "countyFips": "39133"
   },
   {
     "name": "Northwest State Community College",
@@ -965,8 +1134,11 @@
     "website": "https://www.northweststate.edu",
     "cityWebsite": "https://www.archboldohio.gov",
     "tab": "main",
-    "lat": 41.604,
-    "lng": -84.308
+    "lat": 41.450596,
+    "lng": -84.297855,
+    "unitid": 204440,
+    "county": "Henry",
+    "countyFips": "39069"
   },
   {
     "name": "Oberlin College",
@@ -982,8 +1154,11 @@
     "website": "https://www.oberlin.edu",
     "cityWebsite": "https://www.cityofoberlinhio.com",
     "tab": "main",
-    "lat": 41.2936,
-    "lng": -82.2177
+    "lat": 41.291992,
+    "lng": -82.216795,
+    "unitid": 204501,
+    "county": "Lorain",
+    "countyFips": "39093"
   },
   {
     "name": "Ohio Christian University",
@@ -999,8 +1174,11 @@
     "website": "https://www.ohiochristian.edu",
     "cityWebsite": "https://www.circlevilleohio.gov",
     "tab": "main",
-    "lat": 39.57,
-    "lng": -82.948
+    "lat": 39.613155,
+    "lng": -82.904885,
+    "unitid": 201964,
+    "county": "Pickaway",
+    "countyFips": "39129"
   },
   {
     "name": "Ohio Dominican University",
@@ -1016,8 +1194,11 @@
     "website": "https://www.ohiodominican.edu",
     "cityWebsite": "https://www.columbus.gov",
     "tab": "main",
-    "lat": 40.021,
-    "lng": -82.955
+    "lat": 39.992764,
+    "lng": -82.940689,
+    "unitid": 204617,
+    "county": "Franklin",
+    "countyFips": "39049"
   },
   {
     "name": "Ohio Northern University",
@@ -1033,8 +1214,11 @@
     "website": "https://www.onu.edu",
     "cityWebsite": "https://www.adaoh.org",
     "tab": "main",
-    "lat": 40.769,
-    "lng": -83.824
+    "lat": 40.7662,
+    "lng": -83.827441,
+    "unitid": 204635,
+    "county": "Hardin",
+    "countyFips": "39065"
   },
   {
     "name": "Ohio State University",
@@ -1050,8 +1234,11 @@
     "website": "https://www.osu.edu",
     "cityWebsite": "https://www.columbus.gov",
     "tab": "main",
-    "lat": 40.0076,
-    "lng": -83.0307
+    "lat": 39.999803,
+    "lng": -83.007525,
+    "unitid": 204796,
+    "county": "Franklin",
+    "countyFips": "39049"
   },
   {
     "name": "Ohio Technical College",
@@ -1067,8 +1254,11 @@
     "website": "https://www.ohiotechnical.edu",
     "cityWebsite": "https://www.clevelandohio.gov",
     "tab": "main",
-    "lat": 41.529,
-    "lng": -81.657
+    "lat": 41.518038,
+    "lng": -81.656868,
+    "unitid": 204608,
+    "county": "Cuyahoga",
+    "countyFips": "39035"
   },
   {
     "name": "Ohio University",
@@ -1084,8 +1274,11 @@
     "website": "https://www.ohio.edu",
     "cityWebsite": "https://www.ci.athens.oh.us",
     "tab": "main",
-    "lat": 39.3242,
-    "lng": -82.1013
+    "lat": 39.326798,
+    "lng": -82.100985,
+    "unitid": 204857,
+    "county": "Athens",
+    "countyFips": "39009"
   },
   {
     "name": "Ohio Wesleyan University",
@@ -1101,8 +1294,11 @@
     "website": "https://www.owu.edu",
     "cityWebsite": "https://www.delawareohio.net",
     "tab": "main",
-    "lat": 40.297,
-    "lng": -83.068
+    "lat": 40.295963,
+    "lng": -83.069757,
+    "unitid": 204909,
+    "county": "Delaware",
+    "countyFips": "39041"
   },
   {
     "name": "Otterbein University",
@@ -1118,8 +1314,11 @@
     "website": "https://www.otterbein.edu",
     "cityWebsite": "https://www.westerville.org",
     "tab": "main",
-    "lat": 40.113,
-    "lng": -82.919
+    "lat": 40.125327,
+    "lng": -82.936444,
+    "unitid": 204936,
+    "county": "Franklin",
+    "countyFips": "39049"
   },
   {
     "name": "Owens Community College",
@@ -1135,8 +1334,11 @@
     "website": "https://www.owens.edu",
     "cityWebsite": "https://www.ci.perrysburg.oh.us",
     "tab": "main",
-    "lat": 41.552,
-    "lng": -83.685
+    "lat": 41.587998,
+    "lng": -83.538634,
+    "unitid": 204945,
+    "county": "Wood",
+    "countyFips": "39173"
   },
   {
     "name": "Pontifical College Josephinum",
@@ -1152,8 +1354,11 @@
     "website": "https://www.pcj.edu",
     "cityWebsite": "https://www.columbus.gov",
     "tab": "main",
-    "lat": 40.121,
-    "lng": -82.999
+    "lat": 40.120735,
+    "lng": -83.018829,
+    "unitid": 205027,
+    "county": "Franklin",
+    "countyFips": "39049"
   },
   {
     "name": "Shawnee State University",
@@ -1169,8 +1374,11 @@
     "website": "https://www.shawnee.edu",
     "cityWebsite": "https://www.portsmouthoh.org",
     "tab": "main",
-    "lat": 38.732,
-    "lng": -82.998
+    "lat": 38.730867,
+    "lng": -82.993769,
+    "unitid": 205443,
+    "county": "Scioto",
+    "countyFips": "39145"
   },
   {
     "name": "Sinclair Community College",
@@ -1186,8 +1394,11 @@
     "website": "https://www.sinclair.edu",
     "cityWebsite": "https://www.daytonohio.gov",
     "tab": "main",
-    "lat": 39.761,
-    "lng": -84.193
+    "lat": 39.757598,
+    "lng": -84.200628,
+    "unitid": 205470,
+    "county": "Montgomery",
+    "countyFips": "39113"
   },
   {
     "name": "Southern State Community College",
@@ -1203,8 +1414,11 @@
     "website": "https://www.sscc.edu",
     "cityWebsite": "https://www.hillsboroohio.net",
     "tab": "main",
-    "lat": 39.204,
-    "lng": -83.611
+    "lat": 39.236924,
+    "lng": -83.614085,
+    "unitid": 205966,
+    "county": "Highland",
+    "countyFips": "39071"
   },
   {
     "name": "Stark State College",
@@ -1220,8 +1434,11 @@
     "website": "https://www.starkstate.edu",
     "cityWebsite": "https://www.northcantonohio.gov",
     "tab": "main",
-    "lat": 40.87,
-    "lng": -81.41
+    "lat": 40.870597,
+    "lng": -81.439017,
+    "unitid": 205841,
+    "county": "Stark",
+    "countyFips": "39151"
   },
   {
     "name": "Terra State Community College",
@@ -1237,8 +1454,11 @@
     "website": "https://www.terra.edu",
     "cityWebsite": "https://www.fremontohio.org",
     "tab": "main",
-    "lat": 41.362,
-    "lng": -83.12
+    "lat": 41.354111,
+    "lng": -83.157799,
+    "unitid": 206011,
+    "county": "Sandusky",
+    "countyFips": "39143"
   },
   {
     "name": "The College of Wooster",
@@ -1254,8 +1474,11 @@
     "website": "https://www.wooster.edu",
     "cityWebsite": "https://www.woosterohio.gov",
     "tab": "main",
-    "lat": 40.801,
-    "lng": -81.925
+    "lat": 40.81046,
+    "lng": -81.934674,
+    "unitid": 206589,
+    "county": "Wayne",
+    "countyFips": "39169"
   },
   {
     "name": "Tiffin University",
@@ -1271,8 +1494,11 @@
     "website": "https://www.tiffin.edu",
     "cityWebsite": "https://www.tiffinohio.gov",
     "tab": "main",
-    "lat": 41.1148,
-    "lng": -83.174
+    "lat": 41.118316,
+    "lng": -83.184197,
+    "unitid": 206048,
+    "county": "Seneca",
+    "countyFips": "39147"
   },
   {
     "name": "University of Akron",
@@ -1288,8 +1514,11 @@
     "website": "https://www.uakron.edu",
     "cityWebsite": "https://www.akronohio.gov",
     "tab": "main",
-    "lat": 41.0753,
-    "lng": -81.509
+    "lat": 41.075923,
+    "lng": -81.511167,
+    "unitid": 200800,
+    "county": "Summit",
+    "countyFips": "39153"
   },
   {
     "name": "University of Akron - Wayne College",
@@ -1305,8 +1534,11 @@
     "website": "https://www.uakron.edu/wayne",
     "cityWebsite": "https://www.orrville.com",
     "tab": "main",
-    "lat": 40.836,
-    "lng": -81.759
+    "lat": 40.861519,
+    "lng": -81.789979,
+    "unitid": 200846,
+    "county": "Wayne",
+    "countyFips": "39169"
   },
   {
     "name": "University of Cincinnati",
@@ -1322,8 +1554,47 @@
     "website": "https://www.uc.edu",
     "cityWebsite": "https://www.cincinnati-oh.gov",
     "tab": "main",
-    "lat": 39.1329,
-    "lng": -84.515
+    "lat": 39.131159,
+    "lng": -84.51428,
+    "unitid": 201885,
+    "county": "Hamilton",
+    "countyFips": "39061"
+  },
+  {
+    "name": "University of Cincinnati - Blue Ash",
+    "parentUniversity": "University of Cincinnati",
+    "address": "9555 Plainfield Rd",
+    "city": "Blue Ash",
+    "state": "OH",
+    "zip": "45236",
+    "type": "University Branch",
+    "control": "Public",
+    "website": "https://www.ucblueash.edu",
+    "tab": "branch",
+    "lat": 39.234333,
+    "lng": -84.399956,
+    "unitid": 201955,
+    "county": "Hamilton",
+    "countyFips": "39061",
+    "sector": "4-Year"
+  },
+  {
+    "name": "University of Cincinnati - Clermont",
+    "parentUniversity": "University of Cincinnati",
+    "address": "4200 Clermont College Dr",
+    "city": "Batavia",
+    "state": "OH",
+    "zip": "45103",
+    "type": "University Branch",
+    "control": "Public",
+    "website": "https://www.ucclermont.edu",
+    "tab": "branch",
+    "lat": 39.080645,
+    "lng": -84.19437,
+    "unitid": 201946,
+    "county": "Clermont",
+    "countyFips": "39025",
+    "sector": "4-Year"
   },
   {
     "name": "University of Dayton",
@@ -1339,8 +1610,11 @@
     "website": "https://www.udayton.edu",
     "cityWebsite": "https://www.daytonohio.gov",
     "tab": "main",
-    "lat": 39.74,
-    "lng": -84.178
+    "lat": 39.739547,
+    "lng": -84.176113,
+    "unitid": 202480,
+    "county": "Montgomery",
+    "countyFips": "39113"
   },
   {
     "name": "University of Findlay",
@@ -1356,8 +1630,11 @@
     "website": "https://www.findlay.edu",
     "cityWebsite": "https://www.findlayohio.com",
     "tab": "main",
-    "lat": 41.044,
-    "lng": -83.65
+    "lat": 41.053344,
+    "lng": -83.652313,
+    "unitid": 202763,
+    "county": "Hancock",
+    "countyFips": "39063"
   },
   {
     "name": "University of Mount Union",
@@ -1373,8 +1650,11 @@
     "website": "https://www.mountunion.edu",
     "cityWebsite": "https://www.cityofalliance.com",
     "tab": "main",
-    "lat": 40.913,
-    "lng": -81.107
+    "lat": 40.905256,
+    "lng": -81.111029,
+    "unitid": 204185,
+    "county": "Stark",
+    "countyFips": "39151"
   },
   {
     "name": "University of Northwestern Ohio",
@@ -1390,8 +1670,11 @@
     "website": "https://www.unoh.edu",
     "cityWebsite": "https://www.cityhall.lima.oh.us",
     "tab": "main",
-    "lat": 40.735,
-    "lng": -84.099
+    "lat": 40.762917,
+    "lng": -84.157004,
+    "unitid": 204486,
+    "county": "Allen",
+    "countyFips": "39003"
   },
   {
     "name": "University of Rio Grande",
@@ -1407,8 +1690,11 @@
     "website": "https://www.rio.edu",
     "cityWebsite": "https://www.gallipolisohio.com",
     "tab": "main",
-    "lat": 38.874,
-    "lng": -82.372
+    "lat": 38.881764,
+    "lng": -82.378852,
+    "unitid": 205203,
+    "county": "Gallia",
+    "countyFips": "39053"
   },
   {
     "name": "University of Toledo",
@@ -1424,8 +1710,11 @@
     "website": "https://www.utoledo.edu",
     "cityWebsite": "https://www.toledo.oh.gov",
     "tab": "main",
-    "lat": 41.658,
-    "lng": -83.612
+    "lat": 41.660572,
+    "lng": -83.614714,
+    "unitid": 206084,
+    "county": "Lucas",
+    "countyFips": "39095"
   },
   {
     "name": "Ursuline College",
@@ -1441,8 +1730,11 @@
     "website": "https://www.ursuline.edu",
     "cityWebsite": "https://www.pepperpike.org",
     "tab": "main",
-    "lat": 41.483,
-    "lng": -81.472
+    "lat": 41.497035,
+    "lng": -81.465118,
+    "unitid": 206349,
+    "county": "Cuyahoga",
+    "countyFips": "39035"
   },
   {
     "name": "Walsh University",
@@ -1458,8 +1750,11 @@
     "website": "https://www.walsh.edu",
     "cityWebsite": "https://www.northcantonohio.gov",
     "tab": "main",
-    "lat": 40.876,
-    "lng": -81.409
+    "lat": 40.873908,
+    "lng": -81.369931,
+    "unitid": 206437,
+    "county": "Stark",
+    "countyFips": "39151"
   },
   {
     "name": "Washington State Community College",
@@ -1475,8 +1770,11 @@
     "website": "https://www.wscc.edu",
     "cityWebsite": "https://www.mariettaoh.net",
     "tab": "main",
-    "lat": 39.414,
-    "lng": -81.465
+    "lat": 39.430824,
+    "lng": -81.43392,
+    "unitid": 206446,
+    "county": "Washington",
+    "countyFips": "39167"
   },
   {
     "name": "Wilberforce University",
@@ -1492,8 +1790,12 @@
     "website": "https://www.wilberforce.edu",
     "cityWebsite": "https://www.xenia.oh.us",
     "tab": "main",
-    "lat": 39.716,
-    "lng": -83.876
+    "lat": 39.707291,
+    "lng": -83.880595,
+    "unitid": 206491,
+    "county": "Greene",
+    "countyFips": "39057",
+    "hbcu": true
   },
   {
     "name": "Wilmington College",
@@ -1509,8 +1811,11 @@
     "website": "https://www.wilmington.edu",
     "cityWebsite": "https://www.wilmingtonohio.gov",
     "tab": "main",
-    "lat": 39.445,
-    "lng": -83.823
+    "lat": 39.444744,
+    "lng": -83.818342,
+    "unitid": 206507,
+    "county": "Clinton",
+    "countyFips": "39027"
   },
   {
     "name": "Wittenberg University",
@@ -1526,8 +1831,11 @@
     "website": "https://www.wittenberg.edu",
     "cityWebsite": "https://www.springfieldohio.gov",
     "tab": "main",
-    "lat": 39.926,
-    "lng": -83.819
+    "lat": 39.934029,
+    "lng": -83.815445,
+    "unitid": 206525,
+    "county": "Clark",
+    "countyFips": "39023"
   },
   {
     "name": "Wright State University",
@@ -1543,8 +1851,11 @@
     "website": "https://www.wright.edu",
     "cityWebsite": "https://www.fairborn.com",
     "tab": "main",
-    "lat": 39.781,
-    "lng": -84.054
+    "lat": 39.780634,
+    "lng": -84.064881,
+    "unitid": 206604,
+    "county": "Greene",
+    "countyFips": "39057"
   },
   {
     "name": "Xavier University",
@@ -1560,8 +1871,11 @@
     "website": "https://www.xavier.edu",
     "cityWebsite": "https://www.cincinnati-oh.gov",
     "tab": "main",
-    "lat": 39.152,
-    "lng": -84.472
+    "lat": 39.149547,
+    "lng": -84.47465,
+    "unitid": 206622,
+    "county": "Hamilton",
+    "countyFips": "39061"
   },
   {
     "name": "Youngstown State University",
@@ -1577,8 +1891,11 @@
     "website": "https://www.ysu.edu",
     "cityWebsite": "https://www.youngstownohio.gov",
     "tab": "main",
-    "lat": 41.099,
-    "lng": -80.645
+    "lat": 41.104928,
+    "lng": -80.64659,
+    "unitid": 206695,
+    "county": "Mahoning",
+    "countyFips": "39099"
   },
   {
     "name": "Zane State College",
@@ -1594,8 +1911,11 @@
     "website": "https://www.zanestate.edu",
     "cityWebsite": "https://www.coz.org",
     "tab": "main",
-    "lat": 39.935,
-    "lng": -82.033
+    "lat": 39.96241,
+    "lng": -82.031198,
+    "unitid": 204255,
+    "county": "Muskingum",
+    "countyFips": "39119"
   },
   {
     "name": "Kent State - Ashtabula",
@@ -1611,8 +1931,12 @@
     "website": "https://www.kent.edu/ashtabula",
     "cityWebsite": "https://www.ashtabula.com",
     "tab": "branch",
-    "lat": 41.852,
-    "lng": -80.79
+    "lat": 41.888296,
+    "lng": -80.830377,
+    "unitid": 203447,
+    "county": "Ashtabula",
+    "countyFips": "39007",
+    "sector": "4-Year"
   },
   {
     "name": "Kent State - East Liverpool",
@@ -1628,8 +1952,12 @@
     "website": "https://www.kent.edu/eastliverpool",
     "cityWebsite": "https://www.eastliverpoolohio.gov",
     "tab": "branch",
-    "lat": 40.618,
-    "lng": -80.564
+    "lat": 40.616966,
+    "lng": -80.576702,
+    "unitid": 203456,
+    "county": "Columbiana",
+    "countyFips": "39029",
+    "sector": "4-Year"
   },
   {
     "name": "Kent State - Geauga",
@@ -1645,8 +1973,12 @@
     "website": "https://www.kent.edu/geauga",
     "cityWebsite": "https://www.burtonohio.gov",
     "tab": "branch",
-    "lat": 41.466,
-    "lng": -81.148
+    "lat": 41.483727,
+    "lng": -81.143085,
+    "unitid": 203526,
+    "county": "Geauga",
+    "countyFips": "39055",
+    "sector": "4-Year"
   },
   {
     "name": "Kent State - Salem",
@@ -1662,8 +1994,12 @@
     "website": "https://www.kent.edu/salem",
     "cityWebsite": "https://www.cityofsalemohio.org",
     "tab": "branch",
-    "lat": 40.901,
-    "lng": -80.868
+    "lat": 40.86408,
+    "lng": -80.835458,
+    "unitid": 203492,
+    "county": "Columbiana",
+    "countyFips": "39029",
+    "sector": "4-Year"
   },
   {
     "name": "Kent State - Stark",
@@ -1679,8 +2015,12 @@
     "website": "https://www.kent.edu/stark",
     "cityWebsite": "https://www.northcantonohio.gov",
     "tab": "branch",
-    "lat": 40.874,
-    "lng": -81.412
+    "lat": 40.868568,
+    "lng": -81.43731,
+    "unitid": 203465,
+    "county": "Stark",
+    "countyFips": "39151",
+    "sector": "4-Year"
   },
   {
     "name": "Kent State - Trumbull",
@@ -1696,8 +2036,12 @@
     "website": "https://www.kent.edu/trumbull",
     "cityWebsite": "https://www.cityofwarren.org",
     "tab": "branch",
-    "lat": 41.233,
-    "lng": -80.818
+    "lat": 41.278748,
+    "lng": -80.836233,
+    "unitid": 203474,
+    "county": "Trumbull",
+    "countyFips": "39155",
+    "sector": "4-Year"
   },
   {
     "name": "Kent State - Tuscarawas",
@@ -1713,8 +2057,12 @@
     "website": "https://www.kent.edu/tuscarawas",
     "cityWebsite": "https://www.newphiladelphiaohio.org",
     "tab": "branch",
-    "lat": 40.492,
-    "lng": -81.447
+    "lat": 40.467736,
+    "lng": -81.407707,
+    "unitid": 203483,
+    "county": "Tuscarawas",
+    "countyFips": "39157",
+    "sector": "4-Year"
   },
   {
     "name": "Miami University - Hamilton",
@@ -1730,8 +2078,12 @@
     "website": "https://www.miamioh.edu/regionals/campuses-locations/hamilton",
     "cityWebsite": "https://www.hamilton-oh.gov",
     "tab": "branch",
-    "lat": 39.4,
-    "lng": -84.549
+    "lat": 39.377448,
+    "lng": -84.563385,
+    "unitid": 204006,
+    "county": "Butler",
+    "countyFips": "39017",
+    "sector": "4-Year"
   },
   {
     "name": "Miami University - Middletown",
@@ -1747,8 +2099,12 @@
     "website": "https://www.miamioh.edu/regionals/campuses-locations/middletown",
     "cityWebsite": "https://www.cityofmiddletown.org",
     "tab": "branch",
-    "lat": 39.525,
-    "lng": -84.395
+    "lat": 39.523776,
+    "lng": -84.35724,
+    "unitid": 204015,
+    "county": "Butler",
+    "countyFips": "39017",
+    "sector": "4-Year"
   },
   {
     "name": "Miami University - West Chester (VOA)",
@@ -1765,7 +2121,9 @@
     "cityWebsite": "https://www.westchesteroh.org",
     "tab": "branch",
     "lat": 39.345,
-    "lng": -84.404
+    "lng": -84.404,
+    "county": "Butler",
+    "countyFips": "39017"
   },
   {
     "name": "Ohio State - ATI (Wooster)",
@@ -1781,8 +2139,12 @@
     "website": "https://ati.osu.edu",
     "cityWebsite": "https://www.woosterohio.gov",
     "tab": "branch",
-    "lat": 40.815,
-    "lng": -81.922
+    "lat": 40.775194,
+    "lng": -81.922936,
+    "unitid": 204662,
+    "county": "Wayne",
+    "countyFips": "39169",
+    "sector": "2-Year"
   },
   {
     "name": "Ohio State - Lima",
@@ -1798,8 +2160,12 @@
     "website": "https://lima.osu.edu",
     "cityWebsite": "https://www.cityhall.lima.oh.us",
     "tab": "branch",
-    "lat": 40.728,
-    "lng": -84.093
+    "lat": 40.738521,
+    "lng": -84.02384,
+    "unitid": 204671,
+    "county": "Allen",
+    "countyFips": "39003",
+    "sector": "4-Year"
   },
   {
     "name": "Ohio State - Mansfield",
@@ -1815,8 +2181,12 @@
     "website": "https://mansfield.osu.edu",
     "cityWebsite": "https://www.ci.mansfield.oh.us",
     "tab": "branch",
-    "lat": 40.746,
-    "lng": -82.521
+    "lat": 40.796536,
+    "lng": -82.580194,
+    "unitid": 204680,
+    "county": "Richland",
+    "countyFips": "39139",
+    "sector": "4-Year"
   },
   {
     "name": "Ohio State - Marion",
@@ -1832,8 +2202,12 @@
     "website": "https://osumarion.osu.edu",
     "cityWebsite": "https://www.marionohio.us",
     "tab": "branch",
-    "lat": 40.586,
-    "lng": -82.989
+    "lat": 40.577779,
+    "lng": -83.090597,
+    "unitid": 204699,
+    "county": "Marion",
+    "countyFips": "39101",
+    "sector": "4-Year"
   },
   {
     "name": "Ohio State - Newark",
@@ -1849,8 +2223,12 @@
     "website": "https://newark.osu.edu",
     "cityWebsite": "https://www.newarkohio.net",
     "tab": "branch",
-    "lat": 40.077,
-    "lng": -82.399
+    "lat": 40.069314,
+    "lng": -82.447441,
+    "unitid": 204705,
+    "county": "Licking",
+    "countyFips": "39089",
+    "sector": "4-Year"
   },
   {
     "name": "Ohio University - Chillicothe",
@@ -1866,8 +2244,12 @@
     "website": "https://www.ohio.edu/chillicothe",
     "cityWebsite": "https://www.chillicotheohio.com",
     "tab": "branch",
-    "lat": 39.327,
-    "lng": -82.979
+    "lat": 39.329404,
+    "lng": -83.002175,
+    "unitid": 204820,
+    "county": "Ross",
+    "countyFips": "39141",
+    "sector": "4-Year"
   },
   {
     "name": "Ohio University - Eastern",
@@ -1883,8 +2265,12 @@
     "website": "https://www.ohio.edu/eastern",
     "cityWebsite": "https://www.stclairsvilleohio.gov",
     "tab": "branch",
-    "lat": 40.076,
-    "lng": -80.905
+    "lat": 40.073392,
+    "lng": -80.976073,
+    "unitid": 204802,
+    "county": "Belmont",
+    "countyFips": "39013",
+    "sector": "4-Year"
   },
   {
     "name": "Ohio University - Lancaster",
@@ -1900,8 +2286,12 @@
     "website": "https://www.ohio.edu/lancaster",
     "cityWebsite": "https://www.ci.lancaster.oh.us",
     "tab": "branch",
-    "lat": 39.716,
-    "lng": -82.598
+    "lat": 39.738752,
+    "lng": -82.586069,
+    "unitid": 204848,
+    "county": "Fairfield",
+    "countyFips": "39045",
+    "sector": "4-Year"
   },
   {
     "name": "Ohio University - Southern",
@@ -1917,8 +2307,12 @@
     "website": "https://www.ohio.edu/southern",
     "cityWebsite": "https://www.irontoncity.com",
     "tab": "branch",
-    "lat": 38.537,
-    "lng": -82.682
+    "lat": 38.524781,
+    "lng": -82.666876,
+    "unitid": 204839,
+    "county": "Lawrence",
+    "countyFips": "39087",
+    "sector": "4-Year"
   },
   {
     "name": "Ohio University - Zanesville",
@@ -1934,8 +2328,12 @@
     "website": "https://www.ohio.edu/zanesville",
     "cityWebsite": "https://www.coz.org",
     "tab": "branch",
-    "lat": 39.936,
-    "lng": -82.019
+    "lat": 39.96098,
+    "lng": -82.031063,
+    "unitid": 204866,
+    "county": "Muskingum",
+    "countyFips": "39119",
+    "sector": "4-Year"
   },
   {
     "name": "Wright State - Lake Campus",
@@ -1951,7 +2349,11 @@
     "website": "https://lake.wright.edu",
     "cityWebsite": "https://www.cityofcelina.com",
     "tab": "branch",
-    "lat": 40.536,
-    "lng": -84.568
+    "lat": 40.546074,
+    "lng": -84.509194,
+    "unitid": 206613,
+    "county": "Mercer",
+    "countyFips": "39107",
+    "sector": "4-Year"
   }
 ]
