@@ -427,15 +427,27 @@ body {
 .report-table tr.clickable { cursor: pointer; }
 .report-table tr.clickable:focus-visible { outline: 2px solid #002868; outline-offset: -2px; }
 
+/* ─── YOU ARE HERE DIALOG ─── */
+#modal.modal-wide { max-width: 900px; }
+.you-are-here { cursor: pointer; }
+.near-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 14px 0 8px; }
+.near-head h3 { font-size: 15px; color: #002868; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.near-foot { margin: 10px 0 0; }
+
 /* ─── LOCATE ME (on the map, under the zoom buttons) ─── */
-#locate-button {
+#locate-button, #pin-button {
   position: absolute; top: 88px; left: 10px; z-index: 900;
   display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px 0 8px;
   background: white; color: #002868; border: 2px solid rgba(0,0,0,0.2); border-radius: 4px;
   background-clip: padding-box; font-size: 12px; font-weight: 700; cursor: pointer;
 }
-#locate-button:hover { background: #f4f4f4; }
-#locate-button:focus-visible { outline: 2px solid #002868; outline-offset: 2px; }
+#locate-button:hover, #pin-button:hover { background: #f4f4f4; }
+#locate-button:focus-visible, #pin-button:focus-visible { outline: 2px solid #002868; outline-offset: 2px; }
+#pin-button { top: 130px; color: #c2410c; }
+#pin-button.active, #pin-button.active:hover { background: #c2410c; color: white; border-color: #9a3412; }
+#map.placing-pin, #map.placing-pin .leaflet-interactive { cursor: crosshair; }
+.dropped-pin .yah-label { background: #c2410c; }
+.dropped-pin .yah-label::after { border-top-color: #c2410c; }
 
 /* ─── OUT-OF-STATE NEIGHBORS ─── */
 .neighbor-swatch { width: 12px; height: 12px; border-radius: 3px; background: #6b7280; flex-shrink: 0; }

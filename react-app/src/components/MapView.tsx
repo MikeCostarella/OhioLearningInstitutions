@@ -31,6 +31,8 @@ const OSM_STREETS: TileSpec = {
 export interface UserLocation {
   lat: number;
   lng: number;
+  /** The browser's accuracy radius, in meters. */
+  accuracy: number;
   inArea: boolean;
 }
 
@@ -50,6 +52,17 @@ interface MapViewProps {
   flyTarget: MapPoint | null;
   activeBoundaries: Set<BoundaryLayerId>;
   locateRequest: number;
+  /** Where the visitor is, once Locate me has found them (kept by App). */
+  userLocation: UserLocation | null;
+  /** The You Are Here pin was clicked. */
+  onUserClick: () => void;
+  /** A pin the visitor dropped to look at another spot, if any. */
+  pin: MapPoint | null;
+  /** True while the next click on the map places the pin. */
+  placingPin: boolean;
+  /** The pin was placed or dragged to a new spot. */
+  onPinSet: (lat: number, lng: number, placed: boolean) => void;
+  onPinClick: () => void;
   onMarkerClick: (inst: Institution) => void;
   onNeighborClick: (n: Neighbor) => void;
   onLocated: (loc: UserLocation) => void;
@@ -65,12 +78,24 @@ function MapController({
   flyTarget,
   highlighted,
   locateRequest,
+  userLocation,
+  onUserClick,
+  pin,
+  placingPin,
+  onPinSet,
+  onPinClick,
   onLocated,
   onLocateError,
 }: {
   flyTarget: MapPoint | null;
   highlighted: MapPoint | null;
   locateRequest: number;
+  userLocation: UserLocation | null;
+  onUserClick: () => void;
+  pin: MapPoint | null;
+  placingPin: boolean;
+  onPinSet: (lat: number, lng: number, placed: boolean) => void;
+  onPinClick: () => void;
   onLocated: (loc: UserLocation) => void;
   onLocateError: (message: string) => void;
 }) {
@@ -111,6 +136,98 @@ function MapController({
     };
   }, [highlighted, map]);
 
+  // The You Are Here pin. It is drawn from App's stored location, so it comes
+  // back when the Map tab is reopened, and a click opens the what-is-near-me
+  // dialog.
+  useEffect(() => {
+    if (userRef.current) {
+      userRef.current.remove();
+      userRef.current = null;
+    }
+    if (!userLocation) return;
+    const userIcon = L.divIcon({
+      className: '',
+      html: `
+        <div class="you-are-here">
+          <div class="yah-label">You Are Here</div>
+          <svg class="yah-pin" width="32" height="42" viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 0C7.16 0 0 7.16 0 16c0 11 16 26 16 26s16-15 16-26C32 7.16 24.84 0 16 0z"
+                  fill="#2563eb" stroke="#ffffff" stroke-width="2.5"/>
+            <circle cx="16" cy="16" r="6" fill="#ffffff"/>
+          </svg>
+          <div class="yah-pulse"></div>
+        </div>`,
+      iconSize: [32, 54],
+      iconAnchor: [16, 42],
+    });
+    const marker = L.marker([userLocation.lat, userLocation.lng], {
+      icon: userIcon,
+      interactive: true,
+      keyboard: true,
+      title: 'You are here. Click for your location details and the schools near you',
+      alt: 'You are here',
+      zIndexOffset: 2000,
+    }).addTo(map);
+    marker.on('click', onUserClick);
+    userRef.current = marker;
+    return () => {
+      marker.remove();
+      if (userRef.current === marker) userRef.current = null;
+    };
+  }, [userLocation, map, onUserClick]);
+
+  // Placing mode: the next click on the map drops the pin there.
+  useEffect(() => {
+    if (!placingPin) return;
+    const el = map.getContainer();
+    el.classList.add('placing-pin');
+    const onClick = (e: L.LeafletMouseEvent) => onPinSet(e.latlng.lat, e.latlng.lng, true);
+    map.on('click', onClick);
+    return () => {
+      el.classList.remove('placing-pin');
+      map.off('click', onClick);
+    };
+  }, [placingPin, map, onPinSet]);
+
+  // The dropped pin: orange, draggable, and a click opens the same dialog as
+  // the You Are Here pin.
+  const pinRef = useRef<L.Marker | null>(null);
+  useEffect(() => {
+    if (!pin) return;
+    const icon = L.divIcon({
+      className: '',
+      html: `
+        <div class="you-are-here dropped-pin">
+          <div class="yah-label">Dropped pin</div>
+          <svg class="yah-pin" width="32" height="42" viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 0C7.16 0 0 7.16 0 16c0 11 16 26 16 26s16-15 16-26C32 7.16 24.84 0 16 0z"
+                  fill="#c2410c" stroke="#ffffff" stroke-width="2.5"/>
+            <circle cx="16" cy="16" r="6" fill="#ffffff"/>
+          </svg>
+        </div>`,
+      iconSize: [32, 54],
+      iconAnchor: [16, 42],
+    });
+    const marker = L.marker([pin.lat, pin.lng], {
+      icon,
+      draggable: true,
+      keyboard: true,
+      title: 'Dropped pin. Click for the details of this spot and the schools near it; drag to move it',
+      alt: 'Dropped pin',
+      zIndexOffset: 1900,
+    }).addTo(map);
+    marker.on('click', onPinClick);
+    marker.on('dragend', () => {
+      const p = marker.getLatLng();
+      onPinSet(p.lat, p.lng, false);
+    });
+    pinRef.current = marker;
+    return () => {
+      marker.remove();
+      if (pinRef.current === marker) pinRef.current = null;
+    };
+  }, [pin, map, onPinClick, onPinSet]);
+
   useEffect(() => {
     if (locateRequest === 0) return;
     if (!('geolocation' in navigator)) {
@@ -119,30 +236,8 @@ function MapController({
     }
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        const { latitude: lat, longitude: lng } = pos.coords;
+        const { latitude: lat, longitude: lng, accuracy } = pos.coords;
         const area = inOhio(lat, lng);
-
-        if (userRef.current) userRef.current.remove();
-        const userIcon = L.divIcon({
-          className: '',
-          html: `
-            <div class="you-are-here">
-              <div class="yah-label">You Are Here</div>
-              <svg class="yah-pin" width="32" height="42" viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg">
-                <path d="M16 0C7.16 0 0 7.16 0 16c0 11 16 26 16 26s16-15 16-26C32 7.16 24.84 0 16 0z"
-                      fill="#2563eb" stroke="#ffffff" stroke-width="2.5"/>
-                <circle cx="16" cy="16" r="6" fill="#ffffff"/>
-              </svg>
-              <div class="yah-pulse"></div>
-            </div>`,
-          iconSize: [32, 54],
-          iconAnchor: [16, 42],
-        });
-        userRef.current = L.marker([lat, lng], {
-          icon: userIcon,
-          interactive: false,
-          zIndexOffset: 2000,
-        }).addTo(map);
 
         if (area) {
           if (!hasFlownToUser.current) {
@@ -152,7 +247,7 @@ function MapController({
         } else {
           map.flyToBounds(OHIO_BOUNDS, { duration: 1.1, padding: [40, 40] });
         }
-        onLocated({ lat, lng, inArea: area });
+        onLocated({ lat, lng, accuracy, inArea: area });
       },
       (err) => {
         onLocateError(
@@ -217,6 +312,12 @@ export default function MapView({
   flyTarget,
   activeBoundaries,
   locateRequest,
+  userLocation,
+  onUserClick,
+  pin,
+  placingPin,
+  onPinSet,
+  onPinClick,
   onMarkerClick,
   onNeighborClick,
   onLocated,
@@ -246,6 +347,12 @@ export default function MapView({
         flyTarget={flyTarget}
         highlighted={highlighted}
         locateRequest={locateRequest}
+        userLocation={userLocation}
+        onUserClick={onUserClick}
+        pin={pin}
+        placingPin={placingPin}
+        onPinSet={onPinSet}
+        onPinClick={onPinClick}
         onLocated={onLocated}
         onLocateError={onLocateError}
       />

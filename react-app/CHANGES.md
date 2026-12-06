@@ -196,3 +196,24 @@ Brought the app up to the required checks in `FleetStandards/STANDARDS.md`.
 - **Menu's Filters section removed.** It duplicated the filter bar (and now the
   Legend). The menu is Views / Layers / Links. **Export CSV** moved to the List
   tab's toolbar and now exports exactly the rows listed, search included.
+
+## You Are Here Dialog (Dec 6 2026)
+
+- **The You Are Here pin is clickable.** Its dialog shows the fix (latitude,
+  longitude, accuracy), the county, city or village and township it falls in,
+  the distance to the Ohio line, and links to Google Maps and to that county in
+  the Ohio Counties hub.
+- **Schools near you:** counts within 10 / 25 / 50 miles, the nearest school,
+  nearest public university or branch and nearest community college, and a
+  sortable table of every institution within 50 miles (10, 25 or 100 on
+  request) with miles and compass direction, Ohio and out of state together.
+  A row opens that school's dialog; the list exports to CSV.
+- Distances are straight lines. The list ignores the map's filters.
+- **The pin now survives a tab switch:** the location is kept by the app
+  instead of by the map, so returning to the Map tab redraws it.
+- **Drop a pin:** a button under Locate me. Click it, then click the map, and
+  an orange pin lands there and opens the same dialog for that spot (county,
+  city or township, distance to the Ohio line, schools within 50 miles), to
+  see what living somewhere would put within reach. The pin can be dragged,
+  clicked again for its details, moved with the button, or removed from its
+  dialog.

@@ -10,6 +10,7 @@ import ListView from './components/ListView';
 import ReportsView from './components/ReportsView';
 import FilterBar from './components/FilterBar';
 import NeighborDetail from './components/NeighborDetail';
+import YouAreHereDetail from './components/YouAreHereDetail';
 import { TABS, parseHash, routeHash, type AppView, type ReportId, type Route } from './routes';
 import Footer from './components/Footer';
 import { institutions, neighbors } from './data';
@@ -60,6 +61,22 @@ export default function App() {
   // Out-of-state schools near Ohio: a context layer, on when the app opens.
   const [showNeighbors, setShowNeighbors] = useState(true);
   const [selectedNeighbor, setSelectedNeighbor] = useState<Neighbor | null>(null);
+  // Where the visitor is (after Locate me), and whether its dialog is open.
+  const [userLocation, setUserLocation] = useState<UserLocation | null>(null);
+  // Which spot's dialog is open: the visitor's fix, or a pin they dropped to
+  // see what living somewhere else would put within reach.
+  const [placeOpen, setPlaceOpen] = useState<'here' | 'pin' | null>(null);
+  const openHere = useCallback(() => setPlaceOpen('here'), []);
+  const [pin, setPin] = useState<MapPoint | null>(null);
+  const [placingPin, setPlacingPin] = useState(false);
+  const openPin = useCallback(() => setPlaceOpen('pin'), []);
+  const handlePinSet = useCallback((lat: number, lng: number, placed: boolean) => {
+    setPin({ lat, lng });
+    setPlacingPin(false);
+    setToast(null);
+    // A fresh pin opens its details at once; a dragged one waits for a click.
+    if (placed) setPlaceOpen('pin');
+  }, []);
   const [activeBoundaries, setActiveBoundaries] = useState<Set<BoundaryLayerId>>(
     () => new Set(BOUNDARY_LAYERS.map((l) => l.id))
   );
@@ -116,6 +133,7 @@ export default function App() {
   }
 
   const handleLocated = useCallback((loc: UserLocation) => {
+    setUserLocation(loc);
     if (!loc.inArea) {
       setToast('You appear to be outside Ohio \u2014 showing the whole state.');
       window.setTimeout(() => setToast(null), 4000);
@@ -124,10 +142,14 @@ export default function App() {
     loadBoundary('counties')
       .then((counties) => {
         const county = findJurisdiction(loc.lat, loc.lng, counties);
-        setToast(county ? `You are here \u2014 ${county.name} County.` : 'You are here.');
+        setToast(
+          county
+            ? `You are here \u2014 ${county.name} County. Click the pin for what is near you.`
+            : 'You are here. Click the pin for what is near you.'
+        );
       })
       .catch(() => setToast('You are here.'))
-      .finally(() => window.setTimeout(() => setToast(null), 4000));
+      .finally(() => window.setTimeout(() => setToast(null), 6000));
   }, []);
 
   const handleLocateError = useCallback((message: string) => {
@@ -197,6 +219,12 @@ export default function App() {
             flyTarget={flyTarget}
             activeBoundaries={activeBoundaries}
             locateRequest={locateRequest}
+            userLocation={userLocation}
+            onUserClick={openHere}
+            pin={pin}
+            placingPin={placingPin}
+            onPinSet={handlePinSet}
+            onPinClick={openPin}
             onMarkerClick={setSelected}
             onLocated={handleLocated}
             onLocateError={handleLocateError}
@@ -240,6 +268,36 @@ export default function App() {
         )}
 
         {view === 'map' && (
+          <button
+            type="button"
+            id="pin-button"
+            className={placingPin ? 'active' : ''}
+            aria-pressed={placingPin}
+            title={
+              placingPin
+                ? 'Now click the map where you want the pin. Click here again to cancel'
+                : pin
+                  ? 'Move the pin: click here, then click the map. See what is near any spot, for example a place you might live'
+                  : 'Drop a pin: click here, then click the map. See what is near any spot, for example a place you might live'
+            }
+            onClick={() => {
+              const next = !placingPin;
+              setPlacingPin(next);
+              setToast(next ? 'Click the map where you want the pin.' : null);
+            }}
+          >
+            <svg viewBox="0 0 32 42" width="13" height="17" aria-hidden="true">
+              <path
+                d="M16 0C7.16 0 0 7.16 0 16c0 11 16 26 16 26s16-15 16-26C32 7.16 24.84 0 16 0z"
+                fill="currentColor"
+              />
+              <circle cx="16" cy="16" r="6" fill="#ffffff" />
+            </svg>
+            <span>{placingPin ? 'Click the map...' : pin ? 'Move pin' : 'Drop a pin'}</span>
+          </button>
+        )}
+
+        {view === 'map' && (
           <div id="right-rail">
             <Legend
               defaultCollapsed={isMobile}
@@ -261,6 +319,18 @@ export default function App() {
         institution={selected}
         onClose={() => setSelected(null)}
         onGoToMap={handleGoToMap}
+      />
+
+      <YouAreHereDetail
+        kind={placeOpen === 'pin' ? 'pin' : 'here'}
+        location={placeOpen === 'pin' ? pin : placeOpen === 'here' ? userLocation : null}
+        onRemovePin={() => {
+          setPin(null);
+          setPlaceOpen(null);
+        }}
+        onClose={() => setPlaceOpen(null)}
+        onSelect={setSelected}
+        onSelectNeighbor={setSelectedNeighbor}
       />
 
       <NeighborDetail
