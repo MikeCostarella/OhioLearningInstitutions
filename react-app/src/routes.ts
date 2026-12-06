@@ -1,0 +1,54 @@
+// URL routes (fleet standard): every tab and report is reachable by URL.
+//   #/view/map   #/view/list   #/view/reports
+//   #/report/counties   #/report/types   #/report/largest
+
+export type AppView = 'map' | 'list' | 'reports';
+export type ReportId = 'counties' | 'types' | 'largest';
+
+export interface Route {
+  view: AppView;
+  report: ReportId;
+}
+
+export const TABS: { id: AppView; label: string }[] = [
+  { id: 'map', label: 'Map' },
+  { id: 'list', label: 'List' },
+  { id: 'reports', label: 'Reports' },
+];
+
+export const REPORTS: { id: ReportId; label: string; blurb: string }[] = [
+  {
+    id: 'counties',
+    label: 'By county',
+    blurb: 'Campuses and enrollment in each of Ohio’s 88 counties, including the counties with none.',
+  },
+  {
+    id: 'types',
+    label: 'By type and control',
+    blurb: 'How the institutions and their students split by type and by public or private control.',
+  },
+  {
+    id: 'largest',
+    label: 'Largest by enrollment',
+    blurb: 'Every institution ranked by enrollment. Click a row for its details.',
+  },
+];
+
+export const DEFAULT_ROUTE: Route = { view: 'map', report: 'counties' };
+
+export function parseHash(hash: string): Route {
+  const parts = hash.replace(/^#\/?/, '').split('?')[0].split('/').filter(Boolean);
+  if (parts[0] === 'view' && TABS.some((t) => t.id === parts[1])) {
+    return { ...DEFAULT_ROUTE, view: parts[1] as AppView };
+  }
+  if (parts[0] === 'report') {
+    const found = REPORTS.find((r) => r.id === parts[1]);
+    return { view: 'reports', report: found ? found.id : DEFAULT_ROUTE.report };
+  }
+  return DEFAULT_ROUTE;
+}
+
+export function routeHash(route: Route): string {
+  if (route.view === 'reports') return `#/report/${route.report}`;
+  return `#/view/${route.view}`;
+}

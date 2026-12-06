@@ -4,15 +4,26 @@ import type { Filters, InstitutionType, Control } from '../types';
 import { BOUNDARY_LAYERS, type BoundaryLayerId } from '../data/boundaries';
 import BaseMapPicker from '../vendor/basemaps/BaseMapPicker';
 import type { BaseMapId } from '../vendor/basemaps/basemaps';
+import { TABS, type AppView } from '../routes';
 
-type View = 'map' | 'list';
-type SectionId = 'views' | 'filters' | 'layers';
+type SectionId = 'views' | 'filters' | 'layers' | 'links';
+
+const GITHUB_REPO_URL = 'https://github.com/MikeCostarella/OhioLearningInstitutions';
+
+// Fleet standard (hub-links): every app links back to the hubs.
+const HUB_LINKS: { label: string; url: string }[] = [
+  { label: 'Ohio Counties Hub', url: 'https://mikecostarella.github.io/OhioCounties/' },
+  { label: 'MyWebSite', url: 'https://mikecostarella.github.io/MyWebSite/' },
+  { label: 'Statehouse Home', url: 'https://mikecostarella.github.io/StatehouseHome/' },
+  { label: 'GitHub Repository', url: GITHUB_REPO_URL },
+  { label: 'GitHub Actions', url: `${GITHUB_REPO_URL}/actions` },
+];
 
 interface MainMenuProps {
   open: boolean;
   onClose: () => void;
-  view: View;
-  onViewChange: (v: View) => void;
+  view: AppView;
+  onViewChange: (v: AppView) => void;
   /** Base map choice and its setter (useBaseMap in App). */
   baseMap: BaseMapId;
   onSetBaseMap: (id: BaseMapId) => void;
@@ -51,7 +62,11 @@ export default function MainMenu({
       if (e.key === 'Escape') onClose();
     }
     function onDown(e: MouseEvent) {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+      const target = e.target as Element;
+      // The menu button toggles the menu itself; closing here as well would
+      // make its click reopen it.
+      if (target.closest('.menu-button')) return;
+      if (menuRef.current && !menuRef.current.contains(target)) {
         onClose();
       }
     }
@@ -101,18 +116,15 @@ export default function MainMenu({
       {sec('views', 'Views')}
       {expanded.has('views') && (
         <div className="accordion-body">
-          <button
-            className={`menu-option ${view === 'map' ? 'selected' : ''}`}
-            onClick={() => onViewChange('map')}
-          >
-            &#128506;&nbsp; Map
-          </button>
-          <button
-            className={`menu-option ${view === 'list' ? 'selected' : ''}`}
-            onClick={() => onViewChange('list')}
-          >
-            &#9776;&nbsp; List
-          </button>
+          {TABS.map((t) => (
+            <button
+              key={t.id}
+              className={`menu-option ${view === t.id ? 'selected' : ''}`}
+              onClick={() => onViewChange(t.id)}
+            >
+              {t.label}
+            </button>
+          ))}
         </div>
       )}
 
@@ -177,6 +189,24 @@ export default function MainMenu({
           <button className="menu-btn" onClick={onLocate}>
             &#128205; Locate Me
           </button>
+        </div>
+      )}
+
+      {/* ── LINKS ── */}
+      {sec('links', 'Links')}
+      {expanded.has('links') && (
+        <div className="accordion-body">
+          {HUB_LINKS.map((l) => (
+            <a
+              className="menu-link"
+              key={l.url}
+              href={l.url}
+              target="_blank"
+              rel="noopener"
+            >
+              {l.label} <span aria-hidden="true">&#8599;</span>
+            </a>
+          ))}
         </div>
       )}
     </div>

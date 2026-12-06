@@ -1,14 +1,70 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Institution } from '../types';
 import { TYPE_BADGE_COLOR, CONTROL_COLOR } from '../utils/icons';
+import SortableTable, { type Column } from './SortableTable';
 
 interface ListViewProps {
   institutions: Institution[];
   onSelect: (inst: Institution) => void;
 }
 
+// Same breakpoint as the CSS: above it the list is a sortable table, at or
+// below it (phones) it is a stack of cards.
+const WIDE = '(min-width: 761px)';
+
+function useIsWide(): boolean {
+  const [wide, setWide] = useState(() => window.matchMedia(WIDE).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(WIDE);
+    const onChange = () => setWide(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  return wide;
+}
+
+const COLUMNS: Column<Institution>[] = [
+  {
+    key: 'name',
+    label: 'Institution',
+    value: (i) => i.name,
+    render: (i) => <span className="list-name">{i.name}</span>,
+  },
+  { key: 'city', label: 'City', value: (i) => i.city },
+  { key: 'zip', label: 'ZIP', value: (i) => i.zip },
+  {
+    key: 'type',
+    label: 'Type',
+    value: (i) => i.type,
+    render: (i) => (
+      <span className="badge" style={{ background: TYPE_BADGE_COLOR[i.type] }}>
+        {i.type}
+      </span>
+    ),
+  },
+  {
+    key: 'control',
+    label: 'Control',
+    value: (i) => i.control,
+    render: (i) => (
+      <span className="badge" style={{ background: CONTROL_COLOR[i.control] }}>
+        {i.control}
+      </span>
+    ),
+  },
+  { key: 'sector', label: 'Sector', value: (i) => i.sector ?? '' },
+  {
+    key: 'enrollment',
+    label: 'Enrollment',
+    value: (i) => i.enrollment ?? 0,
+    format: (i) => (i.enrollment ? i.enrollment.toLocaleString() : ''),
+    numeric: true,
+  },
+];
+
 export default function ListView({ institutions, onSelect }: ListViewProps) {
   const [query, setQuery] = useState('');
+  const wide = useIsWide();
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -28,33 +84,48 @@ export default function ListView({ institutions, onSelect }: ListViewProps) {
         <input
           className="list-search"
           placeholder="Search by name or city..."
+          aria-label="Search by name or city"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
         <span className="list-count">{filtered.length} shown</span>
       </div>
-      {filtered.map((inst) => (
-        <div
-          className="inst-card"
-          key={inst.name}
-          style={{ borderLeftColor: CONTROL_COLOR[inst.control] }}
-          onClick={() => onSelect(inst)}
-        >
-          <h3>{inst.name}</h3>
-          <div className="meta-line">
-            {inst.city}, {inst.state} {inst.zip}
-            {inst.enrollment ? ` \u2022 ${inst.enrollment.toLocaleString()} students` : ''}
-          </div>
-          <div className="badges">
-            <span className="badge" style={{ background: TYPE_BADGE_COLOR[inst.type] }}>
-              {inst.type}
-            </span>
-            <span className="badge" style={{ background: CONTROL_COLOR[inst.control] }}>
-              {inst.control}
-            </span>
-          </div>
+
+      {wide ? (
+        <div className="list-table-card">
+          <SortableTable
+            caption="Ohio learning institutions"
+            columns={COLUMNS}
+            rows={filtered}
+            rowKey={(i) => i.name}
+            initialSort={{ key: 'name', dir: 'asc' }}
+            onRowClick={onSelect}
+          />
         </div>
-      ))}
+      ) : (
+        filtered.map((inst) => (
+          <div
+            className="inst-card"
+            key={inst.name}
+            style={{ borderLeftColor: CONTROL_COLOR[inst.control] }}
+            onClick={() => onSelect(inst)}
+          >
+            <h3>{inst.name}</h3>
+            <div className="meta-line">
+              {inst.city}, {inst.state} {inst.zip}
+              {inst.enrollment ? ` • ${inst.enrollment.toLocaleString()} students` : ''}
+            </div>
+            <div className="badges">
+              <span className="badge" style={{ background: TYPE_BADGE_COLOR[inst.type] }}>
+                {inst.type}
+              </span>
+              <span className="badge" style={{ background: CONTROL_COLOR[inst.control] }}>
+                {inst.control}
+              </span>
+            </div>
+          </div>
+        ))
+      )}
     </div>
   );
 }

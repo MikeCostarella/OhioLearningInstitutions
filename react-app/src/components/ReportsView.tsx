@@ -1,0 +1,268 @@
+import { useEffect, useMemo, useState } from 'react';
+import type { FeatureCollection } from 'geojson';
+import type { Institution, InstitutionType } from '../types';
+import { ALL_TYPES } from '../types';
+import { loadBoundary } from '../data/boundaries';
+import { findJurisdiction } from '../utils/geo';
+import { exportRowsCSV } from '../utils/csv';
+import { REPORTS, type ReportId } from '../routes';
+import SortableTable, { type Column } from './SortableTable';
+
+interface ReportsViewProps {
+  /** The institutions passing the menu's filters. */
+  institutions: Institution[];
+  /** How many institutions exist before filtering. */
+  totalCount: number;
+  report: ReportId;
+  onReportChange: (id: ReportId) => void;
+  onSelect: (inst: Institution) => void;
+}
+
+interface CountyRow {
+  county: string;
+  total: number;
+  pub: number;
+  priv: number;
+  enrollment: number;
+  largest: string;
+}
+
+interface TypeRow {
+  type: InstitutionType | 'All types';
+  total: number;
+  pub: number;
+  priv: number;
+  enrollment: number;
+  share: number;
+}
+
+interface RankRow {
+  rank: number;
+  inst: Institution;
+}
+
+const pct = (n: number) => `${n.toFixed(1)}%`;
+
+function toCsv<T>(filename: string, columns: Column<T>[], rows: T[]) {
+  exportRowsCSV(
+    filename,
+    columns.map((c) => c.label),
+    rows.map((r) => columns.map((c) => c.value(r)))
+  );
+}
+
+export default function ReportsView({
+  institutions,
+  totalCount,
+  report,
+  onReportChange,
+  onSelect,
+}: ReportsViewProps) {
+  const meta = REPORTS.find((r) => r.id === report) ?? REPORTS[0];
+
+  // County boundaries are fetched on demand (same cached file the map uses).
+  const [counties, setCounties] = useState<FeatureCollection | null>(null);
+  const [countiesFailed, setCountiesFailed] = useState(false);
+  useEffect(() => {
+    if (report !== 'counties' || counties) return;
+    let alive = true;
+    loadBoundary('counties')
+      .then((c) => {
+        if (alive) setCounties(c);
+      })
+      .catch(() => {
+        if (alive) setCountiesFailed(true);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [report, counties]);
+
+  // ── By county ──
+  const countyData = useMemo(() => {
+    if (!counties) return null;
+    const rows = new Map<string, CountyRow & { top: number }>();
+    for (const f of counties.features) {
+      const name = String((f.properties as Record<string, unknown> | null)?.name ?? '');
+      if (name) rows.set(name, { county: name, total: 0, pub: 0, priv: 0, enrollment: 0, largest: '', top: -1 });
+    }
+    let unplaced = 0;
+    for (const i of institutions) {
+      const hit = findJurisdiction(i.lat, i.lng, counties);
+      const row = hit ? rows.get(hit.name) : undefined;
+      if (!row) {
+        unplaced += 1;
+        continue;
+      }
+      row.total += 1;
+      if (i.control === 'Public') row.pub += 1;
+      else row.priv += 1;
+      const enr = i.enrollment ?? 0;
+      row.enrollment += enr;
+      if (enr > row.top) {
+        row.top = enr;
+        row.largest = i.name;
+      }
+    }
+    const list: CountyRow[] = [...rows.values()];
+    return { list, unplaced, withAny: list.filter((r) => r.total > 0).length };
+  }, [counties, institutions]);
+
+  const countyColumns: Column<CountyRow>[] = [
+    { key: 'county', label: 'County', value: (r) => r.county },
+    { key: 'total', label: 'Campuses', value: (r) => r.total, numeric: true },
+    { key: 'pub', label: 'Public', value: (r) => r.pub, numeric: true },
+    { key: 'priv', label: 'Private', value: (r) => r.priv, numeric: true },
+    { key: 'enrollment', label: 'Enrollment', value: (r) => r.enrollment, numeric: true },
+    { key: 'largest', label: 'Largest campus', value: (r) => r.largest },
+  ];
+
+  // ── By type and control ──
+  const typeRows = useMemo(() => {
+    const all = institutions.reduce((s, i) => s + (i.enrollment ?? 0), 0);
+    const make = (type: TypeRow['type'], set: Institution[]): TypeRow => {
+      const enrollment = set.reduce((s, i) => s + (i.enrollment ?? 0), 0);
+      return {
+        type,
+        total: set.length,
+        pub: set.filter((i) => i.control === 'Public').length,
+        priv: set.filter((i) => i.control === 'Private').length,
+        enrollment,
+        share: all ? (enrollment / all) * 100 : 0,
+      };
+    };
+    const rows = ALL_TYPES.map((t) => make(t, institutions.filter((i) => i.type === t)));
+    return { rows, totalRow: make('All types', institutions) };
+  }, [institutions]);
+
+  const typeColumns: Column<TypeRow>[] = [
+    { key: 'type', label: 'Type', value: (r) => r.type },
+    { key: 'total', label: 'Institutions', value: (r) => r.total, numeric: true },
+    { key: 'pub', label: 'Public', value: (r) => r.pub, numeric: true },
+    { key: 'priv', label: 'Private', value: (r) => r.priv, numeric: true },
+    { key: 'enrollment', label: 'Enrollment', value: (r) => r.enrollment, numeric: true },
+    { key: 'share', label: 'Share of enrollment', value: (r) => r.share, format: (r) => pct(r.share), numeric: true },
+  ];
+
+  // ── Largest by enrollment ──
+  const rankRows = useMemo<RankRow[]>(
+    () =>
+      [...institutions]
+        .sort((a, b) => (b.enrollment ?? 0) - (a.enrollment ?? 0) || a.name.localeCompare(b.name))
+        .map((inst, idx) => ({ rank: idx + 1, inst })),
+    [institutions]
+  );
+
+  const rankColumns: Column<RankRow>[] = [
+    { key: 'rank', label: '#', value: (r) => r.rank, numeric: true },
+    { key: 'name', label: 'Institution', value: (r) => r.inst.name },
+    { key: 'city', label: 'City', value: (r) => r.inst.city },
+    { key: 'type', label: 'Type', value: (r) => r.inst.type },
+    { key: 'control', label: 'Control', value: (r) => r.inst.control },
+    { key: 'enrollment', label: 'Enrollment', value: (r) => r.inst.enrollment ?? 0, numeric: true },
+  ];
+
+  const filtered = institutions.length !== totalCount;
+
+  return (
+    <div id="reports-view">
+      <div className="report-picker" role="tablist" aria-label="Reports">
+        {REPORTS.map((r) => (
+          <button
+            key={r.id}
+            type="button"
+            role="tab"
+            aria-selected={r.id === meta.id}
+            className={r.id === meta.id ? 'active' : ''}
+            onClick={() => onReportChange(r.id)}
+          >
+            {r.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="report-card">
+        <div className="report-head">
+          <div>
+            <h2>{meta.label}</h2>
+            <p>{meta.blurb}</p>
+          </div>
+          <button
+            type="button"
+            className="report-export"
+            disabled={meta.id === 'counties' && !countyData}
+            onClick={() => {
+              if (meta.id === 'counties' && countyData) {
+                toCsv('ohio-learning-institutions-by-county.csv', countyColumns, countyData.list);
+              } else if (meta.id === 'types') {
+                toCsv('ohio-learning-institutions-by-type.csv', typeColumns, [...typeRows.rows, typeRows.totalRow]);
+              } else if (meta.id === 'largest') {
+                toCsv('ohio-learning-institutions-by-enrollment.csv', rankColumns, rankRows);
+              }
+            }}
+          >
+            &#11015; Export CSV
+          </button>
+        </div>
+
+        {filtered && (
+          <p className="report-note">
+            Filters are on: this report covers {institutions.length} of {totalCount} institutions. Clear them
+            in the filter row above.
+          </p>
+        )}
+
+        {meta.id === 'counties' &&
+          (countyData ? (
+            <>
+              <p className="report-summary">
+                <strong>{countyData.withAny}</strong> of {countyData.list.length} counties have at least one
+                campus; <strong>{countyData.list.length - countyData.withAny}</strong> have none.
+                {countyData.unplaced > 0 &&
+                  ` ${countyData.unplaced} could not be placed in a county from their map coordinates.`}
+              </p>
+              <SortableTable
+                caption="Campuses and enrollment by county"
+                columns={countyColumns}
+                rows={countyData.list}
+                rowKey={(r) => r.county}
+                initialSort={{ key: 'total', dir: 'desc' }}
+              />
+            </>
+          ) : (
+            <p className="report-note">
+              {countiesFailed ? 'The county boundaries could not be loaded. Check the connection and reopen this report.' : 'Loading county boundaries…'}
+            </p>
+          ))}
+
+        {meta.id === 'types' && (
+          <>
+            <p className="report-summary">
+              <strong>{typeRows.totalRow.total}</strong> institutions enroll{' '}
+              <strong>{typeRows.totalRow.enrollment.toLocaleString()}</strong> students: {typeRows.totalRow.pub}{' '}
+              public and {typeRows.totalRow.priv} private.
+            </p>
+            <SortableTable
+              caption="Institutions and enrollment by type"
+              columns={typeColumns}
+              rows={typeRows.rows}
+              rowKey={(r) => r.type}
+              initialSort={{ key: 'enrollment', dir: 'desc' }}
+            />
+          </>
+        )}
+
+        {meta.id === 'largest' && (
+          <SortableTable
+            caption="Institutions ranked by enrollment"
+            columns={rankColumns}
+            rows={rankRows}
+            rowKey={(r) => r.inst.name}
+            initialSort={{ key: 'rank', dir: 'asc' }}
+            onRowClick={(r) => onSelect(r.inst)}
+          />
+        )}
+      </div>
+    </div>
+  );
+}

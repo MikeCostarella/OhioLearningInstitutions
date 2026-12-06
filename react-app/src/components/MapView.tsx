@@ -12,7 +12,7 @@ import L from 'leaflet';
 import type { FeatureCollection } from 'geojson';
 import type { Institution } from '../types';
 import { makeLeafletIcon } from '../utils/icons';
-import { OHIO_CENTER, OHIO_BOUNDS } from '../data';
+import { OHIO_BOUNDS } from '../data';
 import {
   BOUNDARY_LAYERS,
   loadBoundary,
@@ -188,6 +188,18 @@ function BoundaryLayer({ id }: { id: BoundaryLayerId }) {
   );
 }
 
+// The map's box changes when the filter panel above it opens or closes.
+// Leaflet only watches the window, so tell it when its own container resizes.
+function ResizeWatcher() {
+  const map = useMap();
+  useEffect(() => {
+    const ro = new ResizeObserver(() => map.invalidateSize());
+    ro.observe(map.getContainer());
+    return () => ro.disconnect();
+  }, [map]);
+  return null;
+}
+
 export default function MapView({
   baseMap = 'streets',
   institutions,
@@ -200,10 +212,20 @@ export default function MapView({
   onLocateError,
 }: MapViewProps) {
   return (
-    <MapContainer id="map" center={OHIO_CENTER} zoom={7} zoomControl={true}>
+    // Open with the whole state fitted to the window, whatever its size: a fixed
+    // zoom left Ohio small on a large desktop monitor. Quarter-step zoom lets
+    // the fit use the space instead of rounding down a whole level.
+    <MapContainer
+      id="map"
+      bounds={OHIO_BOUNDS}
+      boundsOptions={{ padding: [20, 20] }}
+      zoomSnap={0.25}
+      zoomControl={true}
+    >
       {/* OSM streets, or OSIP aerial (+ CARTO labels for hybrid); see
           vendor/basemaps. Moves maxZoom with the choice (aerial to 21). */}
       <BaseMapLayers baseMap={baseMap} streets={OSM_STREETS} streetsLabels={null} />
+      <ResizeWatcher />
 
       {BOUNDARY_LAYERS.filter((l) => activeBoundaries.has(l.id)).map((layer) => (
         <BoundaryLayer key={layer.id} id={layer.id} />

@@ -7,6 +7,10 @@ import Legend from './components/Legend';
 import DetailModal from './components/DetailModal';
 import MapView, { type UserLocation } from './components/MapView';
 import ListView from './components/ListView';
+import ReportsView from './components/ReportsView';
+import FilterBar from './components/FilterBar';
+import { TABS, parseHash, routeHash, type AppView, type ReportId, type Route } from './routes';
+import Footer from './components/Footer';
 import { institutions } from './data';
 import { exportInstitutionsCSV } from './utils/csv';
 import { findJurisdiction } from './utils/geo';
@@ -22,11 +26,30 @@ function defaultFilters(): Filters {
   };
 }
 
-type View = 'map' | 'list';
-
 export default function App() {
   const [filters, setFilters] = useState<Filters>(defaultFilters);
-  const [view, setView] = useState<View>('map');
+  // The tab and report live in the URL hash (#/view/list, #/report/counties) so
+  // each can be linked to directly and the Back button moves between them.
+  const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash));
+  const view = route.view;
+  useEffect(() => {
+    const onHash = () => setRoute(parseHash(window.location.hash));
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+  const navigate = useCallback((next: Route) => {
+    setRoute(next);
+    const hash = routeHash(next);
+    if (window.location.hash !== hash) window.location.hash = hash;
+  }, []);
+  const setView = useCallback(
+    (v: AppView) => navigate({ ...route, view: v }),
+    [navigate, route]
+  );
+  const setReport = useCallback(
+    (id: ReportId) => navigate({ view: 'reports', report: id }),
+    [navigate]
+  );
   const [baseMap, setBaseMap] = useBaseMap();
   const [menuOpen, setMenuOpen] = useState(false);
   const [selected, setSelected] = useState<Institution | null>(null);
@@ -36,7 +59,6 @@ export default function App() {
     () => new Set(BOUNDARY_LAYERS.map((l) => l.id))
   );
   const [locateRequest, setLocateRequest] = useState(0);
-  const [autoLocate, setAutoLocate] = useState(true);
   const [toast, setToast] = useState<string | null>(null);
 
   // Mobile is treated as <=760px (matches the CSS breakpoint); used to start
@@ -68,21 +90,16 @@ export default function App() {
     });
   }
 
-  // Auto-prompt for location once on first load.
-  useEffect(() => {
-    setLocateRequest((n) => n + 1);
-  }, []);
-
+  // A statewide app opens on the whole state. Location is asked for only when
+  // Locate Me is pressed (as Near Me works in the other statewide apps).
   function handleLocate() {
     setView('map');
     setMenuOpen(false);
-    setAutoLocate(false);
     setToast('Locating\u2026');
     setLocateRequest((n) => n + 1);
   }
 
   const handleLocated = useCallback((loc: UserLocation) => {
-    setAutoLocate(false);
     if (!loc.inArea) {
       setToast('You appear to be outside Ohio \u2014 showing the whole state.');
       window.setTimeout(() => setToast(null), 4000);
@@ -97,75 +114,104 @@ export default function App() {
       .finally(() => window.setTimeout(() => setToast(null), 4000));
   }, []);
 
-  const handleLocateError = useCallback(
-    (message: string) => {
-      // Don't nag with an error toast on the silent auto-prompt (e.g. denied).
-      if (autoLocate) {
-        setAutoLocate(false);
-        return;
-      }
-      setToast(message);
-      window.setTimeout(() => setToast(null), 4000);
-    },
-    [autoLocate]
-  );
+  const handleLocateError = useCallback((message: string) => {
+    setToast(message);
+    window.setTimeout(() => setToast(null), 4000);
+  }, []);
 
   return (
-    <>
-      <Header
-        onToggleMenu={() => setMenuOpen((o) => !o)}
-        menuOpen={menuOpen}
-      />
-
-      <MainMenu
-        open={menuOpen}
-        onClose={() => setMenuOpen(false)}
-        view={view}
-        onViewChange={(v) => {
-          setView(v);
-          setMenuOpen(false);
-        }}
-        baseMap={baseMap}
-        onSetBaseMap={setBaseMap}
-        filters={filters}
-        onFiltersChange={setFilters}
-        onResetFilters={() => setFilters(defaultFilters())}
-        onExport={() => exportInstitutionsCSV(visible)}
-        activeBoundaries={activeBoundaries}
-        onToggleBoundary={toggleBoundary}
-        onLocate={handleLocate}
-      />
-
-      {view === 'map' ? (
-        <MapView
-          baseMap={baseMap}
-          institutions={visible}
-          highlighted={highlighted}
-          flyTarget={flyTarget}
-          activeBoundaries={activeBoundaries}
-          locateRequest={locateRequest}
-          onMarkerClick={setSelected}
-          onLocated={handleLocated}
-          onLocateError={handleLocateError}
+    <div id="app">
+      <div id="header-wrap">
+        <Header
+          onToggleMenu={() => setMenuOpen((o) => !o)}
+          menuOpen={menuOpen}
         />
-      ) : (
-        <ListView institutions={visible} onSelect={setSelected} />
-      )}
 
-      {view === 'map' && (
-        <div id="right-rail">
-          <Legend defaultCollapsed={isMobile} />
-          <TotalsPanel visible={visible} defaultCollapsed={isMobile} />
-        </div>
-      )}
+        <MainMenu
+          open={menuOpen}
+          onClose={() => setMenuOpen(false)}
+          view={view}
+          onViewChange={(v) => {
+            setView(v);
+            setMenuOpen(false);
+          }}
+          baseMap={baseMap}
+          onSetBaseMap={setBaseMap}
+          filters={filters}
+          onFiltersChange={setFilters}
+          onResetFilters={() => setFilters(defaultFilters())}
+          onExport={() => exportInstitutionsCSV(visible)}
+          activeBoundaries={activeBoundaries}
+          onToggleBoundary={toggleBoundary}
+          onLocate={handleLocate}
+        />
+      </div>
 
-      {toast && <div id="toast">{toast}</div>}
+      <nav className="tabs" role="tablist" aria-label="Views">
+        {TABS.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            aria-selected={view === t.id}
+            className={view === t.id ? 'active' : ''}
+            onClick={() => setView(t.id)}
+          >
+            {t.label}
+          </button>
+        ))}
+      </nav>
+
+      <FilterBar
+        filters={filters}
+        onChange={setFilters}
+        onReset={() => setFilters(defaultFilters())}
+        shown={visible.length}
+        total={institutions.length}
+      />
+
+      <div id="content">
+        {view === 'map' && (
+          <MapView
+            baseMap={baseMap}
+            institutions={visible}
+            highlighted={highlighted}
+            flyTarget={flyTarget}
+            activeBoundaries={activeBoundaries}
+            locateRequest={locateRequest}
+            onMarkerClick={setSelected}
+            onLocated={handleLocated}
+            onLocateError={handleLocateError}
+          />
+        )}
+        {view === 'list' && <ListView institutions={visible} onSelect={setSelected} />}
+        {view === 'reports' && (
+          <ReportsView
+            institutions={visible}
+            totalCount={institutions.length}
+            report={route.report}
+            onReportChange={setReport}
+            onSelect={setSelected}
+          />
+        )}
+
+        {view === 'map' && (
+          <div id="right-rail">
+            <Legend defaultCollapsed={isMobile} />
+            <TotalsPanel visible={visible} defaultCollapsed={isMobile} />
+          </div>
+        )}
+
+        {toast && <div id="toast">{toast}</div>}
+      </div>
+
+      <Footer />
 
       <DetailModal
         institution={selected}
         onClose={() => setSelected(null)}
         onGoToMap={handleGoToMap}
       />
-    </>
+    </div>
   );
 }

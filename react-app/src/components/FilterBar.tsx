@@ -1,0 +1,140 @@
+import { useState } from 'react';
+import { ALL_TYPES, ALL_CONTROLS } from '../types';
+import type { Filters, InstitutionType, Control } from '../types';
+import { TYPE_BADGE_COLOR, CONTROL_COLOR } from '../utils/icons';
+
+interface FilterBarProps {
+  filters: Filters;
+  onChange: (f: Filters) => void;
+  onReset: () => void;
+  shown: number;
+  total: number;
+}
+
+/**
+ * The strip under the tabs, on every tab: a Filters button that opens the
+ * filter choices, and a chip for each filter that is on. A chip's x turns that
+ * one off; Clear all turns them all off. The same filters as the menu's
+ * Filters section.
+ */
+export default function FilterBar({ filters, onChange, onReset, shown, total }: FilterBarProps) {
+  const [open, setOpen] = useState(false);
+
+  const typesOn = filters.types.size < ALL_TYPES.length;
+  const controlsOn = filters.controls.size < ALL_CONTROLS.length;
+  const anyOn = typesOn || controlsOn;
+
+  function toggleType(t: InstitutionType) {
+    const types = new Set(filters.types);
+    types.has(t) ? types.delete(t) : types.add(t);
+    onChange({ ...filters, types });
+  }
+  function toggleControl(c: Control) {
+    const controls = new Set(filters.controls);
+    controls.has(c) ? controls.delete(c) : controls.add(c);
+    onChange({ ...filters, controls });
+  }
+  // Removing a chip drops that value; dropping the last one would show
+  // nothing, so that clears the whole group instead.
+  function removeType(t: InstitutionType) {
+    const types = new Set(filters.types);
+    types.delete(t);
+    onChange({ ...filters, types: types.size ? types : new Set(ALL_TYPES) });
+  }
+  function removeControl(c: Control) {
+    const controls = new Set(filters.controls);
+    controls.delete(c);
+    onChange({ ...filters, controls: controls.size ? controls : new Set(ALL_CONTROLS) });
+  }
+
+  const onCount = (typesOn ? 1 : 0) + (controlsOn ? 1 : 0);
+
+  return (
+    <div className="filter-bar">
+      <div className="filter-row">
+        <button
+          type="button"
+          className={`filter-toggle ${open ? 'open' : ''}`}
+          aria-expanded={open}
+          aria-controls="filter-panel"
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span className="filter-chevron" aria-hidden="true">&#9656;</span>
+          Filters{onCount > 0 ? ` (${onCount})` : ''}
+        </button>
+
+        <div className="filter-chips" aria-label="Filters that are on">
+          {!anyOn && <span className="filter-none">No filters on</span>}
+          {typesOn && filters.types.size === 0 && <span className="filter-chip empty">No types selected</span>}
+          {typesOn &&
+            ALL_TYPES.filter((t) => filters.types.has(t)).map((t) => (
+              <span className="filter-chip" key={t}>
+                <span className="chip-dot" style={{ background: TYPE_BADGE_COLOR[t] }} />
+                {t}
+                <button type="button" aria-label={`Remove ${t}`} onClick={() => removeType(t)}>
+                  &#10005;
+                </button>
+              </span>
+            ))}
+          {controlsOn && filters.controls.size === 0 && (
+            <span className="filter-chip empty">No control selected</span>
+          )}
+          {controlsOn &&
+            ALL_CONTROLS.filter((c) => filters.controls.has(c)).map((c) => (
+              <span className="filter-chip" key={c}>
+                <span className="chip-dot" style={{ background: CONTROL_COLOR[c] }} />
+                {c}
+                <button type="button" aria-label={`Remove ${c}`} onClick={() => removeControl(c)}>
+                  &#10005;
+                </button>
+              </span>
+            ))}
+          {anyOn && (
+            <button type="button" className="filter-clear" onClick={onReset}>
+              Clear all
+            </button>
+          )}
+        </div>
+
+        <span className="filter-count">
+          {shown} of {total} shown
+        </span>
+      </div>
+
+      {open && (
+        <div className="filter-panel" id="filter-panel">
+          <div className="filter-group">
+            <div className="filter-group-title">Institution type</div>
+            {ALL_TYPES.map((t) => (
+              <button
+                type="button"
+                key={t}
+                className={`filter-pill ${filters.types.has(t) ? 'on' : ''}`}
+                aria-pressed={filters.types.has(t)}
+                onClick={() => toggleType(t)}
+              >
+                <span className="chip-dot" style={{ background: TYPE_BADGE_COLOR[t] }} />
+                {t}
+              </button>
+            ))}
+          </div>
+          <div className="filter-group">
+            <div className="filter-group-title">Control</div>
+            {ALL_CONTROLS.map((c) => (
+              <button
+                type="button"
+                key={c}
+                className={`filter-pill ${filters.controls.has(c) ? 'on' : ''}`}
+                aria-pressed={filters.controls.has(c)}
+                onClick={() => toggleControl(c)}
+              >
+                <span className="chip-dot" style={{ background: CONTROL_COLOR[c] }} />
+                {c}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

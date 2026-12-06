@@ -96,3 +96,52 @@ with the rest of the civic-map portfolio.
   where they aren't meaningful.
 - On **mobile (≤760px) the Legend and Totals start collapsed** by default
   (compact header bars, tap to expand), keeping the map unobstructed.
+
+## Fleet Standards Batch (Dec 6 2026)
+
+Brought the app up to the required checks in `FleetStandards/STANDARDS.md`.
+
+- **Links menu section** with the hubs (Ohio Counties Hub, MyWebSite, Statehouse
+  Home) and this repo's GitHub pages (`main-menu`, `hub-links`).
+- **Footer strip:** data year, "© 2026 Costarella Innovations, LLC. All rights
+  reserved." and the build timestamp (`footer`). The map, list, menu, right rail
+  and toast leave room for it.
+- **Link-preview tags** in `index.html` and a 1200x630 `public/og-image.png`
+  drawn by `tools/make-og-image.py` (`og-tags`, `og-url-self`, `og-image-file`).
+- **Pinch-zoom re-enabled:** removed `maximum-scale=1.0, user-scalable=no` from
+  the viewport tag (accessibility).
+- **`src/config/contact.ts`** and a **Suggest a Correction** button in the
+  institution dialog that emails that address.
+- **`CLAUDE.md`** agent instructions at the repo root.
+- **No auto-locate on load:** the app now opens on the whole state and asks for
+  location only when **Locate Me** is pressed, as Near Me works in the other
+  statewide apps. (Reverses the June "auto-locate on first load".)
+- **Opening view fits the window:** the map opens fitted to Ohio's bounds (in
+  quarter zoom steps) instead of a fixed zoom 7, so the state fills a large
+  desktop monitor as well as a phone.
+
+## Map / List / Reports Tabs (Dec 6 2026)
+
+- **Tab bar** under the header: Map, List, Reports (the fleet view-tabs
+  pattern). The menu's Views section lists the same three.
+- **Reports tab** with three reports, each sortable by any column and with its
+  own CSV export. They follow the menu's filters and say so when filters are on.
+  - *By county*: campuses, public/private split, enrollment and largest campus
+    for all 88 counties, including the counties with none.
+  - *By type and control*: institutions and enrollment by type, with each
+    type's share of enrollment.
+  - *Largest by enrollment*: every institution ranked; a row opens its dialog.
+- **URL routes** (`src/routes.ts`): `#/view/map`, `#/view/list`,
+  `#/view/reports`, `#/report/counties`, `#/report/types`, `#/report/largest`.
+  Browser Back moves between them.
+- **Layout** is now a column (header, tabs, content, footer) instead of
+  absolutely positioned layers, so the map, list and reports each fill the
+  space between the tabs and the footer at any header height.
+- **Menu button** now closes the menu as well as opening it.
+- **List tab is a table on desktop:** above 760px the list shows sortable
+  columns (Institution, City, ZIP, Type, Control, Sector, Enrollment) and a row
+  opens the dialog; phones keep the cards.
+- **Filter bar** under the tabs on every tab: a collapsible **Filters** panel
+  (institution type, control) and a **chip row** showing each filter that is
+  on, with an x per chip, **Clear all**, and an "N of 115 shown" count. Same
+  filters as the menu's Filters section.

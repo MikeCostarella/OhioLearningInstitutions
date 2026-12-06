@@ -15,7 +15,9 @@ Innovations, LLC. Linked from the
 
 - Plots every institution on a Leaflet map, color-coded by type (University,
   College, Community College, University Branch).
-- **Map** and **List** views of the same filtered set.
+- **Map**, **List** and **Reports** tabs over the same filtered set. Reports: by county, by type
+  and control, and largest by enrollment, each sortable with CSV export.
+- Every tab and report has its own URL (`#/view/list`, `#/report/counties`, ...).
 - **Filters** by institution type and control (public / private).
 - **Detail** modal per institution: address, control, sector (4-year / 2-year),
   enrollment, and links to the institution's and its city's websites.

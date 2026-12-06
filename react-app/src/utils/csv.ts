@@ -26,14 +26,9 @@ function escapeCell(value: unknown): string {
   return s;
 }
 
-export function exportInstitutionsCSV(rows: Institution[], filename = 'ohio-learning-institutions.csv') {
-  const header = COLUMNS.map((c) => c.label).join(',');
-  const body = rows
-    .map((r) => COLUMNS.map((c) => escapeCell(r[c.key])).join(','))
-    .join('\r\n');
+function download(csvBody: string, filename: string) {
   // UTF-8 BOM so Excel reads accented characters correctly
-  const csv = '\uFEFF' + header + '\r\n' + body;
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const blob = new Blob(['﻿' + csvBody], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -42,4 +37,18 @@ export function exportInstitutionsCSV(rows: Institution[], filename = 'ohio-lear
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
+}
+
+export function exportInstitutionsCSV(rows: Institution[], filename = 'ohio-learning-institutions.csv') {
+  const header = COLUMNS.map((c) => c.label).join(',');
+  const body = rows
+    .map((r) => COLUMNS.map((c) => escapeCell(r[c.key])).join(','))
+    .join('\r\n');
+  download(header + '\r\n' + body, filename);
+}
+
+/** Any table (the Reports tab): a header row plus rows of cell values. */
+export function exportRowsCSV(filename: string, headers: string[], rows: (string | number)[][]) {
+  const lines = [headers, ...rows].map((r) => r.map(escapeCell).join(','));
+  download(lines.join('\r\n'), filename);
 }

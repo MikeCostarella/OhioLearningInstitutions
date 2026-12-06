@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { UPDATE_RECIPIENT_EMAIL } from '../config/contact';
 import type { FeatureCollection } from 'geojson';
 import type { Institution } from '../types';
 import { TYPE_BADGE_COLOR, CONTROL_COLOR } from '../utils/icons';
@@ -197,6 +198,14 @@ export default function DetailModal({ institution, onClose, onGoToMap }: DetailM
                 &#127961; City Website
               </a>
             )}
+            <a
+              href={`mailto:${UPDATE_RECIPIENT_EMAIL}?subject=${encodeURIComponent(
+                `Ohio Learning Institutions correction: ${inst.name}`
+              )}`}
+              className="modal-link-btn btn-city"
+            >
+              &#9993; Suggest a Correction
+            </a>
           </div>
         </div>
       </div>
