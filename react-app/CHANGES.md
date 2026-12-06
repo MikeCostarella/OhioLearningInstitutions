@@ -169,3 +169,23 @@ Brought the app up to the required checks in `FleetStandards/STANDARDS.md`.
 - **Pipeline:** `tools/fetch-ipeds.py` (download), `tools/ipeds-crosswalk.csv`
   (hand-kept institution -> UNITID), `tools/build-data.py` (report, then
   `--apply`). Raw downloads are git-ignored.
+
+## Out-of-State Schools Near Ohio (Dec 6 2026)
+
+- **New context layer:** the 39 public and private nonprofit degree-granting
+  institutions in Indiana, Kentucky, Michigan, Pennsylvania and West Virginia
+  within 25 straight-line miles of the Ohio boundary, drawn with the same
+  building icons as Ohio's schools, in gray.
+  On by default; switch it off under menu > Layers > Context > "Nearby
+  out-of-state schools".
+- **Not counted** in Totals, the filter bar's count, the Ohio reports or the
+  enrollment total, and not affected by the Ohio filters.
+- **Their own dialog:** address, control, sector, distance to Ohio, nearest
+  Ohio county, website, directions, Go To on Map.
+- **New report** "Near Ohio (out of state)" (`#/report/neighbors`), sortable,
+  with CSV export and a switch to show the schools on the map.
+- **Data:** `tools/build-data.py` now also writes `src/data/neighbors.json`
+  from the IPEDS directory; `tools/neighbors-exclude.csv` is the hand-kept
+  list of federal records to leave out (two duplicate campus records so far).
+- **Locate me button on the map**, under the zoom buttons, so "You are here"
+  no longer needs the menu (menu > Layers > Locate Me still works).

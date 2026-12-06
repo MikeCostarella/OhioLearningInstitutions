@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { FeatureCollection } from 'geojson';
-import type { Institution, InstitutionType } from '../types';
+import type { Institution, InstitutionType, Neighbor } from '../types';
+import { neighbors } from '../data';
 import { ALL_TYPES } from '../types';
 import { loadBoundary } from '../data/boundaries';
 import { findJurisdiction } from '../utils/geo';
@@ -16,6 +17,10 @@ interface ReportsViewProps {
   report: ReportId;
   onReportChange: (id: ReportId) => void;
   onSelect: (inst: Institution) => void;
+  onSelectNeighbor: (n: Neighbor) => void;
+  /** Whether the map's out-of-state layer is on, and its switch. */
+  showNeighbors: boolean;
+  onToggleNeighbors: () => void;
 }
 
 interface CountyRow {
@@ -57,6 +62,9 @@ export default function ReportsView({
   report,
   onReportChange,
   onSelect,
+  onSelectNeighbor,
+  showNeighbors,
+  onToggleNeighbors,
 }: ReportsViewProps) {
   const meta = REPORTS.find((r) => r.id === report) ?? REPORTS[0];
 
@@ -164,7 +172,30 @@ export default function ReportsView({
     { key: 'enrollment', label: 'Enrollment', value: (r) => r.inst.enrollment ?? 0, numeric: true },
   ];
 
-  const filtered = institutions.length !== totalCount;
+  // ── Near Ohio (out of state) ── (not affected by the Ohio filters)
+  const neighborColumns: Column<Neighbor>[] = [
+    { key: 'name', label: 'Institution', value: (n) => n.name },
+    { key: 'city', label: 'City', value: (n) => n.city },
+    { key: 'state', label: 'State', value: (n) => n.stateName },
+    { key: 'type', label: 'Type', value: (n) => n.type },
+    { key: 'control', label: 'Control', value: (n) => n.control },
+    { key: 'sector', label: 'Sector', value: (n) => n.sector },
+    {
+      key: 'miles',
+      label: 'Miles to Ohio',
+      value: (n) => n.milesToOhio,
+      format: (n) => n.milesToOhio.toFixed(1),
+      numeric: true,
+    },
+    { key: 'county', label: 'Nearest Ohio county', value: (n) => n.nearestOhioCounty },
+  ];
+  const neighborStates = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const n of neighbors) counts.set(n.stateName, (counts.get(n.stateName) ?? 0) + 1);
+    return [...counts.entries()].sort((a, b) => b[1] - a[1]);
+  }, []);
+
+  const filtered = meta.id !== 'neighbors' && institutions.length !== totalCount;
 
   return (
     <div id="reports-view">
@@ -202,6 +233,8 @@ export default function ReportsView({
                 toCsv('ohio-learning-institutions-by-type.csv', typeColumns, [...typeRows.rows, typeRows.totalRow]);
               } else if (meta.id === 'largest') {
                 toCsv('ohio-learning-institutions-by-enrollment.csv', rankColumns, rankRows);
+              } else if (meta.id === 'neighbors') {
+                toCsv('colleges-near-ohio-out-of-state.csv', neighborColumns, neighbors);
               }
             }}
           >
@@ -252,6 +285,37 @@ export default function ReportsView({
               rows={typeRows.rows}
               rowKey={(r) => r.type}
               initialSort={{ key: 'enrollment', dir: 'desc' }}
+            />
+          </>
+        )}
+
+        {meta.id === 'neighbors' && (
+          <>
+            <p className="report-summary">
+              <strong>{neighbors.length}</strong> schools:{' '}
+              {neighborStates.map(([s, c]) => `${s} ${c}`).join(', ')}. Distances are straight lines to
+              the state boundary, not driving miles. These schools are not counted in the Ohio totals.{' '}
+              <button
+                type="button"
+                className="report-inline-btn"
+                title={
+                  showNeighbors
+                    ? 'Stop drawing these schools on the Map tab'
+                    : 'Draw these schools on the Map tab as gray markers'
+                }
+                onClick={onToggleNeighbors}
+              >
+                {showNeighbors ? 'Hide them on the map' : 'Show them on the map'}
+              </button>
+            </p>
+            <SortableTable
+              caption="Out-of-state institutions within 25 miles of Ohio"
+              columns={neighborColumns}
+              rows={neighbors}
+              rowKey={(n) => String(n.unitid)}
+              initialSort={{ key: 'miles', dir: 'asc' }}
+              onRowClick={onSelectNeighbor}
+              rowHint={(n) => `Open details for ${n.name}`}
             />
           </>
         )}

@@ -1,7 +1,11 @@
 import raw from './institutions.json';
-import type { Institution } from '../types';
+import rawNeighbors from './neighbors.json';
+import type { Institution, Neighbor } from '../types';
 
 export const institutions = raw as Institution[];
+
+/** Out-of-state institutions within 25 miles of Ohio, nearest first. */
+export const neighbors = rawNeighbors as Neighbor[];
 
 /** Counties that have at least one institution, A to Z. */
 export const COUNTIES: string[] = [

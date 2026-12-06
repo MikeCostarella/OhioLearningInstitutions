@@ -32,6 +32,31 @@ export interface Institution {
   hbcu?: boolean;
 }
 
+/**
+ * An out-of-state institution within 25 miles of the Ohio line, from the IPEDS
+ * directory (tools/build-data.py writes data/neighbors.json). Context only:
+ * never counted with the Ohio institutions.
+ */
+export interface Neighbor {
+  unitid: number;
+  name: string;
+  address: string;
+  city: string;
+  state: string;
+  stateName: string;
+  zip: string;
+  /** Derived from the IPEDS name and sector, to pick the map icon. */
+  type: InstitutionType;
+  control: Control;
+  sector: string;
+  website: string;
+  lat: number;
+  lng: number;
+  /** Straight-line miles to the nearest point of the Ohio boundary. */
+  milesToOhio: number;
+  nearestOhioCounty: string;
+}
+
 export interface Filters {
   types: Set<InstitutionType>;
   controls: Set<Control>;

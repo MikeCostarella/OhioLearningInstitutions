@@ -423,6 +423,28 @@ body {
 .report-table tr.clickable { cursor: pointer; }
 .report-table tr.clickable:focus-visible { outline: 2px solid #002868; outline-offset: -2px; }
 
+/* ─── LOCATE ME (on the map, under the zoom buttons) ─── */
+#locate-button {
+  position: absolute; top: 88px; left: 10px; z-index: 900;
+  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px 0 8px;
+  background: white; color: #002868; border: 2px solid rgba(0,0,0,0.2); border-radius: 4px;
+  background-clip: padding-box; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+#locate-button:hover { background: #f4f4f4; }
+#locate-button:focus-visible { outline: 2px solid #002868; outline-offset: 2px; }
+
+/* ─── OUT-OF-STATE NEIGHBORS ─── */
+.neighbor-swatch { width: 12px; height: 12px; border-radius: 3px; background: #6b7280; flex-shrink: 0; }
+.neighbor-icon { opacity: 0.9; }
+.neighbor-note {
+  font-size: 12px; color: #4b5563; background: #f3f4f6; border-radius: 6px;
+  padding: 7px 10px; margin-bottom: 12px;
+}
+.report-inline-btn {
+  border: none; background: none; padding: 0; color: #002868; font: inherit;
+  font-weight: 700; text-decoration: underline; cursor: pointer;
+}
+
 /* ─── TOAST ─── */
 #toast {
   position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);

@@ -10,8 +10,8 @@ import BaseMapLayers from '../vendor/basemaps/BaseMapLayers';
 import type { BaseMapId, TileSpec } from '../vendor/basemaps/basemaps';
 import L from 'leaflet';
 import type { FeatureCollection } from 'geojson';
-import type { Institution } from '../types';
-import { makeLeafletIcon } from '../utils/icons';
+import type { Institution, Neighbor } from '../types';
+import { makeLeafletIcon, makeNeighborIcon } from '../utils/icons';
 import { OHIO_BOUNDS } from '../data';
 import {
   BOUNDARY_LAYERS,
@@ -34,15 +34,24 @@ export interface UserLocation {
   inArea: boolean;
 }
 
+/** Anything the map can fly to or ring: an Ohio institution or a neighbor. */
+export interface MapPoint {
+  lat: number;
+  lng: number;
+}
+
 interface MapViewProps {
   /** Base map choice (streets / aerial / hybrid) from useBaseMap(). */
   baseMap?: BaseMapId;
   institutions: Institution[];
-  highlighted: Institution | null;
-  flyTarget: Institution | null;
+  /** Out-of-state schools to draw as gray context markers (empty when the layer is off). */
+  neighbors: Neighbor[];
+  highlighted: MapPoint | null;
+  flyTarget: MapPoint | null;
   activeBoundaries: Set<BoundaryLayerId>;
   locateRequest: number;
   onMarkerClick: (inst: Institution) => void;
+  onNeighborClick: (n: Neighbor) => void;
   onLocated: (loc: UserLocation) => void;
   onLocateError: (message: string) => void;
 }
@@ -59,8 +68,8 @@ function MapController({
   onLocated,
   onLocateError,
 }: {
-  flyTarget: Institution | null;
-  highlighted: Institution | null;
+  flyTarget: MapPoint | null;
+  highlighted: MapPoint | null;
   locateRequest: number;
   onLocated: (loc: UserLocation) => void;
   onLocateError: (message: string) => void;
@@ -203,11 +212,13 @@ function ResizeWatcher() {
 export default function MapView({
   baseMap = 'streets',
   institutions,
+  neighbors,
   highlighted,
   flyTarget,
   activeBoundaries,
   locateRequest,
   onMarkerClick,
+  onNeighborClick,
   onLocated,
   onLocateError,
 }: MapViewProps) {
@@ -238,6 +249,22 @@ export default function MapView({
         onLocated={onLocated}
         onLocateError={onLocateError}
       />
+
+      {neighbors.map((n) => (
+        <Marker
+          key={n.unitid}
+          position={[n.lat, n.lng]}
+          icon={makeNeighborIcon(n.type)}
+          zIndexOffset={-500}
+          eventHandlers={{ click: () => onNeighborClick(n) }}
+        >
+          <Tooltip className="inst-tip" sticky offset={[10, 0]}>
+            <b>{n.name}</b>
+            <br />
+            {n.type} &middot; {n.city}, {n.stateName} &middot; {n.milesToOhio} mi from Ohio
+          </Tooltip>
+        </Marker>
+      ))}
 
       {institutions.map((inst) => (
         <Marker

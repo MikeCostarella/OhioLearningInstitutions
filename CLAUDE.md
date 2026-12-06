@@ -68,6 +68,9 @@ From `C:\projects\Statehouse\design\how-this-fleet-goes-wrong.md`:
   `SourceData/ipeds/raw/`; run it on lvp-01, the session shell may not reach nces.ed.gov), then
   `python tools\build-data.py` (report), then `--apply`. To add an institution: add its row to
   `institutions.json` and to the crosswalk, then run the build.
+- `react-app/src/data/neighbors.json` (out-of-state schools within 25 miles of Ohio) is written
+  entirely by `tools/build-data.py`; never edit it. To drop a school, add its UNITID to
+  `tools/neighbors-exclude.csv`. Neighbors are context only: keep them out of every Ohio count.
 - Miami University - West Chester (VOA) has no IPEDS record; its row, county included, is all by hand.
 - The 14 schools IPEDS calls 4-Year but the app labels 2-Year are deliberate (decided Dec 6 2026).
 - Enrollment is still the hand-typed Fall 2024 figures (the two UC regional campuses have none yet).

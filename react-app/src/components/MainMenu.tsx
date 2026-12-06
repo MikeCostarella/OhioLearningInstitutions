@@ -33,6 +33,9 @@ interface MainMenuProps {
   onExport: () => void;
   activeBoundaries: Set<BoundaryLayerId>;
   onToggleBoundary: (id: BoundaryLayerId) => void;
+  showNeighbors: boolean;
+  onToggleNeighbors: () => void;
+  neighborCount: number;
   onLocate: () => void;
 }
 
@@ -49,6 +52,9 @@ export default function MainMenu({
   onExport,
   activeBoundaries,
   onToggleBoundary,
+  showNeighbors,
+  onToggleNeighbors,
+  neighborCount,
   onLocate,
 }: MainMenuProps) {
   // Which accordion sections are expanded. Views open by default.
@@ -190,6 +196,15 @@ export default function MainMenu({
               {layer.label}
             </label>
           ))}
+          <div className="menu-group-title">Context</div>
+          <label
+            className="menu-check"
+            title="Draw the out-of-state colleges within 25 miles of Ohio as gray markers. They are not counted in the Ohio totals"
+          >
+            <input type="checkbox" checked={showNeighbors} onChange={onToggleNeighbors} />
+            <span className="neighbor-swatch" />
+            Nearby out-of-state schools ({neighborCount})
+          </label>
           <button className="menu-btn" title="Show where you are on the map (your browser will ask permission)" onClick={onLocate}>
             &#128205; Locate Me
           </button>

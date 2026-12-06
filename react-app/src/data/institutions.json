@@ -1573,10 +1573,10 @@
     "tab": "branch",
     "lat": 39.234333,
     "lng": -84.399956,
+    "sector": "4-Year",
     "unitid": 201955,
     "county": "Hamilton",
-    "countyFips": "39061",
-    "sector": "4-Year"
+    "countyFips": "39061"
   },
   {
     "name": "University of Cincinnati - Clermont",
@@ -1591,10 +1591,10 @@
     "tab": "branch",
     "lat": 39.080645,
     "lng": -84.19437,
+    "sector": "4-Year",
     "unitid": 201946,
     "county": "Clermont",
-    "countyFips": "39025",
-    "sector": "4-Year"
+    "countyFips": "39025"
   },
   {
     "name": "University of Dayton",
@@ -1933,10 +1933,10 @@
     "tab": "branch",
     "lat": 41.888296,
     "lng": -80.830377,
+    "sector": "4-Year",
     "unitid": 203447,
     "county": "Ashtabula",
-    "countyFips": "39007",
-    "sector": "4-Year"
+    "countyFips": "39007"
   },
   {
     "name": "Kent State - East Liverpool",
@@ -1954,10 +1954,10 @@
     "tab": "branch",
     "lat": 40.616966,
     "lng": -80.576702,
+    "sector": "4-Year",
     "unitid": 203456,
     "county": "Columbiana",
-    "countyFips": "39029",
-    "sector": "4-Year"
+    "countyFips": "39029"
   },
   {
     "name": "Kent State - Geauga",
@@ -1975,10 +1975,10 @@
     "tab": "branch",
     "lat": 41.483727,
     "lng": -81.143085,
+    "sector": "4-Year",
     "unitid": 203526,
     "county": "Geauga",
-    "countyFips": "39055",
-    "sector": "4-Year"
+    "countyFips": "39055"
   },
   {
     "name": "Kent State - Salem",
@@ -1996,10 +1996,10 @@
     "tab": "branch",
     "lat": 40.86408,
     "lng": -80.835458,
+    "sector": "4-Year",
     "unitid": 203492,
     "county": "Columbiana",
-    "countyFips": "39029",
-    "sector": "4-Year"
+    "countyFips": "39029"
   },
   {
     "name": "Kent State - Stark",
@@ -2017,10 +2017,10 @@
     "tab": "branch",
     "lat": 40.868568,
     "lng": -81.43731,
+    "sector": "4-Year",
     "unitid": 203465,
     "county": "Stark",
-    "countyFips": "39151",
-    "sector": "4-Year"
+    "countyFips": "39151"
   },
   {
     "name": "Kent State - Trumbull",
@@ -2038,10 +2038,10 @@
     "tab": "branch",
     "lat": 41.278748,
     "lng": -80.836233,
+    "sector": "4-Year",
     "unitid": 203474,
     "county": "Trumbull",
-    "countyFips": "39155",
-    "sector": "4-Year"
+    "countyFips": "39155"
   },
   {
     "name": "Kent State - Tuscarawas",
@@ -2059,10 +2059,10 @@
     "tab": "branch",
     "lat": 40.467736,
     "lng": -81.407707,
+    "sector": "4-Year",
     "unitid": 203483,
     "county": "Tuscarawas",
-    "countyFips": "39157",
-    "sector": "4-Year"
+    "countyFips": "39157"
   },
   {
     "name": "Miami University - Hamilton",
@@ -2080,10 +2080,10 @@
     "tab": "branch",
     "lat": 39.377448,
     "lng": -84.563385,
+    "sector": "4-Year",
     "unitid": 204006,
     "county": "Butler",
-    "countyFips": "39017",
-    "sector": "4-Year"
+    "countyFips": "39017"
   },
   {
     "name": "Miami University - Middletown",
@@ -2101,10 +2101,10 @@
     "tab": "branch",
     "lat": 39.523776,
     "lng": -84.35724,
+    "sector": "4-Year",
     "unitid": 204015,
     "county": "Butler",
-    "countyFips": "39017",
-    "sector": "4-Year"
+    "countyFips": "39017"
   },
   {
     "name": "Miami University - West Chester (VOA)",
@@ -2141,10 +2141,10 @@
     "tab": "branch",
     "lat": 40.775194,
     "lng": -81.922936,
+    "sector": "2-Year",
     "unitid": 204662,
     "county": "Wayne",
-    "countyFips": "39169",
-    "sector": "2-Year"
+    "countyFips": "39169"
   },
   {
     "name": "Ohio State - Lima",
@@ -2162,10 +2162,10 @@
     "tab": "branch",
     "lat": 40.738521,
     "lng": -84.02384,
+    "sector": "4-Year",
     "unitid": 204671,
     "county": "Allen",
-    "countyFips": "39003",
-    "sector": "4-Year"
+    "countyFips": "39003"
   },
   {
     "name": "Ohio State - Mansfield",
@@ -2183,10 +2183,10 @@
     "tab": "branch",
     "lat": 40.796536,
     "lng": -82.580194,
+    "sector": "4-Year",
     "unitid": 204680,
     "county": "Richland",
-    "countyFips": "39139",
-    "sector": "4-Year"
+    "countyFips": "39139"
   },
   {
     "name": "Ohio State - Marion",
@@ -2204,10 +2204,10 @@
     "tab": "branch",
     "lat": 40.577779,
     "lng": -83.090597,
+    "sector": "4-Year",
     "unitid": 204699,
     "county": "Marion",
-    "countyFips": "39101",
-    "sector": "4-Year"
+    "countyFips": "39101"
   },
   {
     "name": "Ohio State - Newark",
@@ -2225,10 +2225,10 @@
     "tab": "branch",
     "lat": 40.069314,
     "lng": -82.447441,
+    "sector": "4-Year",
     "unitid": 204705,
     "county": "Licking",
-    "countyFips": "39089",
-    "sector": "4-Year"
+    "countyFips": "39089"
   },
   {
     "name": "Ohio University - Chillicothe",
@@ -2246,10 +2246,10 @@
     "tab": "branch",
     "lat": 39.329404,
     "lng": -83.002175,
+    "sector": "4-Year",
     "unitid": 204820,
     "county": "Ross",
-    "countyFips": "39141",
-    "sector": "4-Year"
+    "countyFips": "39141"
   },
   {
     "name": "Ohio University - Eastern",
@@ -2267,10 +2267,10 @@
     "tab": "branch",
     "lat": 40.073392,
     "lng": -80.976073,
+    "sector": "4-Year",
     "unitid": 204802,
     "county": "Belmont",
-    "countyFips": "39013",
-    "sector": "4-Year"
+    "countyFips": "39013"
   },
   {
     "name": "Ohio University - Lancaster",
@@ -2288,10 +2288,10 @@
     "tab": "branch",
     "lat": 39.738752,
     "lng": -82.586069,
+    "sector": "4-Year",
     "unitid": 204848,
     "county": "Fairfield",
-    "countyFips": "39045",
-    "sector": "4-Year"
+    "countyFips": "39045"
   },
   {
     "name": "Ohio University - Southern",
@@ -2309,10 +2309,10 @@
     "tab": "branch",
     "lat": 38.524781,
     "lng": -82.666876,
+    "sector": "4-Year",
     "unitid": 204839,
     "county": "Lawrence",
-    "countyFips": "39087",
-    "sector": "4-Year"
+    "countyFips": "39087"
   },
   {
     "name": "Ohio University - Zanesville",
@@ -2330,10 +2330,10 @@
     "tab": "branch",
     "lat": 39.96098,
     "lng": -82.031063,
+    "sector": "4-Year",
     "unitid": 204866,
     "county": "Muskingum",
-    "countyFips": "39119",
-    "sector": "4-Year"
+    "countyFips": "39119"
   },
   {
     "name": "Wright State - Lake Campus",
@@ -2351,9 +2351,9 @@
     "tab": "branch",
     "lat": 40.546074,
     "lng": -84.509194,
+    "sector": "4-Year",
     "unitid": 206613,
     "county": "Mercer",
-    "countyFips": "39107",
-    "sector": "4-Year"
+    "countyFips": "39107"
   }
 ]

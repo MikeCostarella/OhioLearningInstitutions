@@ -1,9 +1,9 @@
 // URL routes (fleet standard): every tab and report is reachable by URL.
 //   #/view/map   #/view/list   #/view/reports
-//   #/report/counties   #/report/types   #/report/largest
+//   #/report/counties   #/report/types   #/report/largest   #/report/neighbors
 
 export type AppView = 'map' | 'list' | 'reports';
-export type ReportId = 'counties' | 'types' | 'largest';
+export type ReportId = 'counties' | 'types' | 'largest' | 'neighbors';
 
 export interface Route {
   view: AppView;
@@ -31,6 +31,12 @@ export const REPORTS: { id: ReportId; label: string; blurb: string }[] = [
     id: 'largest',
     label: 'Largest by enrollment',
     blurb: 'Every institution ranked by enrollment. Click a row for its details.',
+  },
+  {
+    id: 'neighbors',
+    label: 'Near Ohio (out of state)',
+    blurb:
+      'Public and private nonprofit colleges in Indiana, Kentucky, Michigan, Pennsylvania and West Virginia within 25 miles of the Ohio line. Click a row for its details.',
   },
 ];
 

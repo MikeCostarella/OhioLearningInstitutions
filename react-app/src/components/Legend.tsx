@@ -1,12 +1,14 @@
 import Panel from './Panel';
 import { ALL_TYPES } from '../types';
-import { makeIconSVG, CONTROL_COLOR } from '../utils/icons';
+import { makeIconSVG, CONTROL_COLOR, NEIGHBOR_COLOR } from '../utils/icons';
 
 interface LegendProps {
   defaultCollapsed?: boolean;
+  /** Add the gray out-of-state marker when that layer is on. */
+  showNeighbors?: boolean;
 }
 
-export default function Legend({ defaultCollapsed }: LegendProps) {
+export default function Legend({ defaultCollapsed, showNeighbors }: LegendProps) {
   return (
     <Panel id="legend" title="&#128506; LEGEND" defaultCollapsed={defaultCollapsed}>
       <div className="legend-section">
@@ -15,7 +17,7 @@ export default function Legend({ defaultCollapsed }: LegendProps) {
           <div className="legend-item" key={t}>
             <div
               className="legend-icon"
-              dangerouslySetInnerHTML={{ __html: makeIconSVG(t, '#888') }}
+              dangerouslySetInnerHTML={{ __html: makeIconSVG(t, '#002868') }}
             />
             <span>{t}</span>
           </div>
@@ -32,6 +34,18 @@ export default function Legend({ defaultCollapsed }: LegendProps) {
           <span>Private</span>
         </div>
       </div>
+      {showNeighbors && (
+        <div className="legend-section">
+          <div className="legend-section-title">Out of state</div>
+          <div className="legend-item">
+            <div
+              className="legend-icon"
+              dangerouslySetInnerHTML={{ __html: makeIconSVG('University', NEIGHBOR_COLOR) }}
+            />
+            <span>Gray: within 25 miles of Ohio</span>
+          </div>
+        </div>
+      )}
       <div className="legend-section" style={{ marginBottom: 0 }}>
         <div className="legend-section-title">Click any marker for details</div>
       </div>

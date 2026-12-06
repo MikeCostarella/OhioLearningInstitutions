@@ -5,18 +5,19 @@ import { useBaseMap } from './vendor/basemaps/useBaseMap';
 import TotalsPanel from './components/TotalsPanel';
 import Legend from './components/Legend';
 import DetailModal from './components/DetailModal';
-import MapView, { type UserLocation } from './components/MapView';
+import MapView, { type UserLocation, type MapPoint } from './components/MapView';
 import ListView from './components/ListView';
 import ReportsView from './components/ReportsView';
 import FilterBar from './components/FilterBar';
+import NeighborDetail from './components/NeighborDetail';
 import { TABS, parseHash, routeHash, type AppView, type ReportId, type Route } from './routes';
 import Footer from './components/Footer';
-import { institutions } from './data';
+import { institutions, neighbors } from './data';
 import { exportInstitutionsCSV } from './utils/csv';
 import { findJurisdiction } from './utils/geo';
 import { loadBoundary, BOUNDARY_LAYERS } from './data/boundaries';
 import { ALL_TYPES, ALL_CONTROLS } from './types';
-import type { Filters, Institution } from './types';
+import type { Filters, Institution, Neighbor } from './types';
 import type { BoundaryLayerId } from './data/boundaries';
 
 function defaultFilters(): Filters {
@@ -54,8 +55,11 @@ export default function App() {
   const [baseMap, setBaseMap] = useBaseMap();
   const [menuOpen, setMenuOpen] = useState(false);
   const [selected, setSelected] = useState<Institution | null>(null);
-  const [highlighted, setHighlighted] = useState<Institution | null>(null);
-  const [flyTarget, setFlyTarget] = useState<Institution | null>(null);
+  const [highlighted, setHighlighted] = useState<MapPoint | null>(null);
+  const [flyTarget, setFlyTarget] = useState<MapPoint | null>(null);
+  // Out-of-state schools near Ohio: a context layer, on when the app opens.
+  const [showNeighbors, setShowNeighbors] = useState(true);
+  const [selectedNeighbor, setSelectedNeighbor] = useState<Neighbor | null>(null);
   const [activeBoundaries, setActiveBoundaries] = useState<Set<BoundaryLayerId>>(
     () => new Set(BOUNDARY_LAYERS.map((l) => l.id))
   );
@@ -84,6 +88,14 @@ export default function App() {
     setView('map');
     setHighlighted(inst);
     setFlyTarget({ ...inst });
+  }
+
+  function handleNeighborGoToMap(n: Neighbor) {
+    setSelectedNeighbor(null);
+    setShowNeighbors(true);
+    setView('map');
+    setHighlighted(n);
+    setFlyTarget({ lat: n.lat, lng: n.lng });
   }
 
   function toggleBoundary(id: BoundaryLayerId) {
@@ -147,6 +159,9 @@ export default function App() {
           onExport={() => exportInstitutionsCSV(visible)}
           activeBoundaries={activeBoundaries}
           onToggleBoundary={toggleBoundary}
+          showNeighbors={showNeighbors}
+          onToggleNeighbors={() => setShowNeighbors((s) => !s)}
+          neighborCount={neighbors.length}
           onLocate={handleLocate}
         />
       </div>
@@ -180,6 +195,8 @@ export default function App() {
           <MapView
             baseMap={baseMap}
             institutions={visible}
+            neighbors={showNeighbors ? neighbors : []}
+            onNeighborClick={setSelectedNeighbor}
             highlighted={highlighted}
             flyTarget={flyTarget}
             activeBoundaries={activeBoundaries}
@@ -197,12 +214,32 @@ export default function App() {
             report={route.report}
             onReportChange={setReport}
             onSelect={setSelected}
+            onSelectNeighbor={setSelectedNeighbor}
+            showNeighbors={showNeighbors}
+            onToggleNeighbors={() => setShowNeighbors((s) => !s)}
           />
         )}
 
         {view === 'map' && (
+          <button
+            type="button"
+            id="locate-button"
+            title="You are here: show where you are on the map (your browser will ask permission)"
+            aria-label="Locate me"
+            onClick={handleLocate}
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" strokeWidth="2" />
+              <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+              <path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+            <span>Locate me</span>
+          </button>
+        )}
+
+        {view === 'map' && (
           <div id="right-rail">
-            <Legend defaultCollapsed={isMobile} />
+            <Legend defaultCollapsed={isMobile} showNeighbors={showNeighbors} />
             <TotalsPanel visible={visible} defaultCollapsed={isMobile} />
           </div>
         )}
@@ -216,6 +253,12 @@ export default function App() {
         institution={selected}
         onClose={() => setSelected(null)}
         onGoToMap={handleGoToMap}
+      />
+
+      <NeighborDetail
+        neighbor={selectedNeighbor}
+        onClose={() => setSelectedNeighbor(null)}
+        onGoToMap={handleNeighborGoToMap}
       />
     </div>
   );

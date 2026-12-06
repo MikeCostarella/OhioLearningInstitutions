@@ -60,6 +60,26 @@ export function makeIconSVG(type: InstitutionType | string, color: string): stri
   }
 }
 
+export const NEIGHBOR_COLOR = '#6b7280';
+
+// Out-of-state schools use the same building shapes as Ohio's, in gray, so
+// they read as schools but plainly not as part of the Ohio set.
+const neighborIcons = new Map<string, L.DivIcon>();
+export function makeNeighborIcon(type: InstitutionType): L.DivIcon {
+  let icon = neighborIcons.get(type);
+  if (!icon) {
+    icon = L.divIcon({
+      html: makeIconSVG(type, NEIGHBOR_COLOR),
+      className: 'neighbor-icon',
+      iconSize: [28, 34],
+      iconAnchor: [14, 34],
+      popupAnchor: [0, -34],
+    });
+    neighborIcons.set(type, icon);
+  }
+  return icon;
+}
+
 const iconCache = new Map<string, L.DivIcon>();
 
 export function makeLeafletIcon(type: InstitutionType, control: Control): L.DivIcon {

@@ -20,6 +20,12 @@ Run from the repo root, in PowerShell or cmd:
     python tools\\build-data.py            # report only: prints what would change
     python tools\\build-data.py --apply    # write institutions.json
 
+It also writes react-app/src/data/neighbors.json: the active, degree-granting
+public and private nonprofit institutions in the five neighboring states that
+sit within 25 miles of the Ohio line (context markers on the map; they are not
+part of the Ohio list or its totals). tools/neighbors-exclude.csv is the
+hand-kept list of federal records to leave out of that file.
+
 It reads the newest HD<year>.zip in SourceData\\ipeds\\raw\\ (fetch it first with
 tools\\fetch-ipeds.py). Standard library only.
 """
@@ -38,6 +44,15 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "SourceData" / "ipeds" / "raw"
 CROSSWALK = ROOT / "tools" / "ipeds-crosswalk.csv"
 INSTITUTIONS = ROOT / "react-app" / "src" / "data" / "institutions.json"
+NEIGHBORS = ROOT / "react-app" / "src" / "data" / "neighbors.json"
+NEIGHBORS_EXCLUDE = ROOT / "tools" / "neighbors-exclude.csv"
+BOUNDARIES = ROOT / "react-app" / "public" / "boundaries"
+
+NEIGHBOR_STATES = {"MI": "Michigan", "IN": "Indiana", "KY": "Kentucky", "WV": "West Virginia", "PA": "Pennsylvania"}
+NEIGHBOR_MILES = 25.0
+# Public and private nonprofit, 4-year and 2-year (SECTOR). For-profit and
+# less-than-2-year schools are left out, as they are from the Ohio list.
+NEIGHBOR_SECTORS = {"1", "2", "4", "5"}
 
 STATE = "OH"
 LEVEL = {"1": "4-Year", "2": "2-Year", "3": "Less than 2-Year"}   # ICLEVEL
@@ -57,13 +72,104 @@ def newest_hd() -> tuple[int, Path]:
     return max(found)
 
 
-def read_hd(path: Path) -> dict[str, dict]:
+def read_hd_all(path: Path) -> list[dict]:
     with zipfile.ZipFile(path) as z:
         name = next(n for n in z.namelist() if n.lower().endswith(".csv"))
         raw = z.read(name)
     text = raw.decode("utf-8-sig") if raw[:3] == b"\xef\xbb\xbf" else raw.decode("latin-1")
-    rows = [r for r in csv.DictReader(io.StringIO(text)) if r["STABBR"] == STATE]
-    return {r["UNITID"].strip(): r for r in rows}
+    return list(csv.DictReader(io.StringIO(text)))
+
+
+def outer_rings(geom: dict) -> list[list]:
+    polys = [geom["coordinates"]] if geom["type"] == "Polygon" else geom["coordinates"]
+    return [p[0] for p in polys]
+
+
+def miles_to_rings(lat: float, lng: float, rings: list[list]) -> float:
+    """Distance from a point to the nearest edge of any ring (flat-earth miles)."""
+    best = 1e9
+    for ring in rings:
+        for a, b in zip(ring, ring[1:]):
+            ax, ay = (a[0] - lng) * 53.0, (a[1] - lat) * 69.0
+            bx, by = (b[0] - lng) * 53.0, (b[1] - lat) * 69.0
+            dx, dy = bx - ax, by - ay
+            length = dx * dx + dy * dy
+            t = 0.0 if length == 0 else max(0.0, min(1.0, -(ax * dx + ay * dy) / length))
+            best = min(best, math.hypot(ax + t * dx, ay + t * dy))
+    return best
+
+
+def web(addr: str) -> str:
+    addr = addr.strip().rstrip("/")
+    if not addr:
+        return ""
+    return addr if addr.lower().startswith("http") else "https://" + addr
+
+
+def neighbor_type(name: str, sector: str) -> str:
+    """The app's four institution types, so a neighbor gets the matching map icon."""
+    if sector == "4":                                   # public 2-year
+        return "Community College"
+    if re.search(r"University\s*(-|at\b)", name):        # "Indiana University-East", "... University at Parkersburg"
+        return "University Branch"
+    if "University" in name:
+        return "University"
+    return "College"
+
+
+def build_neighbors(rows: list[dict]) -> tuple[list[dict], list[str]]:
+    """Out-of-state institutions within NEIGHBOR_MILES of the Ohio line."""
+    state = json.loads((BOUNDARIES / "ohio-boundary.json").read_text(encoding="utf-8"))
+    state_rings = outer_rings(state["geometry"])
+    counties = json.loads((BOUNDARIES / "ohio-counties-layer.json").read_text(encoding="utf-8"))["features"]
+    county_rings = [(f["properties"]["name"], outer_rings(f["geometry"])) for f in counties]
+
+    exclude: dict[str, str] = {}
+    if NEIGHBORS_EXCLUDE.exists():
+        with NEIGHBORS_EXCLUDE.open(encoding="utf-8", newline="") as f:
+            exclude = {r["unitid"].strip(): r["name"] for r in csv.DictReader(f)}
+
+    out, skipped = [], []
+    for r in rows:
+        st = r["STABBR"]
+        if st not in NEIGHBOR_STATES or r["CYACTIVE"].strip() != "1" or r["DEGGRANT"].strip() != "1":
+            continue
+        if r["SECTOR"].strip() not in NEIGHBOR_SECTORS:
+            continue
+        try:
+            lat, lng = float(r["LATITUDE"]), float(r["LONGITUD"])
+        except ValueError:
+            continue
+        # Cheap box first: nothing outside it can be within 25 miles.
+        if not (37.9 < lat < 42.5 and -85.4 < lng < -79.9):
+            continue
+        dist = miles_to_rings(lat, lng, state_rings)
+        if dist > NEIGHBOR_MILES:
+            continue
+        u = r["UNITID"].strip()
+        if u in exclude:
+            skipped.append(r["INSTNM"].strip())
+            continue
+        nearest = min(county_rings, key=lambda c: miles_to_rings(lat, lng, c[1]))[0]
+        out.append({
+            "unitid": int(u),
+            "name": r["INSTNM"].strip(),
+            "address": r["ADDR"].strip(),
+            "city": r["CITY"].strip(),
+            "state": st,
+            "stateName": NEIGHBOR_STATES[st],
+            "zip": r["ZIP"].strip()[:5],
+            "type": neighbor_type(r["INSTNM"].strip(), r["SECTOR"].strip()),
+            "control": CONTROL[r["CONTROL"].strip()],
+            "sector": LEVEL.get(r["ICLEVEL"].strip(), ""),
+            "website": web(r["WEBADDR"]),
+            "lat": round(lat, 6),
+            "lng": round(lng, 6),
+            "milesToOhio": round(dist, 1),
+            "nearestOhioCounty": nearest,
+        })
+    out.sort(key=lambda n: (n["milesToOhio"], n["name"]))
+    return out, skipped
 
 
 def miles(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
@@ -74,7 +180,8 @@ def miles(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
 def main() -> None:
     apply = "--apply" in sys.argv
     year, hd_path = newest_hd()
-    hd = read_hd(hd_path)
+    hd_rows = read_hd_all(hd_path)
+    hd = {r["UNITID"].strip(): r for r in hd_rows if r["STABBR"] == STATE}
     insts = json.loads(INSTITUTIONS.read_text(encoding="utf-8"))
     with CROSSWALK.open(encoding="utf-8", newline="") as f:
         xw = {r["name"]: r for r in csv.DictReader(f)}
@@ -157,11 +264,21 @@ def main() -> None:
              and r["CYACTIVE"].strip() == "1"]
     print(f"Active degree-granting {STATE} institutions in IPEDS that are not in this app: {len(extra)}")
 
+    neighbors, skipped = build_neighbors(hd_rows)
+    by_state: dict[str, int] = {}
+    for n in neighbors:
+        by_state[n["state"]] = by_state.get(n["state"], 0) + 1
+    print(f"Out-of-state institutions within {NEIGHBOR_MILES:.0f} miles of Ohio: {len(neighbors)} "
+          f"({', '.join(f'{k} {v}' for k, v in sorted(by_state.items()))}); "
+          f"left out by tools\\neighbors-exclude.csv: {len(skipped)}")
+
     if apply:
         INSTITUTIONS.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"\nwrote {INSTITUTIONS}")
+        NEIGHBORS.write_text(json.dumps(neighbors, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"wrote {NEIGHBORS}")
     else:
-        print("\nReport only. Nothing was written. Add --apply to write institutions.json.")
+        print("\nReport only. Nothing was written. Add --apply to write institutions.json and neighbors.json.")
 
 
 if __name__ == "__main__":

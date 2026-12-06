@@ -37,6 +37,22 @@ was blank.
   degree-granting Ohio schools (seminaries, nursing colleges, for-profit and
   career schools) that this app does not list.
 
+## Out-of-state neighbors (`src/data/neighbors.json`)
+
+39 institutions, written entirely by `tools/build-data.py` from the same IPEDS
+directory file. Never edit the JSON by hand.
+
+- **Rule:** in IN, KY, MI, PA or WV; marked active and degree-granting; public
+  or private nonprofit, 4-year or 2-year (IPEDS sector 1, 2, 4 or 5); and within
+  25 miles of the Ohio boundary.
+- **Distance** is the straight line from the school's IPEDS coordinates to the
+  nearest edge of `public/boundaries/ohio-boundary.json` (a simplified outline,
+  so it is good to about a mile). `nearestOhioCounty` is the county whose
+  outline is closest.
+- **Left out by hand:** `tools/neighbors-exclude.csv` (UNITID, name, reason).
+  Currently the second federal records for Trine University and Indiana Tech.
+- **Context only:** the app never adds these to an Ohio count or total.
+
 ## Boundary layers (`public/boundaries/`)
 
 Statewide jurisdiction boundaries, served as static assets and fetched on
