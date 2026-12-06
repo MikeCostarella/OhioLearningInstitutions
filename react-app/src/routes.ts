@@ -1,9 +1,9 @@
 // URL routes (fleet standard): every tab and report is reachable by URL.
 //   #/view/map   #/view/list   #/view/reports
-//   #/report/counties   #/report/types   #/report/largest   #/report/neighbors
+//   #/report/counties   #/report/types   #/report/largest   #/report/change   #/report/neighbors
 
 export type AppView = 'map' | 'list' | 'reports';
-export type ReportId = 'counties' | 'types' | 'largest' | 'neighbors';
+export type ReportId = 'counties' | 'types' | 'largest' | 'change' | 'neighbors';
 
 export interface Route {
   view: AppView;
@@ -31,6 +31,12 @@ export const REPORTS: { id: ReportId; label: string; blurb: string }[] = [
     id: 'largest',
     label: 'Largest by enrollment',
     blurb: 'Every institution ranked by enrollment. Click a row for its details.',
+  },
+  {
+    id: 'change',
+    label: 'Enrollment change',
+    blurb:
+      'Fall enrollment at each institution in the first and latest years on file, with the change. Click a row for its details and year-by-year chart.',
   },
   {
     id: 'neighbors',

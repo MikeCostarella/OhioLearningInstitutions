@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { UPDATE_RECIPIENT_EMAIL } from '../config/contact';
+import EnrollmentTrend from './EnrollmentTrend';
 import type { FeatureCollection } from 'geojson';
 import type { Institution } from '../types';
 import { TYPE_BADGE_COLOR, CONTROL_COLOR } from '../utils/icons';
@@ -129,6 +130,7 @@ export default function DetailModal({ institution, onClose, onGoToMap }: DetailM
               )}
             </div>
           )}
+          <EnrollmentTrend inst={inst} />
           {inst.parentUniversity && (
             <div className="modal-row">
               <div className="modal-field">

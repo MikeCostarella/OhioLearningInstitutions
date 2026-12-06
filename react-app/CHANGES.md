@@ -234,3 +234,17 @@ Brought the app up to the required checks in `FleetStandards/STANDARDS.md`.
   Miami) were whole-university totals that also counted the branch campuses
   listed separately, so the listed total drops from 630,318 to 595,180. The two
   University of Cincinnati regional campuses now have figures.
+
+## Enrollment Trend (Dec 6 2026)
+
+- **Trend chart in each institution's dialog:** fall enrollment for 2019 to
+  2024 as a small bar chart, first and latest values labeled, any year's value
+  on hover, and a one-line summary of the change.
+- **New report "Enrollment change"** (`#/report/change`): fall 2019 and fall
+  2024 for each institution with the change in students and percent, sortable,
+  CSV export; a row opens the dialog. 115 institutions: 613,661 to 594,344
+  (-3.1%), 39 grew and 76 shrank.
+- **Data:** `tools/build-data.py` writes `src/data/enrollment-history.json`
+  from every `EF<year>A` file on disk. `tools/enrollment-history-notes.csv` is
+  the hand-kept list of series that must start late (Antioch University: IPEDS
+  shows 14 students in 2019 and no 2020 row, so its series starts in 2021).

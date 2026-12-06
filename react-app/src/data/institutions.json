@@ -1574,11 +1574,11 @@
     "lat": 39.234333,
     "lng": -84.399956,
     "sector": "4-Year",
+    "enrollment": 7787,
+    "enrYear": 2024,
     "unitid": 201955,
     "county": "Hamilton",
-    "countyFips": "39061",
-    "enrollment": 7787,
-    "enrYear": 2024
+    "countyFips": "39061"
   },
   {
     "name": "University of Cincinnati - Clermont",
@@ -1594,11 +1594,11 @@
     "lat": 39.080645,
     "lng": -84.19437,
     "sector": "4-Year",
+    "enrollment": 9479,
+    "enrYear": 2024,
     "unitid": 201946,
     "county": "Clermont",
-    "countyFips": "39025",
-    "enrollment": 9479,
-    "enrYear": 2024
+    "countyFips": "39025"
   },
   {
     "name": "University of Dayton",

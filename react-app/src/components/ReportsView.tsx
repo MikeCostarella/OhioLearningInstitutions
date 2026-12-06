@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { FeatureCollection } from 'geojson';
 import type { Institution, InstitutionType, Neighbor } from '../types';
 import { neighbors } from '../data';
+import { enrollmentChange, HISTORY_FIRST, HISTORY_LAST, type EnrollmentChange } from '../data/history';
 import { ALL_TYPES } from '../types';
 import { loadBoundary } from '../data/boundaries';
 import { findJurisdiction } from '../utils/geo';
@@ -172,6 +173,43 @@ export default function ReportsView({
     { key: 'enrollment', label: 'Enrollment', value: (r) => r.inst.enrollment ?? 0, numeric: true },
   ];
 
+  // ── Enrollment change ──
+  const changeData = useMemo(() => {
+    const rows: { inst: Institution; c: EnrollmentChange }[] = [];
+    const left: string[] = [];
+    for (const inst of institutions) {
+      const c = enrollmentChange(inst);
+      // Only full-period series are comparable with each other.
+      if (c && c.fromYear === HISTORY_FIRST && c.toYear === HISTORY_LAST) rows.push({ inst, c });
+      else left.push(inst.name);
+    }
+    const from = rows.reduce((s, r) => s + r.c.from, 0);
+    const to = rows.reduce((s, r) => s + r.c.to, 0);
+    return { rows, left, from, to, up: rows.filter((r) => r.c.change > 0).length, down: rows.filter((r) => r.c.change < 0).length };
+  }, [institutions]);
+
+  const changeColumns: Column<{ inst: Institution; c: EnrollmentChange }>[] = [
+    { key: 'name', label: 'Institution', value: (r) => r.inst.name },
+    { key: 'type', label: 'Type', value: (r) => r.inst.type },
+    { key: 'control', label: 'Control', value: (r) => r.inst.control },
+    { key: 'from', label: `Fall ${HISTORY_FIRST}`, value: (r) => r.c.from, numeric: true },
+    { key: 'to', label: `Fall ${HISTORY_LAST}`, value: (r) => r.c.to, numeric: true },
+    {
+      key: 'change',
+      label: 'Change',
+      value: (r) => r.c.change,
+      format: (r) => `${r.c.change > 0 ? '+' : ''}${r.c.change.toLocaleString()}`,
+      numeric: true,
+    },
+    {
+      key: 'pct',
+      label: 'Change %',
+      value: (r) => Math.round(r.c.pct * 10) / 10,
+      format: (r) => `${r.c.pct > 0 ? '+' : ''}${r.c.pct.toFixed(1)}%`,
+      numeric: true,
+    },
+  ];
+
   // ── Near Ohio (out of state) ── (not affected by the Ohio filters)
   const neighborColumns: Column<Neighbor>[] = [
     { key: 'name', label: 'Institution', value: (n) => n.name },
@@ -233,6 +271,8 @@ export default function ReportsView({
                 toCsv('ohio-learning-institutions-by-type.csv', typeColumns, [...typeRows.rows, typeRows.totalRow]);
               } else if (meta.id === 'largest') {
                 toCsv('ohio-learning-institutions-by-enrollment.csv', rankColumns, rankRows);
+              } else if (meta.id === 'change') {
+                toCsv('ohio-learning-institutions-enrollment-change.csv', changeColumns, changeData.rows);
               } else if (meta.id === 'neighbors') {
                 toCsv('colleges-near-ohio-out-of-state.csv', neighborColumns, neighbors);
               }
@@ -286,6 +326,37 @@ export default function ReportsView({
               rowKey={(r) => r.type}
               initialSort={{ key: 'enrollment', dir: 'desc' }}
             />
+          </>
+        )}
+
+        {meta.id === 'change' && (
+          <>
+            <p className="report-summary">
+              Across these <strong>{changeData.rows.length}</strong> institutions, fall enrollment went from{' '}
+              <strong>{changeData.from.toLocaleString()}</strong> in {HISTORY_FIRST} to{' '}
+              <strong>{changeData.to.toLocaleString()}</strong> in {HISTORY_LAST} (
+              {changeData.from
+                ? `${changeData.to >= changeData.from ? '+' : ''}${(((changeData.to - changeData.from) / changeData.from) * 100).toFixed(1)}%`
+                : 'n/a'}
+              ): <strong>{changeData.up}</strong> grew and <strong>{changeData.down}</strong> shrank.
+              {changeData.left.length > 0 &&
+                ` Not included, for lack of a figure in both years: ${changeData.left.join(', ')}.`}
+            </p>
+            <SortableTable
+              caption={`Fall enrollment change, ${HISTORY_FIRST} to ${HISTORY_LAST}`}
+              columns={changeColumns}
+              rows={changeData.rows}
+              rowKey={(r) => r.inst.name}
+              initialSort={{ key: 'pct', dir: 'desc' }}
+              onRowClick={(r) => onSelect(r.inst)}
+              rowHint={(r) => `Open details and the year-by-year chart for ${r.inst.name}`}
+            />
+            <p className="neighbor-note near-foot">
+              Figures are as reported to the federal IPEDS survey: everyone enrolled at that campus each
+              fall. A sharp change can reflect a change in what a school counts (high-school dual
+              enrollment, an online program, a campus reported separately) as well as real growth or loss.
+              {HISTORY_FIRST} is the last fall before the pandemic.
+            </p>
           </>
         )}
 

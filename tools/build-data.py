@@ -28,6 +28,11 @@ sit within 25 miles of the Ohio line (context markers on the map; they are not
 part of the Ohio list or its totals). tools/neighbors-exclude.csv is the
 hand-kept list of federal records to leave out of that file.
 
+And it writes react-app/src/data/enrollment-history.json: each institution's
+fall headcount for every EF<year>A file on disk (the trend chart and the
+Enrollment change report). tools/enrollment-history-notes.csv is the hand-kept
+list of series to start later than the first year, with the reason.
+
 It reads the newest HD<year>.zip in SourceData\\ipeds\\raw\\ (fetch it first with
 tools\\fetch-ipeds.py). Standard library only.
 """
@@ -48,6 +53,8 @@ CROSSWALK = ROOT / "tools" / "ipeds-crosswalk.csv"
 INSTITUTIONS = ROOT / "react-app" / "src" / "data" / "institutions.json"
 NEIGHBORS = ROOT / "react-app" / "src" / "data" / "neighbors.json"
 NEIGHBORS_EXCLUDE = ROOT / "tools" / "neighbors-exclude.csv"
+HISTORY = ROOT / "react-app" / "src" / "data" / "enrollment-history.json"
+HISTORY_NOTES = ROOT / "tools" / "enrollment-history-notes.csv"
 BOUNDARIES = ROOT / "react-app" / "public" / "boundaries"
 
 NEIGHBOR_STATES = {"MI": "Michigan", "IN": "Indiana", "KY": "Kentucky", "WV": "West Virginia", "PA": "Pennsylvania"}
@@ -107,6 +114,51 @@ def newest_fall_enrollment() -> tuple[int, dict[str, int]]:
         if r["EFALEVEL"].strip() == "1" and r["EFTOTLT"].strip():
             totals[r["UNITID"].strip()] = int(r["EFTOTLT"])
     return year, totals
+
+
+def fall_enrollment_history(unitids: list[str]) -> dict:
+    """Fall headcount per institution for every EF<year>A.zip on disk."""
+    files = []
+    for p in RAW.glob("EF*A.zip"):
+        m = re.fullmatch(r"EF(\d{4})A\.zip", p.name)
+        if m:
+            files.append((int(m.group(1)), p))
+    files.sort()
+    years = [y for y, _ in files]
+    wanted = set(unitids)
+    series: dict[str, list] = {u: [None] * len(years) for u in unitids}
+    for idx, (_, path) in enumerate(files):
+        for r in read_zip_csv(path):
+            u = r["UNITID"].strip()
+            if u in wanted and r["EFALEVEL"].strip() == "1" and r["EFTOTLT"].strip():
+                series[u][idx] = int(r["EFTOTLT"])
+
+    # Hand-kept: series that must not start at the first year.
+    notes: dict[str, str] = {}
+    if HISTORY_NOTES.exists():
+        with HISTORY_NOTES.open(encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                u = r["unitid"].strip()
+                if u in series:
+                    first = int(r["first_year"])
+                    series[u] = [v if y >= first else None for y, v in zip(years, series[u])]
+                    notes[u] = r["note"].strip()
+    return {
+        "source": "IPEDS fall enrollment (EF<year>A), all students at that campus",
+        "years": years,
+        "byUnitid": series,
+        "notes": notes,
+    }
+
+
+def history_json(h: dict) -> str:
+    """One line per institution, so a yearly refresh is a readable diff."""
+    lines = ["{", f'  "source": {json.dumps(h["source"])},', f'  "years": {json.dumps(h["years"])},', '  "byUnitid": {']
+    ids = sorted(h["byUnitid"], key=int)
+    for k, u in enumerate(ids):
+        lines.append(f'    "{u}": {json.dumps(h["byUnitid"][u])}' + ("," if k < len(ids) - 1 else ""))
+    lines += ["  },", f'  "notes": {json.dumps(h["notes"], indent=4).replace(chr(10), chr(10) + "  ")}', "}"]
+    return "\n".join(lines) + "\n"
 
 
 def outer_rings(geom: dict) -> list[list]:
@@ -321,13 +373,22 @@ def main() -> None:
           f"({', '.join(f'{k} {v}' for k, v in sorted(by_state.items()))}); "
           f"left out by tools\\neighbors-exclude.csv: {len(skipped)}")
 
+    history = fall_enrollment_history([str(o["unitid"]) for o in out if o.get("unitid")])
+    years = history["years"]
+    if years:
+        gaps = sum(1 for v in history["byUnitid"].values() if any(x is None for x in v))
+        print(f"Enrollment history: {years[0]}-{years[-1]} for {len(history['byUnitid'])} institutions; "
+              f"{gaps} with a missing or withheld year; {len(history['notes'])} hand-noted")
+
     if apply:
+        HISTORY.write_text(history_json(history), encoding="utf-8")
         INSTITUTIONS.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"\nwrote {INSTITUTIONS}")
         NEIGHBORS.write_text(json.dumps(neighbors, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"wrote {NEIGHBORS}")
+        print(f"wrote {HISTORY}")
     else:
-        print("\nReport only. Nothing was written. Add --apply to write institutions.json and neighbors.json.")
+        print("\nReport only. Nothing was written. Add --apply to write institutions.json, neighbors.json and enrollment-history.json.")
 
 
 if __name__ == "__main__":

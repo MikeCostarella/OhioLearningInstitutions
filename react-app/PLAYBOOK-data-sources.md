@@ -47,6 +47,22 @@ was blank, and `enrollment` with `enrYear`.
   degree-granting Ohio schools (seminaries, nursing colleges, for-profit and
   career schools) that this app does not list.
 
+## Enrollment history (`src/data/enrollment-history.json`)
+
+Fall headcount per institution for each year with an `EF<year>A` file in
+`SourceData/ipeds/raw/` (currently 2019 to 2024), keyed by UNITID. Written
+entirely by `tools/build-data.py`; the revised (`_rv`) file inside a zip is used
+when there is one. Same measure as `enrollment`: all students at that campus.
+
+- **Hand-kept exceptions:** `tools/enrollment-history-notes.csv` (UNITID, name,
+  first_year, note) blanks the years before `first_year` and shows the note
+  under the chart. Use it when a record's early years are not comparable.
+- **Reading it:** a sharp change can be a change in what a school reports
+  (dual-enrolled high-school students, an online program, a campus split out)
+  as much as real growth or loss. The Enrollment change report says so.
+- The report compares only institutions with a figure in both the first and
+  the latest year, and names the ones it leaves out.
+
 ## Out-of-state neighbors (`src/data/neighbors.json`)
 
 39 institutions, written entirely by `tools/build-data.py` from the same IPEDS

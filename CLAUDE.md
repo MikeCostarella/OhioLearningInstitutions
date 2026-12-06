@@ -68,6 +68,10 @@ From `C:\projects\Statehouse\design\how-this-fleet-goes-wrong.md`:
   `SourceData/ipeds/raw/`; run it on lvp-01, the session shell may not reach nces.ed.gov), then
   `python tools\build-data.py` (report), then `--apply`. To add an institution: add its row to
   `institutions.json` and to the crosswalk, then run the build.
+- `react-app/src/data/enrollment-history.json` (fall headcount by year, for the dialog's trend
+  chart and the Enrollment change report) is written entirely by `tools/build-data.py` from every
+  `EF<year>A.zip` on disk. To start a school's series later than the first year, add a row to
+  `tools/enrollment-history-notes.csv` with the reason; never edit the JSON.
 - `react-app/src/data/neighbors.json` (out-of-state schools within 25 miles of Ohio) is written
   entirely by `tools/build-data.py`; never edit it. To drop a school, add its UNITID to
   `tools/neighbors-exclude.csv`. Neighbors are context only: keep them out of every Ohio count.
