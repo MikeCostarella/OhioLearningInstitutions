@@ -11,12 +11,12 @@ type SectionId = 'views' | 'filters' | 'layers' | 'links';
 const GITHUB_REPO_URL = 'https://github.com/MikeCostarella/OhioLearningInstitutions';
 
 // Fleet standard (hub-links): every app links back to the hubs.
-const HUB_LINKS: { label: string; url: string }[] = [
-  { label: 'Ohio Counties Hub', url: 'https://mikecostarella.github.io/OhioCounties/' },
-  { label: 'MyWebSite', url: 'https://mikecostarella.github.io/MyWebSite/' },
-  { label: 'Statehouse Home', url: 'https://mikecostarella.github.io/StatehouseHome/' },
-  { label: 'GitHub Repository', url: GITHUB_REPO_URL },
-  { label: 'GitHub Actions', url: `${GITHUB_REPO_URL}/actions` },
+const HUB_LINKS: { label: string; url: string; hint: string }[] = [
+  { label: 'Ohio Counties Hub', url: 'https://mikecostarella.github.io/OhioCounties/', hint: 'Open the Ohio Counties hub: every county and its apps (new tab)' },
+  { label: 'MyWebSite', url: 'https://mikecostarella.github.io/MyWebSite/', hint: 'Open Mike Costarella\u2019s site, the index of all these apps (new tab)' },
+  { label: 'Statehouse Home', url: 'https://mikecostarella.github.io/StatehouseHome/', hint: 'Open Statehouse Home (new tab)' },
+  { label: 'GitHub Repository', url: GITHUB_REPO_URL, hint: 'Open this app\u2019s source code on GitHub (new tab)' },
+  { label: 'GitHub Actions', url: `${GITHUB_REPO_URL}/actions`, hint: 'Open this app\u2019s build and deploy history on GitHub (new tab)' },
 ];
 
 interface MainMenuProps {
@@ -103,6 +103,7 @@ export default function MainMenu({
     <button
       className={`accordion-head ${expanded.has(id) ? 'open' : ''}`}
       onClick={() => toggleSection(id)}
+      title={expanded.has(id) ? `Collapse the ${label} section` : `Expand the ${label} section`}
       aria-expanded={expanded.has(id)}
     >
       <span>{label}</span>
@@ -120,6 +121,7 @@ export default function MainMenu({
             <button
               key={t.id}
               className={`menu-option ${view === t.id ? 'selected' : ''}`}
+              title={t.hint}
               onClick={() => onViewChange(t.id)}
             >
               {t.label}
@@ -134,7 +136,7 @@ export default function MainMenu({
         <div className="accordion-body">
           <div className="menu-group-title">Institution Type</div>
           {ALL_TYPES.map((t) => (
-            <label className="menu-check" key={t}>
+            <label className="menu-check" key={t} title={`Show or hide ${t} institutions`}>
               <input
                 type="checkbox"
                 checked={filters.types.has(t)}
@@ -145,7 +147,7 @@ export default function MainMenu({
           ))}
           <div className="menu-group-title">Control</div>
           {ALL_CONTROLS.map((c) => (
-            <label className="menu-check" key={c}>
+            <label className="menu-check" key={c} title={`Show or hide ${c.toLowerCase()} institutions`}>
               <input
                 type="checkbox"
                 checked={filters.controls.has(c)}
@@ -154,10 +156,10 @@ export default function MainMenu({
               {c}
             </label>
           ))}
-          <button className="menu-btn" onClick={onResetFilters}>
+          <button className="menu-btn" title="Turn every filter off and show all institutions" onClick={onResetFilters}>
             Reset All
           </button>
-          <button className="menu-btn secondary" onClick={onExport}>
+          <button className="menu-btn secondary" title="Download the institutions now showing as a CSV file that opens in Excel" onClick={onExport}>
             &#11015; Export CSV
           </button>
         </div>
@@ -167,16 +169,18 @@ export default function MainMenu({
       {sec('layers', 'Layers')}
       {expanded.has('layers') && (
         <div className="accordion-body">
-          <BaseMapPicker
-            value={baseMap}
-            onChange={onSetBaseMap}
-            optionClassName="menu-check"
-            titleClassName="menu-group-title"
-            hints={false}
-          />
+          <div title="Choose the map background: streets, aerial photo, or aerial photo with labels">
+            <BaseMapPicker
+              value={baseMap}
+              onChange={onSetBaseMap}
+              optionClassName="menu-check"
+              titleClassName="menu-group-title"
+              hints={false}
+            />
+          </div>
           <div className="menu-group-title">Boundary Overlays</div>
           {BOUNDARY_LAYERS.map((layer) => (
-            <label className="menu-check" key={layer.id}>
+            <label className="menu-check" key={layer.id} title={`Draw or hide the ${layer.label.toLowerCase()} boundary lines on the map`}>
               <input
                 type="checkbox"
                 checked={activeBoundaries.has(layer.id)}
@@ -186,7 +190,7 @@ export default function MainMenu({
               {layer.label}
             </label>
           ))}
-          <button className="menu-btn" onClick={onLocate}>
+          <button className="menu-btn" title="Show where you are on the map (your browser will ask permission)" onClick={onLocate}>
             &#128205; Locate Me
           </button>
         </div>
@@ -203,6 +207,7 @@ export default function MainMenu({
               href={l.url}
               target="_blank"
               rel="noopener"
+              title={l.hint}
             >
               {l.label} <span aria-hidden="true">&#8599;</span>
             </a>

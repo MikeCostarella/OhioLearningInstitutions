@@ -77,7 +77,7 @@ export default function DetailModal({ institution, onClose, onGoToMap }: DetailM
           >
             {inst.type}
           </span>
-          <button id="modal-close" onClick={onClose} aria-label="Close">
+          <button id="modal-close" onClick={onClose} aria-label="Close" title="Close this dialog (Esc)">
             &times;
           </button>
         </div>
@@ -170,6 +170,7 @@ export default function DetailModal({ institution, onClose, onGoToMap }: DetailM
                 target="_blank"
                 rel="noopener"
                 className="modal-link-btn btn-primary"
+                title="Open this institution’s own website (new tab)"
               >
                 &#127891; Institution Website
               </a>
@@ -179,11 +180,13 @@ export default function DetailModal({ institution, onClose, onGoToMap }: DetailM
               target="_blank"
               rel="noopener"
               className="modal-link-btn btn-gmaps"
+              title="Open driving directions in Google Maps (new tab)"
             >
               &#128205; Get Directions
             </a>
             <button
               className="modal-link-btn btn-goto"
+              title="Close this dialog and fly the map to this institution"
               onClick={() => onGoToMap(inst)}
             >
               &#127919; Go To on Map
@@ -194,6 +197,7 @@ export default function DetailModal({ institution, onClose, onGoToMap }: DetailM
                 target="_blank"
                 rel="noopener"
                 className="modal-link-btn btn-city"
+                title="Open the website of this institution’s city (new tab)"
               >
                 &#127961; City Website
               </a>
@@ -203,6 +207,7 @@ export default function DetailModal({ institution, onClose, onGoToMap }: DetailM
                 `Ohio Learning Institutions correction: ${inst.name}`
               )}`}
               className="modal-link-btn btn-city"
+              title="Email a correction for this institution’s record"
             >
               &#9993; Suggest a Correction
             </a>

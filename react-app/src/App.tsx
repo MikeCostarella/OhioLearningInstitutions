@@ -155,6 +155,7 @@ export default function App() {
             role="tab"
             aria-selected={view === t.id}
             className={view === t.id ? 'active' : ''}
+            title={t.hint}
             onClick={() => setView(t.id)}
           >
             {t.label}

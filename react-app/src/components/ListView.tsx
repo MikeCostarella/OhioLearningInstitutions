@@ -85,10 +85,11 @@ export default function ListView({ institutions, onSelect }: ListViewProps) {
           className="list-search"
           placeholder="Search by name or city..."
           aria-label="Search by name or city"
+          title="Type part of an institution name or city to narrow the list"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <span className="list-count">{filtered.length} shown</span>
+        <span className="list-count" title="Institutions matching the filters and the search">{filtered.length} shown</span>
       </div>
 
       {wide ? (
@@ -100,6 +101,7 @@ export default function ListView({ institutions, onSelect }: ListViewProps) {
             rowKey={(i) => i.name}
             initialSort={{ key: 'name', dir: 'asc' }}
             onRowClick={onSelect}
+            rowHint={(i) => `Open details for ${i.name}`}
           />
         </div>
       ) : (
@@ -108,6 +110,7 @@ export default function ListView({ institutions, onSelect }: ListViewProps) {
             className="inst-card"
             key={inst.name}
             style={{ borderLeftColor: CONTROL_COLOR[inst.control] }}
+            title={`Open details for ${inst.name}`}
             onClick={() => onSelect(inst)}
           >
             <h3>{inst.name}</h3>

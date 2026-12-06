@@ -19,10 +19,12 @@ interface Props<T> {
   rowKey: (row: T) => string;
   initialSort: { key: string; dir: 'asc' | 'desc' };
   onRowClick?: (row: T) => void;
+  /** Hover text for a clickable row. */
+  rowHint?: (row: T) => string;
 }
 
 /** A plain table whose column headers sort it. Numeric columns start descending. */
-export default function SortableTable<T>({ caption, columns, rows, rowKey, initialSort, onRowClick }: Props<T>) {
+export default function SortableTable<T>({ caption, columns, rows, rowKey, initialSort, onRowClick, rowHint }: Props<T>) {
   const [sort, setSort] = useState(initialSort);
 
   const sorted = useMemo(() => {
@@ -61,7 +63,15 @@ export default function SortableTable<T>({ caption, columns, rows, rowKey, initi
                   className={c.numeric ? 'num' : ''}
                   aria-sort={active ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}
                 >
-                  <button type="button" onClick={() => clickHeader(c)}>
+                  <button
+                    type="button"
+                    title={
+                      active
+                        ? `Sorted by ${c.label}, ${sort.dir === 'asc' ? 'ascending' : 'descending'}. Click to reverse`
+                        : `Click to sort by ${c.label}`
+                    }
+                    onClick={() => clickHeader(c)}
+                  >
                     {c.label}
                     <span className="sort-arrow" aria-hidden="true">
                       {active ? (sort.dir === 'asc' ? '▲' : '▼') : ''}
@@ -77,6 +87,7 @@ export default function SortableTable<T>({ caption, columns, rows, rowKey, initi
             <tr
               key={rowKey(row)}
               className={onRowClick ? 'clickable' : ''}
+              title={onRowClick && rowHint ? rowHint(row) : undefined}
               onClick={onRowClick ? () => onRowClick(row) : undefined}
               tabIndex={onRowClick ? 0 : undefined}
               onKeyDown={

@@ -57,6 +57,7 @@ export default function FilterBar({ filters, onChange, onReset, shown, total }: 
           className={`filter-toggle ${open ? 'open' : ''}`}
           aria-expanded={open}
           aria-controls="filter-panel"
+          title={open ? 'Hide the filter choices' : 'Show the filter choices: institution type and control'}
           onClick={() => setOpen((o) => !o)}
         >
           <span className="filter-chevron" aria-hidden="true">&#9656;</span>
@@ -71,7 +72,7 @@ export default function FilterBar({ filters, onChange, onReset, shown, total }: 
               <span className="filter-chip" key={t}>
                 <span className="chip-dot" style={{ background: TYPE_BADGE_COLOR[t] }} />
                 {t}
-                <button type="button" aria-label={`Remove ${t}`} onClick={() => removeType(t)}>
+                <button type="button" aria-label={`Remove ${t}`} title={`Stop showing ${t} institutions`} onClick={() => removeType(t)}>
                   &#10005;
                 </button>
               </span>
@@ -84,19 +85,19 @@ export default function FilterBar({ filters, onChange, onReset, shown, total }: 
               <span className="filter-chip" key={c}>
                 <span className="chip-dot" style={{ background: CONTROL_COLOR[c] }} />
                 {c}
-                <button type="button" aria-label={`Remove ${c}`} onClick={() => removeControl(c)}>
+                <button type="button" aria-label={`Remove ${c}`} title={`Stop showing ${c.toLowerCase()} institutions`} onClick={() => removeControl(c)}>
                   &#10005;
                 </button>
               </span>
             ))}
           {anyOn && (
-            <button type="button" className="filter-clear" onClick={onReset}>
+            <button type="button" className="filter-clear" title="Turn every filter off and show all institutions" onClick={onReset}>
               Clear all
             </button>
           )}
         </div>
 
-        <span className="filter-count">
+        <span className="filter-count" title="Institutions passing the filters, out of all institutions">
           {shown} of {total} shown
         </span>
       </div>
@@ -111,6 +112,7 @@ export default function FilterBar({ filters, onChange, onReset, shown, total }: 
                 key={t}
                 className={`filter-pill ${filters.types.has(t) ? 'on' : ''}`}
                 aria-pressed={filters.types.has(t)}
+                title={filters.types.has(t) ? `Showing ${t} institutions. Click to hide them` : `Hiding ${t} institutions. Click to show them`}
                 onClick={() => toggleType(t)}
               >
                 <span className="chip-dot" style={{ background: TYPE_BADGE_COLOR[t] }} />
@@ -126,6 +128,7 @@ export default function FilterBar({ filters, onChange, onReset, shown, total }: 
                 key={c}
                 className={`filter-pill ${filters.controls.has(c) ? 'on' : ''}`}
                 aria-pressed={filters.controls.has(c)}
+                title={filters.controls.has(c) ? `Showing ${c.toLowerCase()} institutions. Click to hide them` : `Hiding ${c.toLowerCase()} institutions. Click to show them`}
                 onClick={() => toggleControl(c)}
               >
                 <span className="chip-dot" style={{ background: CONTROL_COLOR[c] }} />

@@ -11,9 +11,9 @@ export default function Footer() {
   });
   return (
     <div id="footer">
-      <span id="data-date">Enrollment data: Fall 2024</span>
+      <span id="data-date" title="Enrollment figures are Fall 2024 headcounts">Enrollment data: Fall 2024</span>
       <span id="copyright">© 2026 Costarella Innovations, LLC. All rights reserved.</span>
-      <span id="build-time" title={build.toISOString()}>Build: {stamp}</span>
+      <span id="build-time" title={`When this version of the app was built (${build.toISOString()})`}>Build: {stamp}</span>
     </div>
   );
 }

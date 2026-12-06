@@ -10,10 +10,10 @@ export interface Route {
   report: ReportId;
 }
 
-export const TABS: { id: AppView; label: string }[] = [
-  { id: 'map', label: 'Map' },
-  { id: 'list', label: 'List' },
-  { id: 'reports', label: 'Reports' },
+export const TABS: { id: AppView; label: string; hint: string }[] = [
+  { id: 'map', label: 'Map', hint: 'Show the institutions on a map of Ohio' },
+  { id: 'list', label: 'List', hint: 'Show the institutions as a searchable, sortable list' },
+  { id: 'reports', label: 'Reports', hint: 'Show summary reports: by county, by type, and by enrollment' },
 ];
 
 export const REPORTS: { id: ReportId; label: string; blurb: string }[] = [

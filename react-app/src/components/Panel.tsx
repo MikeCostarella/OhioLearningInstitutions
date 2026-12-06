@@ -17,7 +17,11 @@ export default function Panel({ id, title, defaultCollapsed = false, mobileOpen 
 
   return (
     <div className={classes.join(' ')} id={id}>
-      <div className="panel-header" onClick={() => setCollapsed((c) => !c)}>
+      <div
+        className="panel-header"
+        title={collapsed ? 'Click to expand this panel' : 'Click to collapse this panel'}
+        onClick={() => setCollapsed((c) => !c)}
+      >
         <span>{title}</span>
         <span className="panel-toggle">&#9660;</span>
       </div>

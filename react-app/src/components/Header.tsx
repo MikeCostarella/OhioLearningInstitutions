@@ -20,6 +20,7 @@ export default function Header({ onToggleMenu, menuOpen }: HeaderProps) {
         className="menu-button"
         onClick={onToggleMenu}
         aria-label="Menu"
+        title={menuOpen ? 'Close the menu' : 'Open the menu: views, filters, map layers and links'}
         aria-expanded={menuOpen}
       >
         &#9776;

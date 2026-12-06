@@ -145,3 +145,12 @@ Brought the app up to the required checks in `FleetStandards/STANDARDS.md`.
   (institution type, control) and a **chip row** showing each filter that is
   on, with an x per chip, **Clear all**, and an "N of 115 shown" count. Same
   filters as the menu's Filters section.
+
+## Hover Text (Dec 6 2026)
+
+- Every control now has instructional hover text (`title`): the menu button,
+  tabs, filter button, filter pills and chips, Clear all, search box, column
+  headers (which also say the current sort), clickable rows and cards, report
+  buttons, Export CSV, every menu item and link, panel headers, and the
+  dialog's buttons. The vendored base-map picker gets one hint for the whole
+  group, from a wrapper in the menu.

@@ -174,6 +174,7 @@ export default function ReportsView({
             role="tab"
             aria-selected={r.id === meta.id}
             className={r.id === meta.id ? 'active' : ''}
+            title={r.blurb}
             onClick={() => onReportChange(r.id)}
           >
             {r.label}
@@ -190,6 +191,7 @@ export default function ReportsView({
           <button
             type="button"
             className="report-export"
+            title="Download this report as a CSV file that opens in Excel"
             disabled={meta.id === 'counties' && !countyData}
             onClick={() => {
               if (meta.id === 'counties' && countyData) {
@@ -260,6 +262,7 @@ export default function ReportsView({
             rowKey={(r) => r.inst.name}
             initialSort={{ key: 'rank', dir: 'asc' }}
             onRowClick={(r) => onSelect(r.inst)}
+            rowHint={(r) => `Open details for ${r.inst.name}`}
           />
         )}
       </div>
