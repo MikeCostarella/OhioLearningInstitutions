@@ -64,7 +64,6 @@ def main() -> None:
     feats = json.loads(COUNTIES.read_text(encoding="utf-8"))["features"]
     assert len(feats) == 88, len(feats)
     insts = json.loads(INSTITUTIONS.read_text(encoding="utf-8"))
-    enrolled = sum(i.get("enrollment") or 0 for i in insts)
 
     lons = [p[0] for f in feats for r in rings(f["geometry"]) for p in r]
     lats = [p[1] for f in feats for r in rings(f["geometry"]) for p in r]
@@ -113,17 +112,19 @@ def main() -> None:
     # Title block
     x = 48 * s
     y = 64 * s
-    f_title = font("Bold", 62 * s)
-    for word in ("OHIO", "LEARNING", "INSTITUTIONS"):
+    d.text((x, y - 34 * s), "OHIO LEARNING INSTITUTIONS", font=font("Bold", 19 * s), fill=MUTED)
+    y += 8 * s
+    f_title = font("Bold", 74 * s)
+    for word in ("FIND AN", "OHIO", "COLLEGE"):
         d.text((x, y), word, font=f_title, fill=TEXT)
-        y += 72 * s
+        y += 84 * s
     y += 22 * s
     d.rectangle([x, y, x + 90 * s, y + 5 * s], fill=ACCENT)
     y += 28 * s
     f_body = font("Regular", 25 * s)
-    for line in (f"{len(insts)} universities, colleges,",
-                 "community colleges and branch",
-                 f"campuses. {enrolled:,} students."):
+    for line in (f"{len(insts)} colleges and universities.",
+                 "Search by major, distance from",
+                 "home and what you can pay."):
         d.text((x, y), line, font=f_body, fill=MUTED)
         y += 35 * s
     y += 14 * s

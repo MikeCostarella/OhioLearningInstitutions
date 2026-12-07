@@ -81,6 +81,10 @@ From `C:\projects\Statehouse\design\how-this-fleet-goes-wrong.md`:
 - The filters are part of the URL (`src/utils/filterUrl.ts`, format documented at the top of that
   file). A new filter must be added there too, in both directions, or shared links will drop it.
   Never write a distance from "your location" into the URL: links get passed on.
+- A level filter is an index into the programs file's `levels`, or `UNDERGRAD` (-1) for
+  certificate + associate + bachelor's (`src/data/programs.ts`). Always go through `levelMatches`
+  and `levelName`; never index `levels` with a filter value directly. Note -1 is also what
+  `indexOf` returns for "not found".
 - Find a college (`components/FindCollege.tsx`, button in the tab row, URL `#/find`) only sets
   filters; it has no data of its own. Every filter test goes through `passesFilters` in
   `src/utils/filtering.ts`: add a new filter there, not in a component. Distance is straight-line

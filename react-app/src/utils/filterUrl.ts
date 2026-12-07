@@ -1,5 +1,6 @@
 import { ALL_CONTROLS, ALL_TYPES } from '../types';
 import type { Control, Filters, InstitutionType } from '../types';
+import { UNDERGRAD } from '../data/programs';
 
 // The filters as a query string after the route, so a search can be bookmarked
 // or sent to someone:
@@ -7,7 +8,7 @@ import type { Control, Filters, InstitutionType } from '../types';
 // Only filters that are on are written; no query means no filters.
 //
 //   field   CIP code: six digits (51.3801) or a two-digit area (51)
-//   level   certificate | associate | bachelors | masters | doctoral | gradcert
+//   level   undergrad | certificate | associate | bachelors | masters | doctoral | gradcert
 //   price   most the average net price may be, in dollars
 //   grad    least the graduation rate may be, in percent
 //   county  county name
@@ -35,7 +36,8 @@ export const PRIVATE_SPOT = 'your location';
 export function filtersToQuery(f: Filters, cols: ListColumns): string {
   const q = new URLSearchParams();
   if (f.field) q.set('field', f.field.code);
-  if (f.level !== null && LEVEL_SLUGS[f.level]) q.set('level', LEVEL_SLUGS[f.level]);
+  if (f.level === UNDERGRAD) q.set('level', 'undergrad');
+  else if (f.level !== null && LEVEL_SLUGS[f.level]) q.set('level', LEVEL_SLUGS[f.level]);
   if (f.maxNetPrice !== null) q.set('price', String(f.maxNetPrice));
   if (f.minGradRate !== null) q.set('grad', String(f.minGradRate));
   if (f.county) q.set('county', f.county);
@@ -66,7 +68,10 @@ const num = (v: string | null, min: number, max: number): number | null => {
 export function queryToFilters(query: string): { filters: Filters; cols: ListColumns } {
   const q = new URLSearchParams(query.replace(/^\?/, ''));
   const field = q.get('field');
-  const level = LEVEL_SLUGS.indexOf(q.get('level') ?? '');
+  // UNDERGRAD is -1, the same number indexOf gives for "not found": keep them apart.
+  const levelSlug = q.get('level') ?? '';
+  const levelIndex = LEVEL_SLUGS.indexOf(levelSlug);
+  const level = levelSlug === 'undergrad' ? UNDERGRAD : levelIndex >= 0 ? levelIndex : null;
   const typeSlugs = (q.get('types') ?? '').split(',');
   const types = ALL_TYPES.filter((t) => typeSlugs.includes(TYPE_SLUGS[t]));
   const controlSlugs = (q.get('control') ?? '').split(',');
@@ -87,7 +92,7 @@ export function queryToFilters(query: string): { filters: Filters; cols: ListCol
       county: q.get('county') || null,
       // The name is filled in once the programs file has loaded.
       field: field && /^\d{2}(\.\d{4})?$/.test(field) ? { code: field, label: field } : null,
-      level: level >= 0 ? level : null,
+      level,
       maxNetPrice: num(q.get('price'), 0, 1000000),
       minGradRate: num(q.get('grad'), 0, 100),
       near,

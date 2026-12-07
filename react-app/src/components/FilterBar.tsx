@@ -3,7 +3,7 @@ import { ALL_TYPES, ALL_CONTROLS } from '../types';
 import type { Filters, InstitutionType, Control } from '../types';
 import { TYPE_BADGE_COLOR, CONTROL_COLOR } from '../utils/icons';
 import { COUNTIES, institutions } from '../data';
-import type { Programs } from '../data/programs';
+import { UNDERGRAD, levelName, type Programs } from '../data/programs';
 import FieldPicker from './FieldPicker';
 import { GRAD_RATE_CHOICES, NET_PRICE_CHOICES, money } from '../data/outcomes';
 
@@ -133,7 +133,7 @@ export default function FilterBar({ filters, onChange, onReset, shown, total, pr
           )}
           {levelOn && (
             <span className="filter-chip">
-              Level: {programs?.levels[filters.level!] ?? ''}
+              Level: {levelName(programs, filters.level)}
               <button
                 type="button"
                 aria-label="Remove the degree level"
@@ -248,6 +248,7 @@ export default function FilterBar({ filters, onChange, onReset, shown, total, pr
               onChange={(e) => onChange({ ...filters, level: e.target.value === '' ? null : Number(e.target.value) })}
             >
               <option value="">Any level</option>
+              <option value={UNDERGRAD}>Undergraduate (any)</option>
               {(programs?.levels ?? []).map((name, i) => (
                 <option key={name} value={i}>
                   {name}

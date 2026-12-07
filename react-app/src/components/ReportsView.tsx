@@ -11,7 +11,7 @@ import { REPORTS, type ReportId } from '../routes';
 import SortableTable, { type Column } from './SortableTable';
 import { COST_COLUMNS } from './ListView';
 import { money, outcomesOf } from '../data/outcomes';
-import { fieldOptions, type FieldChoice, type FieldOption, type Programs } from '../data/programs';
+import { levelName, fieldOptions, type FieldChoice, type FieldOption, type Programs } from '../data/programs';
 
 interface ReportsViewProps {
   /** The institutions passing the menu's filters. */
@@ -416,7 +416,7 @@ export default function ReportsView({
               <p className="report-summary">
                 <strong>{fieldRows.length}</strong> fields of study and{' '}
                 <strong>{fieldRows.reduce((s, o) => s + o.awards, 0).toLocaleString()}</strong>{' '}
-                {level !== null ? `${programs.levels[level]} ` : ''}awards in {programs.year}, across{' '}
+                {level !== null ? `${levelName(programs, level)} ` : ''}awards in {programs.year}, across{' '}
                 {fieldInstitutions.length} institutions
                 {fieldInstitutions.length !== totalCount ? ' (the other filters are on)' : ''}. Click a field to
                 list the schools that award it.

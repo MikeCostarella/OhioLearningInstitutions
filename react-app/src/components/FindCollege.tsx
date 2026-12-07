@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Filters, NearFilter } from '../types';
 import { institutions } from '../data';
 import { loadBoundary } from '../data/boundaries';
-import type { Programs } from '../data/programs';
+import { UNDERGRAD, type Programs } from '../data/programs';
 import { NET_PRICE_CHOICES, money } from '../data/outcomes';
 import { passesFilters } from '../utils/filtering';
 import FieldPicker from './FieldPicker';
@@ -59,7 +59,9 @@ export default function FindCollege({ open, filters, programs, here, onApply, on
   // Start from the filters as they are each time the dialog opens.
   useEffect(() => {
     if (open) {
-      setDraft(filters);
+      // Built for high-school seniors: with nothing picked yet, start on
+      // undergraduate programs so graduate-only results stay out.
+      setDraft(filters.level === null && filters.field === null ? { ...filters, level: UNDERGRAD } : filters);
       setMiles(filters.near?.miles ?? 50);
       setCounty('');
       setMessage(null);
@@ -170,12 +172,13 @@ export default function FindCollege({ open, filters, programs, here, onApply, on
                 value={draft.level ?? ''}
                 onChange={(e) => setDraft((d) => ({ ...d, level: e.target.value === '' ? null : Number(e.target.value) }))}
               >
-                <option value="">Any</option>
+                <option value={UNDERGRAD}>Undergraduate (any)</option>
                 {(programs?.levels ?? []).map((name, i) => (
                   <option key={name} value={i}>
                     {name}
                   </option>
                 ))}
+                <option value="">Any, graduate included</option>
               </select>
             </label>
           </div>
@@ -285,7 +288,7 @@ export default function FindCollege({ open, filters, programs, here, onApply, on
               title="Clear the three answers"
               onClick={() => {
                 setCounty('');
-                setDraft((d) => ({ ...d, field: null, level: null, near: null, maxNetPrice: null }));
+                setDraft((d) => ({ ...d, field: null, level: UNDERGRAD, near: null, maxNetPrice: null }));
               }}
             >
               Start over

@@ -498,7 +498,10 @@ body {
 .programs-table td { padding: 4px 6px 4px 0; border-bottom: 1px solid #f1f3f7; color: #222; }
 .programs-table .num { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; }
 
-.next-steps { margin: 4px 0 2px; }
+.next-steps { margin: 4px 0 12px; }
+.programs-scope { margin: 4px 0 4px; }
+.programs-scope button { padding: 3px 10px; font-size: 11.5px; }
+.programs + .trend, .programs { margin-bottom: 12px; }
 .next-steps .modal-actions { margin-top: 4px; }
 
 /* ─── COST AND OUTCOMES (dialog section + list column switch) ─── */

@@ -17,7 +17,7 @@ export default defineConfig({
       manifest: {
         name: 'Ohio Learning Institutions',
         short_name: 'OH Learning',
-        description: 'Interactive map of Ohio universities, colleges, community colleges, and branch campuses.',
+        description: 'Find an Ohio college by what you want to study, distance from home and what you can pay.',
         theme_color: '#002868',
         background_color: '#f0f4f8',
         display: 'standalone',

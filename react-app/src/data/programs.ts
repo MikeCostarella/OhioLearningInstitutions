@@ -26,6 +26,25 @@ export interface FieldChoice {
   label: string;
 }
 
+/**
+ * A level filter is an index into `levels`, or UNDERGRAD for the three a
+ * high-school senior is choosing among (certificate, associate, bachelor's).
+ * It relies on the order tools/build-data.py writes: those three come first.
+ */
+export const UNDERGRAD = -1;
+const UNDERGRAD_LAST = 2;
+
+export function levelMatches(lvl: number, level: number | null): boolean {
+  if (level === null) return true;
+  return level === UNDERGRAD ? lvl <= UNDERGRAD_LAST : lvl === level;
+}
+
+export function levelName(p: Programs | null, level: number | null): string {
+  if (level === null) return '';
+  if (level === UNDERGRAD) return 'Undergraduate';
+  return p?.levels[level] ?? '';
+}
+
 let cached: Promise<Programs> | null = null;
 
 export function loadPrograms(): Promise<Programs> {
@@ -46,7 +65,7 @@ export function programRows(
 ): ProgramRow[] {
   const rows = inst.unitid ? p.byUnitid[String(inst.unitid)] ?? [] : [];
   return rows.filter(
-    ([cip, lvl]) => (field === null || matches(cip, field.code)) && (level === null || lvl === level)
+    ([cip, lvl]) => (field === null || matches(cip, field.code)) && levelMatches(lvl, level)
   );
 }
 
@@ -75,7 +94,7 @@ export function fieldOptions(p: Programs, insts: Institution[], level: number | 
   for (const inst of insts) {
     if (!inst.unitid) continue;
     for (const [cip, lvl, n] of p.byUnitid[String(inst.unitid)] ?? []) {
-      if (level !== null && lvl !== level) continue;
+      if (!levelMatches(lvl, level)) continue;
       bump(fields, cip, n, inst.unitid);
       bump(areas, cip.slice(0, 2), n, inst.unitid);
     }

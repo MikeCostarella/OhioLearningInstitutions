@@ -326,3 +326,17 @@ Brought the app up to the required checks in `FleetStandards/STANDARDS.md`.
   pages. The addresses are what each school reported to IPEDS (directory file
   HD2025): 114 to 116 of the 117 have each one. `tools/build-data.py` owns the
   four fields (`applyUrl`, `admissionsUrl`, `aidUrl`, `netPriceUrl`).
+
+## Reads for a High School Senior (Dec 6 2026)
+
+- **Institution dialog reordered:** Next steps (Apply, Admissions, Financial
+  aid, Your price estimate) now sits right under the address block, then cost
+  and outcomes, programs, and the enrollment chart last.
+- **Undergraduate first:** the dialog's programs table opens on certificate,
+  associate and bachelor's programs, with an Undergraduate / All levels
+  switch (a graduate-only school, or a graduate level filter, opens on all).
+  A new level choice "Undergraduate (any)" is in the Filters row, and Find a
+  college starts on it. In a link it is `level=undergrad`.
+- **Link preview and page title** now say "Find an Ohio College": new
+  `og:title`, description and `og-image.png` (`tools/make-og-image.py`). The
+  app's name in the header and on the hub is unchanged.
