@@ -10,6 +10,8 @@ export interface Column<T> {
   /** Cell content when it is more than text (a badge, say). */
   render?: (row: T) => ReactNode;
   numeric?: boolean;
+  /** Rows with no figure in this column: kept at the bottom whichever way it is sorted. */
+  missing?: (row: T) => boolean;
 }
 
 interface Props<T> {
@@ -31,6 +33,11 @@ export default function SortableTable<T>({ caption, columns, rows, rowKey, initi
     const col = columns.find((c) => c.key === sort.key) ?? columns[0];
     const sign = sort.dir === 'asc' ? 1 : -1;
     return [...rows].sort((a, b) => {
+      if (col.missing) {
+        const ma = col.missing(a);
+        const mb = col.missing(b);
+        if (ma !== mb) return ma ? 1 : -1;
+      }
       const va = col.value(a);
       const vb = col.value(b);
       const cmp =

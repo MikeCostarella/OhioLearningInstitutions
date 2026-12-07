@@ -8,6 +8,15 @@ Data System) publishes one zip per survey file per year. This script fetches:
     EF<year>A    fall enrollment: headcount by level
     C<year>_A    completions: awards by field of study (CIP code) and level
 
+and, for the newest year NCES has posted each of them only:
+
+    ADM<year>        admissions: applicants, admitted, enrolled, test scores
+    COST1_<year>     published tuition, fees, housing and food
+    COST2_<year>     net price (what students paid after grants), by income
+    DRVGR<year>      graduation rates (derived by NCES)
+    IC<year>         institutional characteristics (open admission, and more)
+    SFA<yy><yy>      student financial aid
+
 and each file's data dictionary (<name>_Dict.zip).
 
 Run from the repo root, in PowerShell or cmd:
@@ -56,6 +65,10 @@ MANIFEST = OUT / "manifest.json"
 # {y} is the year in the file name, not always the academic year described.
 FILES = ["HD{y}", "EF{y}A", "C{y}_A"]
 YEARS_BACK = 5
+# Fetched for one year only: the newest each is posted for, looking back from
+# the directory year. These come out months apart, so the years differ.
+NEWEST_ONLY = ["ADM{y}", "COST1_{y}", "COST2_{y}", "DRVGR{y}", "IC{y}", "SFA{p}{s}"]
+LOOK_BACK = 3
 
 HEADERS = {"User-Agent": "Mozilla/5.0 (OhioLearningInstitutions data build; Mike.Costarella@gmail.com)"}
 
@@ -177,6 +190,17 @@ def main() -> None:
     for year in range(first, last + 1):
         for pattern in FILES:
             fetch(pattern.format(y=year), log)
+
+    for pattern in NEWEST_ONLY:
+        for year in range(last, last - LOOK_BACK - 1, -1):
+            name = pattern.format(y=year, p=f"{(year - 1) % 100:02d}", s=f"{year % 100:02d}")
+            if fetch(name, log):
+                break
+            # Not posted for this year: drop its MISS lines and try the year before.
+            log[:] = [f for f in log if not f["file"].startswith(name)]
+        else:
+            print(f"MISS  {pattern}: nothing for {last - LOOK_BACK}-{last}")
+            log.append({"file": pattern, "status": "missing"})
 
     MANIFEST.write_text(
         json.dumps(

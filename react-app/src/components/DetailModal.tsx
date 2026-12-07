@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { UPDATE_RECIPIENT_EMAIL } from '../config/contact';
 import EnrollmentTrend from './EnrollmentTrend';
 import ProgramsSection from './ProgramsSection';
+import OutcomesSection from './OutcomesSection';
 import type { FieldChoice, Programs } from '../data/programs';
 import type { FeatureCollection } from 'geojson';
 import type { Institution } from '../types';
@@ -136,6 +137,7 @@ export default function DetailModal({ institution, onClose, onGoToMap, programs,
             </div>
           )}
           <EnrollmentTrend inst={inst} />
+          <OutcomesSection key={'o-' + inst.name} inst={inst} />
           <ProgramsSection key={inst.name} inst={inst} programs={programs} field={field} level={level} />
           {inst.parentUniversity && (
             <div className="modal-row">

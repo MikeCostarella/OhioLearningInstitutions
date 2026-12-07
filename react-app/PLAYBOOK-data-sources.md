@@ -132,3 +132,19 @@ the same simplify + normalize steps, and replace the files in
 - **Limits:** a count is awards made, not enrollment and not a list of programs offered. A new or
   small program can show none. Miami University - West Chester has no IPEDS record, so no programs.
 - **Refresh:** yearly, when NCES posts the next Completions file (fall).
+
+## Cost, admissions and graduation (IPEDS)
+
+- **Sources:** `COST1_2024` (published tuition, fees, housing and food, books, 2024-25),
+  `COST2_2024` (average net price, 2023-24, overall and by family income), `ADM2024` (Fall 2024
+  applicants, admitted, ACT/SAT ranges), `DRVGR2024` (graduation and transfer-out rates),
+  `IC2025` (who enrolls first-time undergraduates). Fetched by `tools/fetch-ipeds.py`.
+- **Built by:** `tools/build-data.py` into `react-app/src/data/outcomes.json`.
+- **Rules:** all figures are for full-time, first-time undergraduates. Net price uses the
+  grant-aid figure: in-state students at public schools (`NPIST2`), all students at private schools
+  (`NPGRN2`). Open admission is derived (see CLAUDE.md). Blank, withheld and negative codes are
+  left out.
+- **Limits:** graduate-only schools have none of these. Graduation rate counts only students who
+  started full-time and for the first time at that school, so it understates schools with many
+  transfer or part-time students.
+- **Refresh:** yearly; the files come out months apart, so check the IPEDS release schedule.

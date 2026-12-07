@@ -5,6 +5,7 @@ import { TYPE_BADGE_COLOR, CONTROL_COLOR } from '../utils/icons';
 import { COUNTIES, institutions } from '../data';
 import type { Programs } from '../data/programs';
 import FieldPicker from './FieldPicker';
+import { GRAD_RATE_CHOICES, NET_PRICE_CHOICES, money } from '../data/outcomes';
 
 interface FilterBarProps {
   filters: Filters;
@@ -30,7 +31,9 @@ export default function FilterBar({ filters, onChange, onReset, shown, total, pr
   const countyOn = filters.county !== null;
   const fieldOn = filters.field !== null;
   const levelOn = filters.level !== null;
-  const anyOn = typesOn || controlsOn || countyOn || fieldOn || levelOn;
+  const priceOn = filters.maxNetPrice !== null;
+  const gradOn = filters.minGradRate !== null;
+  const anyOn = typesOn || controlsOn || countyOn || fieldOn || levelOn || priceOn || gradOn;
 
   function toggleType(t: InstitutionType) {
     const types = new Set(filters.types);
@@ -56,7 +59,8 @@ export default function FilterBar({ filters, onChange, onReset, shown, total, pr
   }
 
   const onCount =
-    (typesOn ? 1 : 0) + (controlsOn ? 1 : 0) + (countyOn ? 1 : 0) + (fieldOn ? 1 : 0) + (levelOn ? 1 : 0);
+    (typesOn ? 1 : 0) + (controlsOn ? 1 : 0) + (countyOn ? 1 : 0) + (fieldOn ? 1 : 0) + (levelOn ? 1 : 0) +
+    (priceOn ? 1 : 0) + (gradOn ? 1 : 0);
 
   return (
     <div className="filter-bar">
@@ -66,7 +70,7 @@ export default function FilterBar({ filters, onChange, onReset, shown, total, pr
           className={`filter-toggle ${open ? 'open' : ''}`}
           aria-expanded={open}
           aria-controls="filter-panel"
-          title={open ? 'Hide the filter choices' : 'Show the filter choices: field of study, degree level, county, institution type and control'}
+          title={open ? 'Hide the filter choices' : 'Show the filter choices: field of study, degree level, net price, graduation rate, county, institution type and control'}
           onClick={() => setOpen((o) => !o)}
         >
           <span className="filter-chevron" aria-hidden="true">&#9656;</span>
@@ -120,6 +124,32 @@ export default function FilterBar({ filters, onChange, onReset, shown, total, pr
                 aria-label="Remove the degree level"
                 title="Show every degree level"
                 onClick={() => onChange({ ...filters, level: null })}
+              >
+                &#10005;
+              </button>
+            </span>
+          )}
+          {priceOn && (
+            <span className="filter-chip">
+              Net price up to {money(filters.maxNetPrice!)}
+              <button
+                type="button"
+                aria-label="Remove the net price limit"
+                title="Show schools at any price"
+                onClick={() => onChange({ ...filters, maxNetPrice: null })}
+              >
+                &#10005;
+              </button>
+            </span>
+          )}
+          {gradOn && (
+            <span className="filter-chip">
+              Graduation rate {filters.minGradRate}% or more
+              <button
+                type="button"
+                aria-label="Remove the graduation rate minimum"
+                title="Show schools with any graduation rate"
+                onClick={() => onChange({ ...filters, minGradRate: null })}
               >
                 &#10005;
               </button>
@@ -179,6 +209,44 @@ export default function FilterBar({ filters, onChange, onReset, shown, total, pr
               {(programs?.levels ?? []).map((name, i) => (
                 <option key={name} value={i}>
                   {name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="filter-group">
+            <label className="filter-group-title" htmlFor="filter-price">
+              Net price
+            </label>
+            <select
+              id="filter-price"
+              className="filter-select"
+              title="Show only schools whose average yearly price after grants (living costs included) is at or under this. Schools with no federal figure are hidden"
+              value={filters.maxNetPrice ?? ''}
+              onChange={(e) => onChange({ ...filters, maxNetPrice: e.target.value === '' ? null : Number(e.target.value) })}
+            >
+              <option value="">Any price</option>
+              {NET_PRICE_CHOICES.map((n) => (
+                <option key={n} value={n}>
+                  Up to {money(n)}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="filter-group">
+            <label className="filter-group-title" htmlFor="filter-grad">
+              Graduation rate
+            </label>
+            <select
+              id="filter-grad"
+              className="filter-select"
+              title="Show only schools where at least this share of full-time first-time students graduate. Schools with no federal figure are hidden"
+              value={filters.minGradRate ?? ''}
+              onChange={(e) => onChange({ ...filters, minGradRate: e.target.value === '' ? null : Number(e.target.value) })}
+            >
+              <option value="">Any rate</option>
+              {GRAD_RATE_CHOICES.map((n) => (
+                <option key={n} value={n}>
+                  {n}% or more
                 </option>
               ))}
             </select>

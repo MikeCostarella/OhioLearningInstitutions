@@ -78,6 +78,13 @@ From `C:\projects\Statehouse\design\how-this-fleet-goes-wrong.md`:
   CIP 99 totals left out); field names come from that file's dictionary. Never edit the JSON. It is
   loaded with a dynamic import (`src/data/programs.ts`), so it stays out of the first bundle. A count
   is awards made that year, not proof a program exists or not: say "awards", never "offers".
+- `react-app/src/data/outcomes.json` (tuition, net price, admissions, graduation rate; for the
+  dialog's cost section, the List's Cost and outcomes columns, the two filters and the Cost and
+  outcomes report) is written entirely by `tools/build-data.py` from the newest `COST1_`, `COST2_`,
+  `ADM`, `DRVGR` and `IC` files. Never edit the JSON. A figure IPEDS lacks is left out, never zero.
+  "Open admission" is derived: the school enrolls first-time undergraduates (`FT_FTUG` in IC) and has
+  no row in the admissions file, which IPEDS collects only from selective schools (IC2025's own
+  `OPENADMP` column is blank). Net price at public schools is for Ohio residents.
 - `react-app/src/data/neighbors.json` (out-of-state schools within 25 miles of Ohio) is written
   entirely by `tools/build-data.py`; never edit it. To drop a school, add its UNITID to
   `tools/neighbors-exclude.csv`. Neighbors are context only: keep them out of every Ohio count.

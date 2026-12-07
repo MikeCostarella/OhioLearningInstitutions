@@ -9,6 +9,8 @@ import { findJurisdiction } from '../utils/geo';
 import { exportRowsCSV } from '../utils/csv';
 import { REPORTS, type ReportId } from '../routes';
 import SortableTable, { type Column } from './SortableTable';
+import { COST_COLUMNS } from './ListView';
+import { money, outcomesOf } from '../data/outcomes';
 import { fieldOptions, type FieldChoice, type FieldOption, type Programs } from '../data/programs';
 
 interface ReportsViewProps {
@@ -234,6 +236,26 @@ export default function ReportsView({
     { key: 'awards', label: programs ? `Awards ${programs.year}` : 'Awards', value: (o) => o.awards, numeric: true },
   ];
 
+  // ── Cost and outcomes ──
+  const costRows = useMemo(() => institutions.filter((i) => outcomesOf(i) !== null), [institutions]);
+  const costColumns: Column<Institution>[] = [
+    { key: 'name', label: 'Institution', value: (i) => i.name },
+    { key: 'control', label: 'Control', value: (i) => i.control },
+    ...COST_COLUMNS,
+  ];
+  const medianNet = (control: Institution['control']) => {
+    const v = costRows
+      .filter((i) => i.control === control)
+      .map((i) => outcomesOf(i)?.netPrice)
+      .filter((n): n is number => n !== undefined)
+      .sort((a, b) => a - b);
+    if (v.length === 0) return null;
+    const mid = Math.floor(v.length / 2);
+    return { n: v.length, median: v.length % 2 ? v[mid] : Math.round((v[mid - 1] + v[mid]) / 2) };
+  };
+  const netPublic = medianNet('Public');
+  const netPrivate = medianNet('Private');
+
   // ── Near Ohio (out of state) ── (not affected by the Ohio filters)
   const neighborColumns: Column<Neighbor>[] = [
     { key: 'name', label: 'Institution', value: (n) => n.name },
@@ -299,6 +321,8 @@ export default function ReportsView({
                 toCsv('ohio-learning-institutions-enrollment-change.csv', changeColumns, changeData.rows);
               } else if (meta.id === 'fields') {
                 toCsv('ohio-fields-of-study.csv', fieldColumns, fieldRows);
+              } else if (meta.id === 'cost') {
+                toCsv('ohio-learning-institutions-cost-and-outcomes.csv', costColumns, costRows);
               } else if (meta.id === 'neighbors') {
                 toCsv('colleges-near-ohio-out-of-state.csv', neighborColumns, neighbors);
               }
@@ -410,6 +434,42 @@ export default function ReportsView({
           ) : (
             <p className="report-note">Loading fields of study&hellip;</p>
           ))}
+
+        {meta.id === 'cost' && (
+          <>
+            <p className="report-summary">
+              <strong>{costRows.length}</strong> institutions with federal figures.
+              {netPublic && (
+                <>
+                  {' '}
+                  Median net price: public <strong>{money(netPublic.median)}</strong> ({netPublic.n} schools)
+                </>
+              )}
+              {netPrivate && (
+                <>
+                  , private <strong>{money(netPrivate.median)}</strong> ({netPrivate.n} schools)
+                </>
+              )}
+              .
+            </p>
+            <SortableTable
+              caption="Cost, admissions and graduation by institution"
+              columns={costColumns}
+              rows={costRows}
+              rowKey={(i) => i.name}
+              initialSort={{ key: 'netPrice', dir: 'asc' }}
+              onRowClick={onSelect}
+              rowHint={(i) => `Open details for ${i.name}`}
+            />
+            <p className="report-note">
+              Tuition is the published price for one year before aid. Net price is the average yearly cost after
+              grants, living costs included, for students awarded grant aid (Ohio residents at public schools).
+              Admitted is the share of first-time applicants offered a place; Open means no selective admissions.
+              Graduated is the share of full-time first-time students finishing within one and a half times the
+              normal program length. Blank means IPEDS has no figure.
+            </p>
+          </>
+        )}
 
         {meta.id === 'neighbors' && (
           <>

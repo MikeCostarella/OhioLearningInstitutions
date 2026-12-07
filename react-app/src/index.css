@@ -463,6 +463,21 @@ body {
 .programs-table td { padding: 4px 6px 4px 0; border-bottom: 1px solid #f1f3f7; color: #222; }
 .programs-table .num { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; }
 
+/* ─── COST AND OUTCOMES (dialog section + list column switch) ─── */
+.outcomes { margin-bottom: 12px; }
+.outcomes-block { margin-bottom: 8px; }
+.outcomes-line { font-size: 13px; color: #222; }
+.outcomes-line strong { color: #002868; font-size: 14px; }
+.outcomes-sub { font-size: 12px; color: #555; margin-top: 1px; }
+.outcomes .report-inline-btn { font-size: 12px; }
+.outcomes-bands { max-width: 340px; margin: 2px 0 4px; }
+.column-set { display: inline-flex; border: 1.5px solid #c3cde0; border-radius: 7px; overflow: hidden; flex-shrink: 0; }
+.column-set button {
+  border: none; background: white; padding: 6px 11px; font-size: 12px; font-weight: 600; color: #002868; cursor: pointer;
+}
+.column-set button + button { border-left: 1.5px solid #c3cde0; }
+.column-set button.on { background: #002868; color: white; }
+
 /* ─── ENROLLMENT TREND (institution dialog) ─── */
 .trend { margin-bottom: 10px; }
 .trend-chart { display: block; width: 100%; max-width: 360px; height: auto; margin-top: 2px; }

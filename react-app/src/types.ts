@@ -66,6 +66,10 @@ export interface Filters {
   field: { code: string; label: string } | null;
   /** Index into the programs file's `levels` (Associate, Bachelor's, ...), or null for any. */
   level: number | null;
+  /** Average net price must be at or under this many dollars, or null. */
+  maxNetPrice: number | null;
+  /** Graduation rate must be at least this percent, or null. */
+  minGradRate: number | null;
 }
 
 export const ALL_TYPES: InstitutionType[] = [

@@ -3,6 +3,7 @@ import type { Institution } from '../types';
 import { TYPE_BADGE_COLOR, CONTROL_COLOR } from '../utils/icons';
 import SortableTable, { type Column } from './SortableTable';
 import { awardsAt, type FieldChoice, type Programs } from '../data/programs';
+import { admitRate, money, outcomesOf, OUTCOME_YEARS } from '../data/outcomes';
 
 interface ListViewProps {
   institutions: Institution[];
@@ -69,6 +70,57 @@ const COLUMNS: Column<Institution>[] = [
   },
 ];
 
+// The second column set: what a year costs, how hard it is to get in, how many finish.
+export const COST_COLUMNS: Column<Institution>[] = [
+  {
+    key: 'tuition',
+    label: `Tuition (Ohio) ${OUTCOME_YEARS.cost}`,
+    value: (i) => outcomesOf(i)?.tuitIn ?? 0,
+    format: (i) => (outcomesOf(i)?.tuitIn !== undefined ? money(outcomesOf(i)!.tuitIn!) : ''),
+    missing: (i) => outcomesOf(i)?.tuitIn === undefined,
+    numeric: true,
+  },
+  {
+    key: 'tuitionOut',
+    label: 'Out of state',
+    value: (i) => outcomesOf(i)?.tuitOut ?? 0,
+    format: (i) => (outcomesOf(i)?.tuitOut !== undefined ? money(outcomesOf(i)!.tuitOut!) : ''),
+    missing: (i) => outcomesOf(i)?.tuitOut === undefined,
+    numeric: true,
+  },
+  {
+    key: 'netPrice',
+    label: 'Net price',
+    value: (i) => outcomesOf(i)?.netPrice ?? 0,
+    format: (i) => (outcomesOf(i)?.netPrice !== undefined ? money(outcomesOf(i)!.netPrice!) : ''),
+    missing: (i) => outcomesOf(i)?.netPrice === undefined,
+    numeric: true,
+  },
+  {
+    key: 'admitted',
+    label: 'Admitted',
+    // Open admission sorts as the easiest to get into.
+    value: (i) => (outcomesOf(i)?.openAdmission ? 101 : admitRate(outcomesOf(i)) ?? 0),
+    format: (i) => {
+      const o = outcomesOf(i);
+      const r = admitRate(o);
+      return o?.openAdmission ? 'Open' : r !== null ? `${Math.round(r)}%` : '';
+    },
+    missing: (i) => !outcomesOf(i)?.openAdmission && admitRate(outcomesOf(i)) === null,
+    numeric: true,
+  },
+  {
+    key: 'gradRate',
+    label: 'Graduated',
+    value: (i) => outcomesOf(i)?.gradRate ?? 0,
+    format: (i) => (outcomesOf(i)?.gradRate !== undefined ? `${outcomesOf(i)!.gradRate}%` : ''),
+    missing: (i) => outcomesOf(i)?.gradRate === undefined,
+    numeric: true,
+  },
+];
+
+type ColumnSet = 'basics' | 'cost';
+
 export default function ListView({ institutions, onSelect, onExport, programs, field, level }: ListViewProps) {
   const [query, setQuery] = useState('');
   const wide = useIsWide();
@@ -78,13 +130,11 @@ export default function ListView({ institutions, onSelect, onExport, programs, f
   const studyOn = programs !== null && (field !== null || level !== null);
   const awardsOf = (i: Institution) => (programs ? awardsAt(programs, i, field, level) : 0);
   const awardsLabel = programs ? `Awards ${programs.year}` : 'Awards';
+  const [columnSet, setColumnSet] = useState<ColumnSet>('basics');
+  const base = columnSet === 'cost' ? [COLUMNS[0], COLUMNS[1], COLUMNS[4], ...COST_COLUMNS] : COLUMNS;
   const columns: Column<Institution>[] = studyOn
-    ? [
-        COLUMNS[0],
-        { key: 'awards', label: awardsLabel, value: awardsOf, numeric: true },
-        ...COLUMNS.slice(1),
-      ]
-    : COLUMNS;
+    ? [base[0], { key: 'awards', label: awardsLabel, value: awardsOf, numeric: true }, ...base.slice(1)]
+    : base;
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -109,6 +159,26 @@ export default function ListView({ institutions, onSelect, onExport, programs, f
           value={query}
           onChange={(e) => setQuery(e.target.value)}
         />
+        <div className="column-set" role="group" aria-label="Columns to show">
+          <button
+            type="button"
+            className={columnSet === 'basics' ? 'on' : ''}
+            aria-pressed={columnSet === 'basics'}
+            title="Show city, county, type, control, sector and enrollment"
+            onClick={() => setColumnSet('basics')}
+          >
+            Basics
+          </button>
+          <button
+            type="button"
+            className={columnSet === 'cost' ? 'on' : ''}
+            aria-pressed={columnSet === 'cost'}
+            title="Show tuition, net price after grants, share of applicants admitted and graduation rate"
+            onClick={() => setColumnSet('cost')}
+          >
+            Cost and outcomes
+          </button>
+        </div>
         <span className="list-count" title="Institutions matching the filters and the search">{filtered.length} shown</span>
         <button
           type="button"
@@ -124,7 +194,7 @@ export default function ListView({ institutions, onSelect, onExport, programs, f
       {wide ? (
         <div className="list-table-card">
           <SortableTable
-            key={studyOn ? 'by-awards' : 'by-name'}
+            key={(studyOn ? 'by-awards' : 'by-name') + columnSet}
             caption="Ohio learning institutions"
             columns={columns}
             rows={filtered}
@@ -149,6 +219,15 @@ export default function ListView({ institutions, onSelect, onExport, programs, f
               {inst.enrollment ? ` • ${inst.enrollment.toLocaleString()} students` : ''}
               {studyOn ? ` • ${awardsOf(inst).toLocaleString()} awards` : ''}
             </div>
+            {columnSet === 'cost' && (
+              <div className="meta-line">
+                {COST_COLUMNS.filter((c) => c.key !== 'tuitionOut' && !c.missing?.(inst))
+                  .map((c) =>
+                    c.format?.(inst) === 'Open' ? 'Open admission' : `${c.key === 'tuition' ? 'Tuition' : c.label} ${c.format?.(inst)}`
+                  )
+                  .join(' • ') || 'No federal cost or outcome figures'}
+              </div>
+            )}
             <div className="badges">
               <span className="badge" style={{ background: TYPE_BADGE_COLOR[inst.type] }}>
                 {inst.type}

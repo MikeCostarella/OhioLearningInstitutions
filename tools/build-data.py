@@ -59,6 +59,7 @@ INSTITUTIONS = ROOT / "react-app" / "src" / "data" / "institutions.json"
 NEIGHBORS = ROOT / "react-app" / "src" / "data" / "neighbors.json"
 NEIGHBORS_EXCLUDE = ROOT / "tools" / "neighbors-exclude.csv"
 PROGRAMS = ROOT / "react-app" / "src" / "data" / "programs.json"
+OUTCOMES = ROOT / "react-app" / "src" / "data" / "outcomes.json"
 HISTORY = ROOT / "react-app" / "src" / "data" / "enrollment-history.json"
 HISTORY_NOTES = ROOT / "tools" / "enrollment-history-notes.csv"
 BOUNDARIES = ROOT / "react-app" / "public" / "boundaries"
@@ -247,6 +248,132 @@ def programs_json(p: dict) -> str:
     ids = sorted(p["byUnitid"], key=int)
     lines += [f'    "{u}": {json.dumps(p["byUnitid"][u], separators=(",", ":"))}' + ("," if i < len(ids) - 1 else "")
               for i, u in enumerate(ids)]
+    lines += ["  }", "}"]
+    return "\n".join(lines) + "\n"
+
+
+def newest_file(pattern: str) -> tuple[str, Path] | None:
+    """The newest SourceData zip whose name matches the regex (one group: the
+    year part), as (year part, path)."""
+    found = []
+    for p in RAW.glob("*.zip"):
+        m = re.fullmatch(pattern, p.name)
+        if m:
+            found.append((m.group(1), p))
+    return max(found) if found else None
+
+
+def by_unitid(path: Path) -> dict[str, dict]:
+    """A survey file as UNITID -> row, with upper-case column names (NCES mixes
+    the case)."""
+    return {r["UNITID"].strip(): {k.upper().strip(): (v or "").strip() for k, v in r.items()} for r in read_zip_csv(path)}
+
+
+def num(row: dict | None, key: str) -> int | None:
+    """A non-negative whole number from a survey row, or None when blank,
+    withheld or a negative special code."""
+    if not row:
+        return None
+    v = row.get(key, "")
+    if v in ("", "."):
+        return None
+    try:
+        n = int(float(v))
+    except ValueError:
+        return None
+    return n if n >= 0 else None
+
+
+NET_PRICE_BANDS = ["$0 to $30,000", "$30,001 to $48,000", "$48,001 to $75,000", "$75,001 to $110,000", "Over $110,000"]
+
+
+def build_outcomes(unitids: list[str]) -> dict | None:
+    """Cost, admissions and graduation figures for each institution, from the
+    newest COST1 (published prices), COST2 (net price), ADM (admissions), DRVGR
+    (graduation rates) and IC (who enrolls first-time undergraduates) files.
+    None when the cost file has not been fetched."""
+    cost1 = newest_file(r"COST1_(\d{4})\.zip")
+    if not cost1:
+        return None
+    cost2 = newest_file(r"COST2_(\d{4})\.zip")
+    adm = newest_file(r"ADM(\d{4})\.zip")
+    gr = newest_file(r"DRVGR(\d{4})\.zip")
+    ic = newest_file(r"IC(\d{4})\.zip")
+    c1 = by_unitid(cost1[1])
+    c2 = by_unitid(cost2[1]) if cost2 else {}
+    a = by_unitid(adm[1]) if adm else {}
+    g = by_unitid(gr[1]) if gr else {}
+    icr = by_unitid(ic[1]) if ic else {}
+    cy = int(cost1[0])
+
+    out: dict[str, dict] = {}
+    for u in unitids:
+        o: dict = {}
+        r = c1.get(u)
+        # CHG<n>AY3: published charges for full-time, first-time undergraduates,
+        # current year. 1 in-district, 2 in-state, 3 out-of-state, 4 books and
+        # supplies, 5 on-campus food and housing.
+        for key, var in (("tuitDistrict", "CHG1AY3"), ("tuitIn", "CHG2AY3"), ("tuitOut", "CHG3AY3"),
+                         ("books", "CHG4AY3"), ("housing", "CHG5AY3")):
+            v = num(r, var)
+            if v is not None:
+                o[key] = v
+        if o.get("tuitDistrict") == o.get("tuitIn"):
+            o.pop("tuitDistrict", None)
+        # Net price: public schools report it for in-state students (NPIS...),
+        # private schools for all students (NPGRN / NPT...). Suffix 2 = newest year.
+        r2 = c2.get(u)
+        net = num(r2, "NPIST2")
+        prefix = "NPIS4"
+        if net is None:
+            net, prefix = num(r2, "NPGRN2"), "NPT4"
+        if net is not None:
+            o["netPrice"] = net
+            bands = [num(r2, f"{prefix}{b}2") for b in range(1, 6)]
+            if any(b is not None for b in bands):
+                o["netByIncome"] = bands
+        ra = a.get(u)
+        apps, admitted = num(ra, "APPLCN"), num(ra, "ADMSSN")
+        if apps and admitted is not None:
+            o["applicants"], o["admitted"] = apps, admitted
+            for key, var in (("act25", "ACTCM25"), ("act75", "ACTCM75"), ("satRead25", "SATVR25"),
+                             ("satRead75", "SATVR75"), ("satMath25", "SATMT25"), ("satMath75", "SATMT75")):
+                v = num(ra, var)
+                if v is not None:
+                    o[key] = v
+        elif adm and icr.get(u, {}).get("FT_FTUG") == "1" or (adm and not icr and "tuitIn" in o):
+            # IPEDS collects admissions only from schools that are NOT open
+            # admission. Enrolls first-time undergraduates and has no
+            # admissions row: open admission.
+            o["openAdmission"] = True
+        rg = g.get(u)
+        for key, var in (("gradRate", "GRRTTOT"), ("grad4", "GBA4RTT"), ("grad6", "GBA6RTT"), ("transferOut", "TRRTTOT")):
+            v = num(rg, var)
+            if v is not None:
+                o[key] = v
+        if o:
+            out[u] = o
+    return {
+        "source": "NCES IPEDS: " + ", ".join(x[1].stem for x in (cost1, cost2, adm, gr, ic) if x),
+        "years": {
+            "cost": f"{cy}-{(cy + 1) % 100:02d}",
+            "netPrice": f"{cy - 1}-{cy % 100:02d}" if cost2 else None,
+            "admissions": f"Fall {adm[0]}" if adm else None,
+            "graduation": gr[0] if gr else None,
+        },
+        "netPriceBands": NET_PRICE_BANDS,
+        "byUnitid": out,
+    }
+
+
+def outcomes_json(o: dict) -> str:
+    """One institution per line: readable diffs when a figure changes."""
+    head = {k: v for k, v in o.items() if k != "byUnitid"}
+    lines = ["{"] + [f"  {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}," for k, v in head.items()]
+    lines.append('  "byUnitid": {')
+    items = sorted(o["byUnitid"].items())
+    for n, (u, v) in enumerate(items):
+        lines.append(f"    {json.dumps(u)}: {json.dumps(v, separators=(',', ':'))}{',' if n < len(items) - 1 else ''}")
     lines += ["  }", "}"]
     return "\n".join(lines) + "\n"
 
@@ -525,7 +652,24 @@ def main() -> None:
     else:
         print("No C<year>_A.zip fetched: programs.json not written.")
 
+    outcomes = build_outcomes([str(o["unitid"]) for o in out if o.get("unitid")])
+    if outcomes:
+        b = outcomes["byUnitid"]
+        have = lambda k: sum(1 for v in b.values() if k in v)
+        print(f"Cost and outcomes ({outcomes['source']}):")
+        print(f"  published tuition {outcomes['years']['cost']}: {have('tuitIn')}; net price {outcomes['years']['netPrice']}: {have('netPrice')}; "
+              f"admissions {outcomes['years']['admissions']}: {have('applicants')} selective, {have('openAdmission')} open admission; "
+              f"graduation rate: {have('gradRate')}")
+        name_of = {str(o["unitid"]): o["name"] for o in out if o.get("unitid")}
+        bare = [name_of[u] for u in name_of if u not in b or not any(k in b[u] for k in ("tuitIn", "netPrice", "gradRate"))]
+        print(f"  no cost or graduation figure at all ({len(bare)}): {', '.join(bare) or 'none'}")
+    else:
+        print("No COST1_<year>.zip fetched: outcomes.json not written.")
+
     if apply:
+        if outcomes:
+            OUTCOMES.write_text(outcomes_json(outcomes), encoding="utf-8")
+            print(f"wrote {OUTCOMES}")
         if programs:
             PROGRAMS.write_text(programs_json(programs), encoding="utf-8")
             print(f"wrote {PROGRAMS}")
@@ -536,7 +680,7 @@ def main() -> None:
         print(f"wrote {NEIGHBORS}")
         print(f"wrote {HISTORY}")
     else:
-        print("\nReport only. Nothing was written. Add --apply to write institutions.json, neighbors.json, enrollment-history.json and programs.json.")
+        print("\nReport only. Nothing was written. Add --apply to write institutions.json, neighbors.json, enrollment-history.json, programs.json and outcomes.json.")
 
 
 if __name__ == "__main__":

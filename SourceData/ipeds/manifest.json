@@ -139,15 +139,13 @@
     },
     {
       "file": "EF2024A.zip",
-      "status": "downloaded",
-      "bytes": 3247994,
-      "from": "https://nces.ed.gov/ipeds/complete-data-files/"
+      "status": "have",
+      "bytes": 3247994
     },
     {
       "file": "EF2024A_Dict.zip",
-      "status": "downloaded",
-      "bytes": 16797,
-      "from": "https://nces.ed.gov/ipeds/complete-data-files/"
+      "status": "have",
+      "bytes": 16797
     },
     {
       "file": "C2024_A.zip",
@@ -166,9 +164,8 @@
     },
     {
       "file": "HD2025_Dict.zip",
-      "status": "downloaded",
-      "bytes": 139157,
-      "from": "https://nces.ed.gov/ipeds/complete-data-files/"
+      "status": "have",
+      "bytes": 139157
     },
     {
       "file": "EF2025A.zip",
@@ -180,14 +177,84 @@
     },
     {
       "file": "C2025_A.zip",
-      "status": "downloaded",
-      "bytes": 4456174,
-      "from": "https://nces.ed.gov/ipeds/complete-data-files/"
+      "status": "have",
+      "bytes": 4456174
     },
     {
       "file": "C2025_A_Dict.zip",
+      "status": "have",
+      "bytes": 80178
+    },
+    {
+      "file": "ADM2024.zip",
       "status": "downloaded",
-      "bytes": 80178,
+      "bytes": 106721,
+      "from": "https://nces.ed.gov/ipeds/complete-data-files/"
+    },
+    {
+      "file": "ADM2024_Dict.zip",
+      "status": "downloaded",
+      "bytes": 18444,
+      "from": "https://nces.ed.gov/ipeds/complete-data-files/"
+    },
+    {
+      "file": "COST1_2024.zip",
+      "status": "downloaded",
+      "bytes": 678341,
+      "from": "https://nces.ed.gov/ipeds/complete-data-files/"
+    },
+    {
+      "file": "COST1_2024_Dict.zip",
+      "status": "downloaded",
+      "bytes": 75005,
+      "from": "https://nces.ed.gov/ipeds/complete-data-files/"
+    },
+    {
+      "file": "COST2_2024.zip",
+      "status": "downloaded",
+      "bytes": 1506481,
+      "from": "https://nces.ed.gov/ipeds/complete-data-files/"
+    },
+    {
+      "file": "COST2_2024_Dict.zip",
+      "status": "downloaded",
+      "bytes": 43036,
+      "from": "https://nces.ed.gov/ipeds/complete-data-files/"
+    },
+    {
+      "file": "DRVGR2024.zip",
+      "status": "downloaded",
+      "bytes": 114586,
+      "from": "https://nces.ed.gov/ipeds/complete-data-files/"
+    },
+    {
+      "file": "DRVGR2024_Dict.zip",
+      "status": "downloaded",
+      "bytes": 12702,
+      "from": "https://nces.ed.gov/ipeds/complete-data-files/"
+    },
+    {
+      "file": "IC2025.zip",
+      "status": "downloaded",
+      "bytes": 132590,
+      "from": "https://nces.ed.gov/ipeds/complete-data-files/"
+    },
+    {
+      "file": "IC2025_Dict.zip",
+      "status": "downloaded",
+      "bytes": 50514,
+      "from": "https://nces.ed.gov/ipeds/complete-data-files/"
+    },
+    {
+      "file": "SFA2324.zip",
+      "status": "downloaded",
+      "bytes": 791653,
+      "from": "https://nces.ed.gov/ipeds/complete-data-files/"
+    },
+    {
+      "file": "SFA2324_Dict.zip",
+      "status": "downloaded",
+      "bytes": 21107,
       "from": "https://nces.ed.gov/ipeds/complete-data-files/"
     }
   ]

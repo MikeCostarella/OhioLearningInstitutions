@@ -269,3 +269,28 @@ Brought the app up to the required checks in `FleetStandards/STANDARDS.md`.
   IPEDS Completions file (`C2025_A`, awards July 2024 to June 2025, first
   majors only). 116 institutions, 933 fields, 7,402 field-and-level rows,
   148,344 awards. The file is loaded on demand, not in the first bundle.
+
+## Cost and Outcomes (Dec 6 2026)
+
+- **Institution dialog:** published tuition and fees (in district, Ohio
+  residents, out of state), on-campus housing and food, books; average net
+  price after grants with a "By family income" table; share of applicants
+  admitted with ACT and SAT middle ranges, or "Open admission"; graduation
+  rate and transfer-out rate.
+- **List:** a Basics / Cost and outcomes switch. The second set shows tuition,
+  out-of-state tuition, net price, admitted and graduated, all sortable; rows
+  with no figure stay at the bottom either way.
+- **Filters:** Net price (up to $10,000 to $30,000) and Graduation rate (30% to
+  70% or more), with chips. A school with no federal figure is hidden while
+  one of these is on.
+- **New report "Cost and outcomes"** (`#/report/cost`): the same columns for
+  every institution with figures, median net price for public and private
+  schools, CSV export; a row opens the dialog.
+- **Data:** `tools/build-data.py` writes `src/data/outcomes.json` from IPEDS
+  COST1_2024 (prices 2024-25), COST2_2024 (net price 2023-24), ADM2024 (Fall
+  2024 admissions), DRVGR2024 (graduation rates) and IC2025. Coverage of the
+  117: tuition 111, net price 111, graduation rate 112, admissions 62
+  selective and 50 open admission. No figures: the four graduate-only schools
+  and Miami University - West Chester.
+- `tools/fetch-ipeds.py` also fetches those files, for the newest year each is
+  posted.

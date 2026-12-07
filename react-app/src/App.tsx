@@ -15,6 +15,7 @@ import { TABS, parseHash, routeHash, type AppView, type ReportId, type Route } f
 import Footer from './components/Footer';
 import { institutions, neighbors } from './data';
 import { loadPrograms, awardsAt, type Programs } from './data/programs';
+import { outcomesOf } from './data/outcomes';
 import { exportInstitutionsCSV } from './utils/csv';
 import { findJurisdiction } from './utils/geo';
 import { loadBoundary, BOUNDARY_LAYERS } from './data/boundaries';
@@ -29,6 +30,8 @@ function defaultFilters(): Filters {
     county: null,
     field: null,
     level: null,
+    maxNetPrice: null,
+    minGradRate: null,
   };
 }
 
@@ -109,6 +112,17 @@ export default function App() {
   }, []);
 
   const studyOn = filters.field !== null || filters.level !== null;
+  // A school with no figure cannot pass a price or graduation-rate filter.
+  const passesOutcomes = useCallback(
+    (i: Institution) => {
+      if (filters.maxNetPrice === null && filters.minGradRate === null) return true;
+      const o = outcomesOf(i);
+      if (filters.maxNetPrice !== null && (o?.netPrice === undefined || o.netPrice > filters.maxNetPrice)) return false;
+      if (filters.minGradRate !== null && (o?.gradRate === undefined || o.gradRate < filters.minGradRate)) return false;
+      return true;
+    },
+    [filters.maxNetPrice, filters.minGradRate]
+  );
   const visible = useMemo(
     () =>
       institutions.filter(
@@ -116,9 +130,10 @@ export default function App() {
           filters.types.has(i.type) &&
           filters.controls.has(i.control) &&
           (filters.county === null || i.county === filters.county) &&
+          passesOutcomes(i) &&
           (!studyOn || (programs !== null && awardsAt(programs, i, filters.field, filters.level) > 0))
       ),
-    [filters, programs, studyOn]
+    [filters, programs, studyOn, passesOutcomes]
   );
   // The same schools before the field-of-study filter: what the Fields of
   // study report ranks, so picking a field there does not empty the report.
@@ -128,9 +143,10 @@ export default function App() {
         (i) =>
           filters.types.has(i.type) &&
           filters.controls.has(i.control) &&
-          (filters.county === null || i.county === filters.county)
+          (filters.county === null || i.county === filters.county) &&
+          passesOutcomes(i)
       ),
-    [filters]
+    [filters, passesOutcomes]
   );
 
   function handleGoToMap(inst: Institution) {

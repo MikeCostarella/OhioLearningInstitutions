@@ -1,9 +1,9 @@
 // URL routes (fleet standard): every tab and report is reachable by URL.
 //   #/view/map   #/view/list   #/view/reports
-//   #/report/counties   #/report/types   #/report/largest   #/report/change   #/report/fields   #/report/neighbors
+//   #/report/counties   #/report/types   #/report/largest   #/report/change   #/report/fields   #/report/cost   #/report/neighbors
 
 export type AppView = 'map' | 'list' | 'reports';
-export type ReportId = 'counties' | 'types' | 'largest' | 'change' | 'fields' | 'neighbors';
+export type ReportId = 'counties' | 'types' | 'largest' | 'change' | 'fields' | 'cost' | 'neighbors';
 
 export interface Route {
   view: AppView;
@@ -43,6 +43,12 @@ export const REPORTS: { id: ReportId; label: string; blurb: string }[] = [
     label: 'Fields of study',
     blurb:
       'Every field Ohio\u2019s institutions awarded degrees or certificates in last year, with how many schools and how many awards. Click a field to list the schools.',
+  },
+  {
+    id: 'cost',
+    label: 'Cost and outcomes',
+    blurb:
+      'Tuition, average net price after grants, share of applicants admitted and graduation rate for each institution. Click a row for its details.',
   },
   {
     id: 'neighbors',
