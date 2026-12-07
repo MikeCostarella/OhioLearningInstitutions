@@ -33,7 +33,8 @@ export default function FilterBar({ filters, onChange, onReset, shown, total, pr
   const levelOn = filters.level !== null;
   const priceOn = filters.maxNetPrice !== null;
   const gradOn = filters.minGradRate !== null;
-  const anyOn = typesOn || controlsOn || countyOn || fieldOn || levelOn || priceOn || gradOn;
+  const nearOn = filters.near !== null;
+  const anyOn = typesOn || controlsOn || countyOn || fieldOn || levelOn || priceOn || gradOn || nearOn;
 
   function toggleType(t: InstitutionType) {
     const types = new Set(filters.types);
@@ -60,7 +61,7 @@ export default function FilterBar({ filters, onChange, onReset, shown, total, pr
 
   const onCount =
     (typesOn ? 1 : 0) + (controlsOn ? 1 : 0) + (countyOn ? 1 : 0) + (fieldOn ? 1 : 0) + (levelOn ? 1 : 0) +
-    (priceOn ? 1 : 0) + (gradOn ? 1 : 0);
+    (priceOn ? 1 : 0) + (gradOn ? 1 : 0) + (nearOn ? 1 : 0);
 
   return (
     <div className="filter-bar">
@@ -124,6 +125,19 @@ export default function FilterBar({ filters, onChange, onReset, shown, total, pr
                 aria-label="Remove the degree level"
                 title="Show every degree level"
                 onClick={() => onChange({ ...filters, level: null })}
+              >
+                &#10005;
+              </button>
+            </span>
+          )}
+          {nearOn && (
+            <span className="filter-chip">
+              Within {filters.near!.miles} miles of {filters.near!.label}
+              <button
+                type="button"
+                aria-label="Remove the distance limit"
+                title="Show schools at any distance"
+                onClick={() => onChange({ ...filters, near: null })}
               >
                 &#10005;
               </button>

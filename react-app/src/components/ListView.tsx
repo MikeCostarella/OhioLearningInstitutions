@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import type { Institution } from '../types';
+import type { Institution, NearFilter } from '../types';
+import { milesBetween } from '../utils/geo';
 import { TYPE_BADGE_COLOR, CONTROL_COLOR } from '../utils/icons';
 import SortableTable, { type Column } from './SortableTable';
 import { awardsAt, type FieldChoice, type Programs } from '../data/programs';
@@ -14,6 +15,10 @@ interface ListViewProps {
   programs: Programs | null;
   field: FieldChoice | null;
   level: number | null;
+  /** The distance filter that is on, to show and rank by miles. */
+  near: NearFilter | null;
+  columnSet: ColumnSet;
+  onColumnSet: (set: ColumnSet) => void;
 }
 
 // Same breakpoint as the CSS: above it the list is a sortable table, at or
@@ -121,7 +126,17 @@ export const COST_COLUMNS: Column<Institution>[] = [
 
 type ColumnSet = 'basics' | 'cost';
 
-export default function ListView({ institutions, onSelect, onExport, programs, field, level }: ListViewProps) {
+export default function ListView({
+  institutions,
+  onSelect,
+  onExport,
+  programs,
+  field,
+  level,
+  near,
+  columnSet,
+  onColumnSet: setColumnSet,
+}: ListViewProps) {
   const [query, setQuery] = useState('');
   const wide = useIsWide();
 
@@ -130,11 +145,21 @@ export default function ListView({ institutions, onSelect, onExport, programs, f
   const studyOn = programs !== null && (field !== null || level !== null);
   const awardsOf = (i: Institution) => (programs ? awardsAt(programs, i, field, level) : 0);
   const awardsLabel = programs ? `Awards ${programs.year}` : 'Awards';
-  const [columnSet, setColumnSet] = useState<ColumnSet>('basics');
   const base = columnSet === 'cost' ? [COLUMNS[0], COLUMNS[1], COLUMNS[4], ...COST_COLUMNS] : COLUMNS;
-  const columns: Column<Institution>[] = studyOn
-    ? [base[0], { key: 'awards', label: awardsLabel, value: awardsOf, numeric: true }, ...base.slice(1)]
-    : base;
+  const milesOf = (i: Institution) => (near ? milesBetween(near.lat, near.lng, i.lat, i.lng) : 0);
+  const extra: Column<Institution>[] = [
+    ...(studyOn ? [{ key: 'awards', label: awardsLabel, value: awardsOf, numeric: true }] : []),
+    ...(near
+      ? [{ key: 'miles', label: 'Miles', value: milesOf, format: (i: Institution) => milesOf(i).toFixed(0), numeric: true }]
+      : []),
+  ];
+  const columns: Column<Institution>[] = [base[0], ...extra, ...base.slice(1)];
+  // Ranked by awards when a field is picked, else nearest first, else by name.
+  const initialSort: { key: string; dir: 'asc' | 'desc' } = studyOn
+    ? { key: 'awards', dir: 'desc' }
+    : near
+      ? { key: 'miles', dir: 'asc' }
+      : { key: 'name', dir: 'asc' };
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -194,12 +219,12 @@ export default function ListView({ institutions, onSelect, onExport, programs, f
       {wide ? (
         <div className="list-table-card">
           <SortableTable
-            key={(studyOn ? 'by-awards' : 'by-name') + columnSet}
+            key={initialSort.key + columnSet}
             caption="Ohio learning institutions"
             columns={columns}
             rows={filtered}
             rowKey={(i) => i.name}
-            initialSort={studyOn ? { key: 'awards', dir: 'desc' } : { key: 'name', dir: 'asc' }}
+            initialSort={initialSort}
             onRowClick={onSelect}
             rowHint={(i) => `Open details for ${i.name}`}
           />
@@ -218,6 +243,7 @@ export default function ListView({ institutions, onSelect, onExport, programs, f
               {inst.city}, {inst.state} {inst.zip}
               {inst.enrollment ? ` • ${inst.enrollment.toLocaleString()} students` : ''}
               {studyOn ? ` • ${awardsOf(inst).toLocaleString()} awards` : ''}
+              {near ? ` • ${milesOf(inst).toFixed(0)} mi` : ''}
             </div>
             {columnSet === 'cost' && (
               <div className="meta-line">

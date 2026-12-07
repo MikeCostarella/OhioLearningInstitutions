@@ -70,6 +70,16 @@ export interface Filters {
   maxNetPrice: number | null;
   /** Graduation rate must be at least this percent, or null. */
   minGradRate: number | null;
+  /** Only schools within `miles` (straight line) of a spot, or null. */
+  near: NearFilter | null;
+}
+
+export interface NearFilter {
+  lat: number;
+  lng: number;
+  /** How the chip names the spot: "your location", "Trumbull County". */
+  label: string;
+  miles: number;
 }
 
 export const ALL_TYPES: InstitutionType[] = [

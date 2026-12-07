@@ -8,6 +8,8 @@ interface FieldPickerProps {
   institutions: Institution[];
   level: number | null;
   onPick: (choice: FieldChoice) => void;
+  /** The input's id, when two pickers can be on screen (defaults to filter-field). */
+  inputId?: string;
 }
 
 /**
@@ -15,7 +17,7 @@ interface FieldPickerProps {
  * Nursing) or a whole area (Health Professions). Each suggestion says how many
  * schools award it and how many awards they made.
  */
-export default function FieldPicker({ programs, institutions, level, onPick }: FieldPickerProps) {
+export default function FieldPicker({ programs, institutions, level, onPick, inputId = 'filter-field' }: FieldPickerProps) {
   const [query, setQuery] = useState('');
   const options = useMemo(
     () => (programs ? fieldOptions(programs, institutions, level) : []),
@@ -27,7 +29,7 @@ export default function FieldPicker({ programs, institutions, level, onPick }: F
   return (
     <div className="field-picker">
       <input
-        id="filter-field"
+        id={inputId}
         className="field-input"
         type="search"
         autoComplete="off"

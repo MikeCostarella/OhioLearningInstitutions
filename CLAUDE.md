@@ -78,6 +78,11 @@ From `C:\projects\Statehouse\design\how-this-fleet-goes-wrong.md`:
   CIP 99 totals left out); field names come from that file's dictionary. Never edit the JSON. It is
   loaded with a dynamic import (`src/data/programs.ts`), so it stays out of the first bundle. A count
   is awards made that year, not proof a program exists or not: say "awards", never "offers".
+- Find a college (`components/FindCollege.tsx`, button in the tab row, URL `#/find`) only sets
+  filters; it has no data of its own. Every filter test goes through `passesFilters` in
+  `src/utils/filtering.ts`: add a new filter there, not in a component. Distance is straight-line
+  miles from the visitor's location or a county's label point (`labelLat`/`labelLon` in the county
+  layer).
 - `react-app/src/data/outcomes.json` (tuition, net price, admissions, graduation rate; for the
   dialog's cost section, the List's Cost and outcomes columns, the two filters and the Cost and
   outcomes report) is written entirely by `tools/build-data.py` from the newest `COST1_`, `COST2_`,

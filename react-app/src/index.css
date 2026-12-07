@@ -329,6 +329,26 @@ body {
 .tabs button.active { color: #002868; border-bottom-color: #BF0A30; }
 .tabs button:focus-visible { outline: 2px solid #002868; outline-offset: -2px; }
 
+/* ─── FIND A COLLEGE (button in the tab row + its dialog) ─── */
+.tabs .find-button {
+  margin: 5px 0 5px auto; padding: 5px 14px; border-radius: 18px; border: none;
+  background: #BF0A30; color: white; font-size: 12.5px; font-weight: 700;
+}
+.tabs .find-button:hover { background: #9a0826; color: white; }
+.find-intro { font-size: 13px; color: #444; margin-bottom: 12px; }
+.find-q { margin-bottom: 14px; }
+.find-q-title { font-size: 14px; font-weight: 800; color: #002868; margin-bottom: 6px; }
+.find-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; }
+.find-or { font-size: 12px; color: #666; }
+.find-inline { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 12.5px; font-weight: 600; color: #444; }
+.find-picked { display: flex; align-items: baseline; gap: 10px; font-size: 13.5px; color: #002868; }
+.find-picked .report-inline-btn { font-size: 12px; }
+.find-note { font-size: 11.5px; color: #666; margin-top: 3px; }
+.find-actions { display: flex; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #eee; }
+.find-actions .modal-link-btn { border: none; cursor: pointer; }
+.find-actions .modal-link-btn:disabled { opacity: 0.55; cursor: default; }
+.find .filter-pill:disabled { opacity: 0.5; cursor: default; }
+
 /* ─── FILTER BAR (collapsible filters + chip row, on every tab) ─── */
 .filter-bar {
   flex-shrink: 0; background: #f8fafc; border-bottom: 1px solid #d5dbe6;

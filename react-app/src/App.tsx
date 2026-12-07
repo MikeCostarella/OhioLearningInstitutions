@@ -14,8 +14,9 @@ import YouAreHereDetail from './components/YouAreHereDetail';
 import { TABS, parseHash, routeHash, type AppView, type ReportId, type Route } from './routes';
 import Footer from './components/Footer';
 import { institutions, neighbors } from './data';
-import { loadPrograms, awardsAt, type Programs } from './data/programs';
-import { outcomesOf } from './data/outcomes';
+import { loadPrograms, type Programs } from './data/programs';
+import { passesFilters } from './utils/filtering';
+import FindCollege from './components/FindCollege';
 import { exportInstitutionsCSV } from './utils/csv';
 import { findJurisdiction } from './utils/geo';
 import { loadBoundary, BOUNDARY_LAYERS } from './data/boundaries';
@@ -32,6 +33,7 @@ function defaultFilters(): Filters {
     level: null,
     maxNetPrice: null,
     minGradRate: null,
+    near: null,
   };
 }
 
@@ -111,43 +113,33 @@ export default function App() {
     };
   }, []);
 
-  const studyOn = filters.field !== null || filters.level !== null;
-  // A school with no figure cannot pass a price or graduation-rate filter.
-  const passesOutcomes = useCallback(
-    (i: Institution) => {
-      if (filters.maxNetPrice === null && filters.minGradRate === null) return true;
-      const o = outcomesOf(i);
-      if (filters.maxNetPrice !== null && (o?.netPrice === undefined || o.netPrice > filters.maxNetPrice)) return false;
-      if (filters.minGradRate !== null && (o?.gradRate === undefined || o.gradRate < filters.minGradRate)) return false;
-      return true;
-    },
-    [filters.maxNetPrice, filters.minGradRate]
-  );
   const visible = useMemo(
-    () =>
-      institutions.filter(
-        (i) =>
-          filters.types.has(i.type) &&
-          filters.controls.has(i.control) &&
-          (filters.county === null || i.county === filters.county) &&
-          passesOutcomes(i) &&
-          (!studyOn || (programs !== null && awardsAt(programs, i, filters.field, filters.level) > 0))
-      ),
-    [filters, programs, studyOn, passesOutcomes]
+    () => institutions.filter((i) => passesFilters(i, filters, programs)),
+    [filters, programs]
   );
   // The same schools before the field-of-study filter: what the Fields of
   // study report ranks, so picking a field there does not empty the report.
   const visibleAnyField = useMemo(
-    () =>
-      institutions.filter(
-        (i) =>
-          filters.types.has(i.type) &&
-          filters.controls.has(i.control) &&
-          (filters.county === null || i.county === filters.county) &&
-          passesOutcomes(i)
-      ),
-    [filters, passesOutcomes]
+    () => institutions.filter((i) => passesFilters(i, filters, programs, true)),
+    [filters, programs]
   );
+
+  // "Find a college": three questions that set the filters. #/find opens it,
+  // so a link can drop a visitor straight into the questions.
+  const [findOpen, setFindOpen] = useState(() => /^#\/?find\b/.test(window.location.hash));
+  useEffect(() => {
+    const onHash = () => {
+      if (/^#\/?find\b/.test(window.location.hash)) setFindOpen(true);
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+  const closeFind = useCallback(() => {
+    setFindOpen(false);
+    if (/^#\/?find\b/.test(window.location.hash)) window.location.hash = routeHash(route);
+  }, [route]);
+  // Which columns the List shows; Find a college switches it to cost.
+  const [listColumns, setListColumns] = useState<'basics' | 'cost'>('basics');
 
   function handleGoToMap(inst: Institution) {
     setSelected(null);
@@ -247,6 +239,14 @@ export default function App() {
             {t.label}
           </button>
         ))}
+        <button
+          type="button"
+          className="find-button"
+          title="Answer three questions (what to study, how far from home, what you can pay) and see the schools that fit"
+          onClick={() => setFindOpen(true)}
+        >
+          Find a college
+        </button>
       </nav>
 
       <FilterBar
@@ -288,6 +288,9 @@ export default function App() {
             programs={programs}
             field={filters.field}
             level={filters.level}
+            near={filters.near}
+            columnSet={listColumns}
+            onColumnSet={setListColumns}
           />
         )}
         {view === 'reports' && (
@@ -382,6 +385,20 @@ export default function App() {
         programs={programs}
         field={filters.field}
         level={filters.level}
+      />
+
+      <FindCollege
+        open={findOpen}
+        filters={filters}
+        programs={programs}
+        here={userLocation && userLocation.inArea ? { lat: userLocation.lat, lng: userLocation.lng } : null}
+        onApply={(f) => {
+          setFilters(f);
+          setListColumns('cost');
+          setFindOpen(false);
+          navigate({ ...route, view: 'list' });
+        }}
+        onClose={closeFind}
       />
 
       <YouAreHereDetail

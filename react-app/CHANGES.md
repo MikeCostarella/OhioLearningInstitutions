@@ -294,3 +294,16 @@ Brought the app up to the required checks in `FleetStandards/STANDARDS.md`.
   and Miami University - West Chester.
 - `tools/fetch-ipeds.py` also fetches those files, for the newest year each is
   posted.
+
+## Find a College (Dec 6 2026)
+
+- **"Find a college" button** in the tab row (and the link `#/find`) opens
+  three questions: what do you want to study (field and degree), how far from
+  home (your location or your county, then 25, 50 or 100 miles), and what can
+  you pay for a year (average net price). Each can be skipped. The button
+  shows the number of matching schools before it is pressed, then opens the
+  List with the Cost and outcomes columns.
+- **Distance filter:** a chip "Within 50 miles of ..." and a Miles column in
+  the List. With no field picked the list opens nearest first.
+- The filter test moved to `src/utils/filtering.ts` (one function for the app
+  and the dialog's live count).
