@@ -186,6 +186,8 @@ body {
 }
 @keyframes modalIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 #modal-header {
+  /* Stays put while a long dialog scrolls, so Close is always in reach. */
+  position: sticky; top: 0; z-index: 3; background: white; border-radius: 14px 14px 0 0;
   padding: 18px 20px 14px;
   border-bottom: 2px solid #eee;
   display: flex; justify-content: space-between; align-items: flex-start;
@@ -590,5 +592,32 @@ body {
   #main-menu {
     left: 8px; right: 8px; width: auto;
   }
+
+  /* Phone pass (Dec 6 2026). The chips take one line that scrolls sideways,
+     not a line each, so the map or list keeps its room. */
+  .filter-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .filter-chips::-webkit-scrollbar { display: none; }
+  .filter-chip, .filter-clear { flex-shrink: 0; white-space: nowrap; }
+  /* The open filter choices never push the content off the screen. */
+  .filter-panel { max-height: 42vh; overflow-y: auto; }
+  /* Finger-sized targets. */
+  .filter-toggle, .tabs .find-button { min-height: 34px; }
+  .filter-chip { padding: 4px 4px 4px 11px; }
+  .filter-chip button { width: 26px; height: 26px; font-size: 11px; }
+  .filter-clear { padding: 8px 6px; }
+  .filter-pill, .filter-select, .column-set button, .field-input { min-height: 36px; }
+  .field-input, .list-search { font-size: 16px; }  /* under 16px, iOS zooms the page on focus */
+  #modal-close { font-size: 28px; padding: 2px 8px; margin: -4px -8px 0 6px; }
+  .report-inline-btn { padding: 6px 0; }
+  .report-picker button, .report-export { min-height: 36px; }
+  /* A field's school and award counts go under its name, not beside it. */
+  .field-results button { flex-direction: column; align-items: flex-start; gap: 1px; padding: 9px; }
+  /* In a table that scrolls sideways, the first column stays in view. */
+  .table-wrap .report-table th:first-child,
+  .table-wrap .report-table td:first-child {
+    position: sticky; left: 0; z-index: 1; max-width: 46vw;
+    box-shadow: inset -1px 0 0 #d5dbe6;
+  }
+  .table-wrap .report-table td:first-child { background: white; }
 }
 

@@ -340,3 +340,20 @@ Brought the app up to the required checks in `FleetStandards/STANDARDS.md`.
 - **Link preview and page title** now say "Find an Ohio College": new
   `og:title`, description and `og-image.png` (`tools/make-og-image.py`). The
   app's name in the header and on the hub is unchanged.
+
+## Phone Pass (Dec 6 2026)
+
+Found by driving the app as an iPhone 13 (390 wide) through Find a college,
+the results, a school's dialog, Filters, the map and two reports.
+
+- **Filter chips** take one line that scrolls sideways on a phone; four chips
+  used to take four lines and left room for only two results.
+- **Open filter choices** are capped at 42% of the screen height and scroll.
+- **Dialog header stays put** while a long dialog scrolls (all screen sizes),
+  so Close is always in reach.
+- **Finger-sized targets:** chip remove buttons, Clear all, Copy link, Find a
+  college, filter pills and selects, the column switch and dialog Close were
+  18 to 28 pixels tall; all are now 30 or more.
+- **Search boxes use 16px type on a phone** so iOS does not zoom the page.
+- **Field search results** put the school and award counts under the name.
+- **Report tables** keep their first column in view while scrolling sideways.
