@@ -1,6 +1,7 @@
 // URL routes (fleet standard): every tab and report is reachable by URL.
 //   #/view/map   #/view/list   #/view/reports
 //   #/report/counties   #/report/types   #/report/largest   #/report/change   #/report/fields   #/report/cost   #/report/neighbors
+//   Filters follow any of these as a query: #/view/list?field=51.3801&price=15000 (utils/filterUrl.ts)
 //   #/find   opens the Find a college questions over the map (handled in App.tsx)
 
 export type AppView = 'map' | 'list' | 'reports';

@@ -329,6 +329,8 @@ body {
 .tabs button.active { color: #002868; border-bottom-color: #BF0A30; }
 .tabs button:focus-visible { outline: 2px solid #002868; outline-offset: -2px; }
 
+.filter-copy { color: #002868; }
+
 /* ─── FIND A COLLEGE (button in the tab row + its dialog) ─── */
 .tabs .find-button {
   margin: 5px 0 5px auto; padding: 5px 14px; border-radius: 18px; border: none;

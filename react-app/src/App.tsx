@@ -1,4 +1,4 @@
-import { useMemo, useState, useCallback, useEffect } from 'react';
+import { useMemo, useState, useCallback, useEffect, useRef } from 'react';
 import Header from './components/Header';
 import MainMenu from './components/MainMenu';
 import { useBaseMap } from './vendor/basemaps/useBaseMap';
@@ -17,6 +17,7 @@ import { institutions, neighbors } from './data';
 import { loadPrograms, type Programs } from './data/programs';
 import { passesFilters } from './utils/filtering';
 import FindCollege from './components/FindCollege';
+import { filtersToQuery, queryOf, queryToFilters } from './utils/filterUrl';
 import { exportInstitutionsCSV } from './utils/csv';
 import { findJurisdiction } from './utils/geo';
 import { loadBoundary, BOUNDARY_LAYERS } from './data/boundaries';
@@ -38,19 +39,34 @@ function defaultFilters(): Filters {
 }
 
 export default function App() {
-  const [filters, setFilters] = useState<Filters>(defaultFilters);
+  // The filters ride in the URL after the route (see utils/filterUrl.ts), so a
+  // search can be bookmarked or sent to someone.
+  const [filters, setFilters] = useState<Filters>(() => queryToFilters(queryOf(window.location.hash)).filters);
   // The tab and report live in the URL hash (#/view/list, #/report/counties) so
   // each can be linked to directly and the Back button moves between them.
   const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash));
   const view = route.view;
   useEffect(() => {
-    const onHash = () => setRoute(parseHash(window.location.hash));
+    const onHash = () => {
+      const hash = window.location.hash;
+      if (/^#\/?find\b/.test(hash)) return;
+      setRoute(parseHash(hash));
+      // A link with different filters was opened in this tab (or Back was pressed).
+      const next = queryToFilters(queryOf(hash));
+      // Not when the app wrote this address itself (a tab change).
+      if (hash !== ownHash.current && queryOf(hash) !== urlQuery.current) {
+        urlQuery.current = queryOf(hash);
+        setFilters(next.filters);
+        setListColumns(next.cols);
+      }
+    };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
   const navigate = useCallback((next: Route) => {
     setRoute(next);
-    const hash = routeHash(next);
+    const hash = routeHash(next) + urlQuery.current;
+    ownHash.current = hash;
     if (window.location.hash !== hash) window.location.hash = hash;
   }, []);
   const setView = useCallback(
@@ -136,10 +152,37 @@ export default function App() {
   }, []);
   const closeFind = useCallback(() => {
     setFindOpen(false);
-    if (/^#\/?find\b/.test(window.location.hash)) window.location.hash = routeHash(route);
+    if (/^#\/?find\b/.test(window.location.hash)) {
+      ownHash.current = routeHash(route) + urlQuery.current;
+      window.location.hash = ownHash.current;
+    }
   }, [route]);
   // Which columns the List shows; Find a college switches it to cost.
-  const [listColumns, setListColumns] = useState<'basics' | 'cost'>('basics');
+  const [listColumns, setListColumns] = useState<'basics' | 'cost'>(
+    () => queryToFilters(queryOf(window.location.hash)).cols
+  );
+  // Keep the address in step with the filters. replaceState, so changing a
+  // filter does not add a Back step and does not fire hashchange.
+  const urlQuery = useRef(queryOf(window.location.hash));
+  // The last address the app set itself, so its own tab changes are not
+  // mistaken for a pasted link.
+  const ownHash = useRef('');
+  useEffect(() => {
+    const query = filtersToQuery(filters, listColumns);
+    urlQuery.current = query;
+    const hash = routeHash(route) + query;
+    if (window.location.hash !== hash && !/^#\/?find\b/.test(window.location.hash)) {
+      window.history.replaceState(null, '', hash);
+    }
+  }, [filters, listColumns, route]);
+  // A field that came from the URL has only its code: name it once the
+  // programs file is in.
+  useEffect(() => {
+    if (!programs || !filters.field || filters.field.label !== filters.field.code) return;
+    const code = filters.field.code;
+    const label = code.length === 2 ? programs.families[code] : programs.fields[code];
+    setFilters((f) => ({ ...f, field: label ? { code, label } : null }));
+  }, [programs, filters.field]);
 
   function handleGoToMap(inst: Institution) {
     setSelected(null);

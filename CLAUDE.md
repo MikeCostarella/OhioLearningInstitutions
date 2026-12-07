@@ -78,6 +78,9 @@ From `C:\projects\Statehouse\design\how-this-fleet-goes-wrong.md`:
   CIP 99 totals left out); field names come from that file's dictionary. Never edit the JSON. It is
   loaded with a dynamic import (`src/data/programs.ts`), so it stays out of the first bundle. A count
   is awards made that year, not proof a program exists or not: say "awards", never "offers".
+- The filters are part of the URL (`src/utils/filterUrl.ts`, format documented at the top of that
+  file). A new filter must be added there too, in both directions, or shared links will drop it.
+  Never write a distance from "your location" into the URL: links get passed on.
 - Find a college (`components/FindCollege.tsx`, button in the tab row, URL `#/find`) only sets
   filters; it has no data of its own. Every filter test goes through `passesFilters` in
   `src/utils/filtering.ts`: add a new filter there, not in a component. Distance is straight-line

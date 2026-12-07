@@ -25,6 +25,20 @@ interface FilterBarProps {
  */
 export default function FilterBar({ filters, onChange, onReset, shown, total, programs }: FilterBarProps) {
   const [open, setOpen] = useState(false);
+  const [copied, setCopied] = useState<'yes' | 'no' | null>(null);
+  // The address already carries the filters (utils/filterUrl.ts); this is for
+  // phones and the installed app, where there is no address bar to copy from.
+  function copyLink() {
+    const done = (ok: boolean) => {
+      setCopied(ok ? 'yes' : 'no');
+      window.setTimeout(() => setCopied(null), 2500);
+    };
+    if (!navigator.clipboard) return done(false);
+    navigator.clipboard.writeText(window.location.href).then(
+      () => done(true),
+      () => done(false)
+    );
+  }
 
   const typesOn = filters.types.size < ALL_TYPES.length;
   const controlsOn = filters.controls.size < ALL_CONTROLS.length;
@@ -185,6 +199,20 @@ export default function FilterBar({ filters, onChange, onReset, shown, total, pr
           {anyOn && (
             <button type="button" className="filter-clear" title="Turn every filter off and show all institutions" onClick={onReset}>
               Clear all
+            </button>
+          )}
+          {anyOn && (
+            <button
+              type="button"
+              className="filter-clear filter-copy"
+              title={
+                filters.near?.label === 'your location'
+                  ? 'Copy a link to this search to send to someone. The distance from your location is left out of the link'
+                  : 'Copy a link to this search to send to someone or bookmark'
+              }
+              onClick={copyLink}
+            >
+              {copied === 'yes' ? 'Link copied' : copied === 'no' ? 'Copy it from the address bar' : 'Copy link'}
             </button>
           )}
         </div>

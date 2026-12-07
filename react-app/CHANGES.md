@@ -307,3 +307,14 @@ Brought the app up to the required checks in `FleetStandards/STANDARDS.md`.
   the List. With no field picked the list opens nearest first.
 - The filter test moved to `src/utils/filtering.ts` (one function for the app
   and the dialog's live count).
+
+## Filters in the URL (Dec 6 2026)
+
+- **A search is now a link.** The filters that are on ride after the route,
+  for example `#/view/list?field=51.3801&price=15000&cols=cost`, and stay
+  there as the tab changes. Opening such a link sets the same filters.
+- **Copy link** button beside Clear all, for phones and the installed app.
+- A distance measured from "your location" is left out of the link, so a
+  shared link never carries where the sender lives. A distance from a county
+  is included.
+- Unknown or malformed values in a link are ignored.
