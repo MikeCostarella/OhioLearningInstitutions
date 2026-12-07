@@ -30,6 +30,11 @@ export interface Institution {
   /** 5-digit county FIPS code. */
   countyFips?: string;
   hbcu?: boolean;
+  /** The school's own pages for applicants, as reported to IPEDS (tools/build-data.py). */
+  applyUrl?: string;
+  admissionsUrl?: string;
+  aidUrl?: string;
+  netPriceUrl?: string;
 }
 
 /**

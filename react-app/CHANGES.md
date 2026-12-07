@@ -318,3 +318,11 @@ Brought the app up to the required checks in `FleetStandards/STANDARDS.md`.
   shared link never carries where the sender lives. A distance from a county
   is included.
 - Unknown or malformed values in a link are ignored.
+
+## Next Steps Links (Dec 6 2026)
+
+- **Institution dialog:** a "Next steps" row with the school's own Apply,
+  Admissions, Financial aid and net price calculator ("Your price estimate")
+  pages. The addresses are what each school reported to IPEDS (directory file
+  HD2025): 114 to 116 of the 117 have each one. `tools/build-data.py` owns the
+  four fields (`applyUrl`, `admissionsUrl`, `aidUrl`, `netPriceUrl`).

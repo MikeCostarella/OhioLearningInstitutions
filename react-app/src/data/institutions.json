@@ -17,7 +17,11 @@
     "lng": -84.082618,
     "unitid": 200697,
     "county": "Greene",
-    "countyFips": "39057"
+    "countyFips": "39057",
+    "applyUrl": "https://www.afit.edu/admissions/afitapplicationprocess/index.cfm?page=462&tabname=tab4a",
+    "admissionsUrl": "https://www.afit.edu/admissions",
+    "aidUrl": "https://www.afit.edu/admissions/page.cfm?page=447&tabname=tab1a",
+    "netPriceUrl": "https://www.afit.edu/admissions/page.cfm?page=447&tabname=tab1a"
   },
   {
     "name": "Allegheny Wesleyan College",
@@ -37,7 +41,10 @@
     "lng": -80.861232,
     "unitid": 200873,
     "county": "Columbiana",
-    "countyFips": "39029"
+    "countyFips": "39029",
+    "admissionsUrl": "https://awc.edu/admissions",
+    "aidUrl": "https://awc.edu/financial-aid",
+    "netPriceUrl": "https://awc.edu/net-price-calculator/npcalc.htm"
   },
   {
     "name": "American Institute of Alternative Medicine",
@@ -57,7 +64,11 @@
     "lng": -82.988733,
     "unitid": 441636,
     "county": "Franklin",
-    "countyFips": "39049"
+    "countyFips": "39049",
+    "applyUrl": "https://www.aiam.edu/apply-now",
+    "admissionsUrl": "https://www.aiam.edu",
+    "aidUrl": "https://www.aiam.edu/financial-aid",
+    "netPriceUrl": "https://www.aiam.edu/calculator"
   },
   {
     "name": "Antioch College",
@@ -77,7 +88,11 @@
     "lng": -83.888077,
     "unitid": 483018,
     "county": "Greene",
-    "countyFips": "39057"
+    "countyFips": "39057",
+    "applyUrl": "https://www.commonapp.org/how-apply#component-wrapper-14",
+    "admissionsUrl": "https://antiochcollege.edu/admission",
+    "aidUrl": "https://antiochcollege.edu/admission/financial-aid",
+    "netPriceUrl": "https://antiochcollege.edu/admission/financial-aid/net-price-calculator"
   },
   {
     "name": "Antioch University",
@@ -97,7 +112,10 @@
     "lng": -83.908684,
     "unitid": 245892,
     "county": "Greene",
-    "countyFips": "39057"
+    "countyFips": "39057",
+    "applyUrl": "https://www.antioch.edu/admission-aid/admissions",
+    "admissionsUrl": "https://www.antioch.edu/admission-aid/admissions",
+    "aidUrl": "https://www.antioch.edu/admission-aid/financial-aid"
   },
   {
     "name": "Art Academy of Cincinnati",
@@ -117,7 +135,11 @@
     "lng": -84.513913,
     "unitid": 201061,
     "county": "Hamilton",
-    "countyFips": "39061"
+    "countyFips": "39061",
+    "applyUrl": "https://www.artacademy.edu/admissions/how-to-apply.php",
+    "admissionsUrl": "https://www.artacademy.edu/admissions",
+    "aidUrl": "https://www.artacademy.edu/money-matters/financial-aid",
+    "netPriceUrl": "https://www.artacademy.edu/about-aac/consumer-information-statistics/net-price-calculator"
   },
   {
     "name": "Ashland University",
@@ -137,7 +159,11 @@
     "lng": -82.321061,
     "unitid": 201104,
     "county": "Ashland",
-    "countyFips": "39005"
+    "countyFips": "39005",
+    "applyUrl": "https://www.ashland.edu/apply-ashland-university",
+    "admissionsUrl": "https://www.ashland.edu/admissions",
+    "aidUrl": "https://www.ashland.edu/financial-aid",
+    "netPriceUrl": "https://www.ashland.edu/form/cost-of-attendance-calculator"
   },
   {
     "name": "Athenaeum of Ohio",
@@ -157,7 +183,11 @@
     "lng": -84.371927,
     "unitid": 201140,
     "county": "Hamilton",
-    "countyFips": "39061"
+    "countyFips": "39061",
+    "applyUrl": "https://www.athenaeum.edu/school-of-theology/apply-and-enroll",
+    "admissionsUrl": "https://www.athenaeum.edu/school-of-theology/apply-and-enroll",
+    "aidUrl": "https://www.athenaeum.edu/school-of-theology/apply-and-enroll",
+    "netPriceUrl": "https://www.athenaeum.edu/school-of-theology/student-resources"
   },
   {
     "name": "Aultman College of Nursing and Health Sciences",
@@ -177,7 +207,11 @@
     "lng": -81.404053,
     "unitid": 201177,
     "county": "Stark",
-    "countyFips": "39151"
+    "countyFips": "39151",
+    "applyUrl": "https://www.aultmancollege.edu",
+    "admissionsUrl": "https://www.aultmancollege.edu/admissions",
+    "aidUrl": "https://www.aultmancollege.edu/financial-aid",
+    "netPriceUrl": "https://www.aultmancollege.edu/netprice/npcalc.htm"
   },
   {
     "name": "Baldwin Wallace University",
@@ -197,7 +231,11 @@
     "lng": -81.851145,
     "unitid": 201195,
     "county": "Cuyahoga",
-    "countyFips": "39035"
+    "countyFips": "39035",
+    "applyUrl": "https://www.bw.edu/admission/apply",
+    "admissionsUrl": "https://www.bw.edu/admission",
+    "aidUrl": "https://www.bw.edu/one-stop/finances/financial-aid",
+    "netPriceUrl": "https://bw.clearcostcalculator.com/student"
   },
   {
     "name": "Belmont College",
@@ -217,7 +255,11 @@
     "lng": -80.964901,
     "unitid": 201283,
     "county": "Belmont",
-    "countyFips": "39013"
+    "countyFips": "39013",
+    "applyUrl": "https://mybelmont.belmontcollege.edu/ICS/Portal_Homepage.jnz?portlet=Apply_Online&screen=Begin%2f%2fc6f4cb98-52f1-41c8-85a8-c8dd01885207&screenType=ne",
+    "admissionsUrl": "https://www.belmontcollege.edu/admissions-and-aid",
+    "aidUrl": "https://www.belmontcollege.edu/admissions-and-aid/financial-aid",
+    "netPriceUrl": "https://www.belmontcollege.edu/admissions-and-aid/paying-for-college/net-price-calculator"
   },
   {
     "name": "Bluffton University",
@@ -237,7 +279,11 @@
     "lng": -83.899439,
     "unitid": 201371,
     "county": "Allen",
-    "countyFips": "39003"
+    "countyFips": "39003",
+    "applyUrl": "https://www.bluffton.edu/apply",
+    "admissionsUrl": "https://www.bluffton.edu/admission",
+    "aidUrl": "https://www.bluffton.edu/admission/financialaid",
+    "netPriceUrl": "https://www.bluffton.edu/admissions/financialaid/calculator.html"
   },
   {
     "name": "Bowling Green State University",
@@ -257,7 +303,11 @@
     "lng": -83.640896,
     "unitid": 201441,
     "county": "Wood",
-    "countyFips": "39173"
+    "countyFips": "39173",
+    "applyUrl": "https://choose.bgsu.edu",
+    "admissionsUrl": "https://choose.bgsu.edu",
+    "aidUrl": "https://www.bgsu.edu/financial-aid.html",
+    "netPriceUrl": "https://www.bgsu.edu/bursar/calculate-your-cost-of-attendance.html"
   },
   {
     "name": "Bowling Green State University - Firelands",
@@ -277,7 +327,11 @@
     "lng": -82.594266,
     "unitid": 201432,
     "county": "Erie",
-    "countyFips": "39043"
+    "countyFips": "39043",
+    "applyUrl": "https://www.firelands.bgsu.edu/admissions.html",
+    "admissionsUrl": "https://www.firelands.bgsu.edu/admissions.html",
+    "aidUrl": "https://www.bgsu.edu/financial-aid.html",
+    "netPriceUrl": "https://www.bgsu.edu/bursar/calculate-your-cost-of-attendance.html"
   },
   {
     "name": "Capital University",
@@ -297,7 +351,11 @@
     "lng": -82.937867,
     "unitid": 201548,
     "county": "Franklin",
-    "countyFips": "39049"
+    "countyFips": "39049",
+    "applyUrl": "https://apply.capital.edu/apply",
+    "admissionsUrl": "https://www.capital.edu/admission-aid",
+    "aidUrl": "https://www.capital.edu/admission-aid/office-of-financial-aid",
+    "netPriceUrl": "https://www.capital.edu/admission-aid/office-of-financial-aid"
   },
   {
     "name": "Case Western Reserve University",
@@ -317,7 +375,11 @@
     "lng": -81.609596,
     "unitid": 201645,
     "county": "Cuyahoga",
-    "countyFips": "39035"
+    "countyFips": "39035",
+    "applyUrl": "https://admission.case.edu/apply",
+    "admissionsUrl": "https://admission.case.edu",
+    "aidUrl": "https://financialaid.case.edu",
+    "netPriceUrl": "https://case.edu/financialaid/resources/net-price-calculator"
   },
   {
     "name": "Cedarville University",
@@ -337,7 +399,11 @@
     "lng": -83.814692,
     "unitid": 201654,
     "county": "Greene",
-    "countyFips": "39057"
+    "countyFips": "39057",
+    "applyUrl": "https://connect.cedarville.edu/apply",
+    "admissionsUrl": "https://www.cedarville.edu/Admissions",
+    "aidUrl": "https://www.cedarville.edu/Offices/Financial-Aid",
+    "netPriceUrl": "https://www.cedarville.edu/offices/financial-aid/net-price-calculator"
   },
   {
     "name": "Central Ohio Technical College",
@@ -357,7 +423,11 @@
     "lng": -82.447441,
     "unitid": 201672,
     "county": "Licking",
-    "countyFips": "39089"
+    "countyFips": "39089",
+    "applyUrl": "https://www.cotc.edu/apply",
+    "admissionsUrl": "https://www.cotc.edu/admissions",
+    "aidUrl": "https://www.cotc.edu/financial-aid",
+    "netPriceUrl": "https://coursecast.cotc.edu/websitemediafiles/netpricecalculator/npcalc.htm"
   },
   {
     "name": "Central State University",
@@ -378,7 +448,11 @@
     "unitid": 201690,
     "county": "Greene",
     "countyFips": "39057",
-    "hbcu": true
+    "hbcu": true,
+    "applyUrl": "https://applynow.centralstate.edu/apply",
+    "admissionsUrl": "https://www.centralstate.edu/admissions",
+    "aidUrl": "https://www.centralstate.edu/admissions-aid/financial-aid-and-scholarships",
+    "netPriceUrl": "https://centralstate.clearcostcalculator.com/student/default/netpricecalculator/surveycentralstate.studentaidcalculator.com/survey.aspx"
   },
   {
     "name": "Cincinnati State Technical and Community College",
@@ -398,7 +472,11 @@
     "lng": -84.536936,
     "unitid": 201928,
     "county": "Hamilton",
-    "countyFips": "39061"
+    "countyFips": "39061",
+    "applyUrl": "https://www.cincinnatistate.edu/admissions-aid",
+    "admissionsUrl": "https://www.cincinnatistate.edu/admissions-aid",
+    "aidUrl": "https://www.cincinnatistate.edu/admissions-aid",
+    "netPriceUrl": "https://www.cincinnatistate.edu/financial-aid/calculator"
   },
   {
     "name": "Clark State College",
@@ -418,7 +496,11 @@
     "lng": -83.799788,
     "unitid": 201973,
     "county": "Clark",
-    "countyFips": "39023"
+    "countyFips": "39023",
+    "applyUrl": "https://slate.clarkstate.edu/portal/welcome",
+    "admissionsUrl": "https://www.clarkstate.edu/admissions/general-admissions",
+    "aidUrl": "https://www.clarkstate.edu/financial-aid/applying-for-federal-financial-aid",
+    "netPriceUrl": "https://res.clarkstate.edu/npc"
   },
   {
     "name": "Cleveland Institute of Art",
@@ -438,7 +520,11 @@
     "lng": -81.602416,
     "unitid": 202046,
     "county": "Cuyahoga",
-    "countyFips": "39035"
+    "countyFips": "39035",
+    "applyUrl": "https://go.cia.edu/apply",
+    "admissionsUrl": "https://www.cia.edu/application-requirements",
+    "aidUrl": "https://www.cia.edu/financial-aid",
+    "netPriceUrl": "https://collegepricecalculator.com/cia"
   },
   {
     "name": "Cleveland Institute of Music",
@@ -458,7 +544,11 @@
     "lng": -81.608878,
     "unitid": 202073,
     "county": "Cuyahoga",
-    "countyFips": "39035"
+    "countyFips": "39035",
+    "applyUrl": "https://www.cim.edu/admissions/apply",
+    "admissionsUrl": "https://www.cim.edu/admissions",
+    "aidUrl": "https://www.cim.edu/admissions/financialaid",
+    "netPriceUrl": "https://www.cim.edu/net-price-calculator"
   },
   {
     "name": "Cleveland State University",
@@ -478,7 +568,11 @@
     "lng": -81.674355,
     "unitid": 202134,
     "county": "Cuyahoga",
-    "countyFips": "39035"
+    "countyFips": "39035",
+    "applyUrl": "https://go.csuohio.edu/portal/apply",
+    "admissionsUrl": "https://www.csuohio.edu/admissions",
+    "aidUrl": "https://www.csuohio.edu/financial-aid/financial-aid",
+    "netPriceUrl": "https://www.csuohio.edu/financial-aid/net-price-calculator"
   },
   {
     "name": "Columbus College of Art and Design",
@@ -498,7 +592,11 @@
     "lng": -82.989479,
     "unitid": 202170,
     "county": "Franklin",
-    "countyFips": "39049"
+    "countyFips": "39049",
+    "applyUrl": "https://www.ccad.edu/apply",
+    "admissionsUrl": "https://www.ccad.edu/apply",
+    "aidUrl": "https://www.ccad.edu/admissions/tuition-aid",
+    "netPriceUrl": "https://ccad.clearcostcalculator.com/student/default/netpricecalculator/survey"
   },
   {
     "name": "Columbus State Community College",
@@ -518,7 +616,11 @@
     "lng": -82.98766,
     "unitid": 202222,
     "county": "Franklin",
-    "countyFips": "39049"
+    "countyFips": "39049",
+    "applyUrl": "https://www.cscc.edu/admissions/apply.shtml",
+    "admissionsUrl": "https://www.cscc.edu/admissions",
+    "aidUrl": "https://www.cscc.edu/services/financial-aid",
+    "netPriceUrl": "https://www.cscc.edu/academics/tuition-and-fees/net-price-calculator.shtml"
   },
   {
     "name": "Cuyahoga Community College",
@@ -538,7 +640,9 @@
     "lng": -81.683533,
     "unitid": 202356,
     "county": "Cuyahoga",
-    "countyFips": "39035"
+    "countyFips": "39035",
+    "aidUrl": "https://www.tri-c.edu/paying-for-college/financial-aid-and-scholarships/index.html",
+    "netPriceUrl": "https://www.tri-c.edu/payingforcollege/pages/tuitionpaymentschedule.aspx"
   },
   {
     "name": "Defiance College",
@@ -558,7 +662,11 @@
     "lng": -84.357075,
     "unitid": 202514,
     "county": "Defiance",
-    "countyFips": "39039"
+    "countyFips": "39039",
+    "applyUrl": "https://join.defiance.edu/applicationsem/inquiryform",
+    "admissionsUrl": "https://www.defiance.edu/admissions",
+    "aidUrl": "https://www.defiance.edu/financial-aid",
+    "netPriceUrl": "https://tcc.ruffalonl.com/defiance%20college/freshman-students"
   },
   {
     "name": "Denison University",
@@ -578,7 +686,11 @@
     "lng": -82.523272,
     "unitid": 202523,
     "county": "Licking",
-    "countyFips": "39089"
+    "countyFips": "39089",
+    "applyUrl": "https://www.denison.edu/campus/admission/apply-for-admission",
+    "admissionsUrl": "https://www.denison.edu/campus/admission",
+    "aidUrl": "https://www.denison.edu/campus/admission",
+    "netPriceUrl": "https://www.denison.edu/forms/net-price-calculator"
   },
   {
     "name": "Edison State Community College",
@@ -598,7 +710,11 @@
     "lng": -84.212385,
     "unitid": 202648,
     "county": "Miami",
-    "countyFips": "39109"
+    "countyFips": "39109",
+    "applyUrl": "https://www.edisonohio.edu/admissions",
+    "admissionsUrl": "https://www.edisonohio.edu/admissions",
+    "aidUrl": "https://www.edisonohio.edu/tuition-aid/financial-aid",
+    "netPriceUrl": "https://www.edisonohio.edu/tuition-aid/financial-aid/net-price-calculator"
   },
   {
     "name": "Franciscan University of Steubenville",
@@ -618,7 +734,11 @@
     "lng": -80.620524,
     "unitid": 205957,
     "county": "Jefferson",
-    "countyFips": "39081"
+    "countyFips": "39081",
+    "applyUrl": "https://encounter.franciscan.edu/portal/enrollment-landing",
+    "admissionsUrl": "https://www.franciscan.edu/undergraduate",
+    "aidUrl": "https://www.franciscan.edu/financial-aid",
+    "netPriceUrl": "https://tcc.ruffalonl.com/Franciscan%20University%20of%20Steubenville/Franciscan%20University%20Net%20Price%20Calculator"
   },
   {
     "name": "Franklin University",
@@ -638,7 +758,11 @@
     "lng": -82.990375,
     "unitid": 202806,
     "county": "Franklin",
-    "countyFips": "39049"
+    "countyFips": "39049",
+    "applyUrl": "https://apply.franklin.edu",
+    "admissionsUrl": "https://www.franklin.edu/future-student",
+    "aidUrl": "https://www.franklin.edu/financial-aid",
+    "netPriceUrl": "https://www.franklin.edu/lp/npcalc/npcalc.htm"
   },
   {
     "name": "Heidelberg University",
@@ -658,7 +782,11 @@
     "lng": -83.168387,
     "unitid": 203085,
     "county": "Seneca",
-    "countyFips": "39147"
+    "countyFips": "39147",
+    "applyUrl": "https://admission.heidelberg.edu/apply",
+    "admissionsUrl": "https://www.heidelberg.edu/admission-aid",
+    "aidUrl": "https://www.heidelberg.edu/admission-aid/financial-aid",
+    "netPriceUrl": "https://heidelberg.aidcalc.cloud/#window_top"
   },
   {
     "name": "Hiram College",
@@ -678,7 +806,11 @@
     "lng": -81.143981,
     "unitid": 203128,
     "county": "Portage",
-    "countyFips": "39133"
+    "countyFips": "39133",
+    "applyUrl": "https://www.hiram.edu/apply",
+    "admissionsUrl": "https://www.hiram.edu/admissions-aid",
+    "aidUrl": "https://www.hiram.edu/admissions-aid/student-financial-services",
+    "netPriceUrl": "https://www.hiram.edu/admissions-aid/financial-aid/net-price-calculator"
   },
   {
     "name": "Hocking College",
@@ -698,7 +830,11 @@
     "lng": -82.220791,
     "unitid": 203155,
     "county": "Athens",
-    "countyFips": "39009"
+    "countyFips": "39009",
+    "applyUrl": "https://www.hocking.edu/apply-to-hocking",
+    "admissionsUrl": "https://www.hocking.edu/the-admissions-process",
+    "aidUrl": "https://www.hocking.edu/financial-aid",
+    "netPriceUrl": "https://www.collegeraptor.com/Shopping/School/Hocking-College-OH--203155"
   },
   {
     "name": "Hondros College of Nursing",
@@ -718,7 +854,11 @@
     "lng": -82.984937,
     "unitid": 203386,
     "county": "Franklin",
-    "countyFips": "39049"
+    "countyFips": "39049",
+    "applyUrl": "https://www.hondros.edu/enroll/index.html",
+    "admissionsUrl": "https://www.hondros.edu/admissions-and-transfers",
+    "aidUrl": "https://www.hondros.edu/how-to-pay/index.html",
+    "netPriceUrl": "https://www.shoppingsheet.com/shopping/landing/hondros"
   },
   {
     "name": "James A. Rhodes State College",
@@ -738,7 +878,11 @@
     "lng": -84.026319,
     "unitid": 203678,
     "county": "Allen",
-    "countyFips": "39003"
+    "countyFips": "39003",
+    "applyUrl": "https://www.rhodesstate.edu/admissions/apply.html",
+    "admissionsUrl": "https://www.rhodesstate.edu/admissions/index.html",
+    "aidUrl": "https://www.rhodesstate.edu/financial-aid/index.html",
+    "netPriceUrl": "https://www.rhodesstate.edu/financial-aid/net-price-calculator.html"
   },
   {
     "name": "John Carroll University",
@@ -758,7 +902,11 @@
     "lng": -81.531224,
     "unitid": 203368,
     "county": "Cuyahoga",
-    "countyFips": "39035"
+    "countyFips": "39035",
+    "applyUrl": "https://jcu.edu/applynow",
+    "admissionsUrl": "https://jcu.edu/admission",
+    "aidUrl": "https://www.jcu.edu/admission-aid/cost-aid/scholarships-and-grants",
+    "netPriceUrl": "https://collegepricecalculator.com/johncarrolluniversity"
   },
   {
     "name": "Kent State University",
@@ -778,7 +926,11 @@
     "lng": -81.342533,
     "unitid": 203517,
     "county": "Portage",
-    "countyFips": "39133"
+    "countyFips": "39133",
+    "applyUrl": "https://www.kent.edu/admissions/apply",
+    "admissionsUrl": "https://www.kent.edu/admissions",
+    "aidUrl": "https://www.kent.edu/fbe-center/scholarships-financial-aid",
+    "netPriceUrl": "https://www.kent.edu/fbe-center/calculator"
   },
   {
     "name": "Kenyon College",
@@ -798,7 +950,11 @@
     "lng": -82.397977,
     "unitid": 203535,
     "county": "Knox",
-    "countyFips": "39083"
+    "countyFips": "39083",
+    "applyUrl": "https://www.commonapp.org",
+    "admissionsUrl": "https://www.kenyon.edu/admissions-aid",
+    "aidUrl": "https://www.kenyon.edu/admissions-aid/financial-aid-scholarships",
+    "netPriceUrl": "https://www.kenyon.edu/admissions-aid/financial-aid-scholarships/estimate-financial-aid"
   },
   {
     "name": "Kettering College",
@@ -818,7 +974,11 @@
     "lng": -84.192006,
     "unitid": 203544,
     "county": "Montgomery",
-    "countyFips": "39113"
+    "countyFips": "39113",
+    "applyUrl": "https://kc.edu/admissions/apply-now",
+    "admissionsUrl": "https://kc.edu/Admissions",
+    "aidUrl": "https://kc.edu/admissions/student-financial-services",
+    "netPriceUrl": "https://kc.edu/admissions/student-financial-services/net-price-calculator"
   },
   {
     "name": "Lake Erie College",
@@ -838,7 +998,11 @@
     "lng": -81.251817,
     "unitid": 203580,
     "county": "Lake",
-    "countyFips": "39085"
+    "countyFips": "39085",
+    "applyUrl": "https://apply.lec.edu/apply",
+    "admissionsUrl": "https://www.lec.edu/admissions",
+    "aidUrl": "https://www.lec.edu/financialaid",
+    "netPriceUrl": "https://www.lec.edu/financial-aid/net-price-calculator"
   },
   {
     "name": "Lakeland Community College",
@@ -858,7 +1022,11 @@
     "lng": -81.364723,
     "unitid": 203599,
     "county": "Lake",
-    "countyFips": "39085"
+    "countyFips": "39085",
+    "applyUrl": "https://www.lakelandcc.edu/apply",
+    "admissionsUrl": "https://www.lakelandcc.edu/web/about/admissions-departments",
+    "aidUrl": "https://lakelandcc.edu/web/about/financial-aid-departments",
+    "netPriceUrl": "https://lkn.lakelandcc.edu/public/calculator/lcc"
   },
   {
     "name": "Lorain County Community College",
@@ -878,7 +1046,11 @@
     "lng": -82.073549,
     "unitid": 203748,
     "county": "Lorain",
-    "countyFips": "39093"
+    "countyFips": "39093",
+    "applyUrl": "https://apply.lorainccc.edu",
+    "admissionsUrl": "https://www.lorainccc.edu/admissions-and-enrollment",
+    "aidUrl": "https://www.lorainccc.edu/paying-for-college/financial-aid",
+    "netPriceUrl": "https://apps.lorainccc.edu/netprice"
   },
   {
     "name": "Lourdes University",
@@ -898,7 +1070,11 @@
     "lng": -83.706108,
     "unitid": 203757,
     "county": "Lucas",
-    "countyFips": "39095"
+    "countyFips": "39095",
+    "applyUrl": "https://apply.lourdes.edu/apply",
+    "admissionsUrl": "https://www.lourdes.edu/admissions",
+    "aidUrl": "https://www.lourdes.edu/costs-financial-aid",
+    "netPriceUrl": "https://www.lourdes.edu/costs-financial-aid/net-price-calculator"
   },
   {
     "name": "Malone University",
@@ -918,7 +1094,11 @@
     "lng": -81.376863,
     "unitid": 203775,
     "county": "Stark",
-    "countyFips": "39151"
+    "countyFips": "39151",
+    "applyUrl": "https://www.malone.edu/admissions-and-aid/apply",
+    "admissionsUrl": "https://www.malone.edu/admissions-and-aid",
+    "aidUrl": "https://www.malone.edu/admissions-and-aid/undergraduate-financial-aid",
+    "netPriceUrl": "https://www.malone.edu/admissions-and-aid/undergraduate-financial-aid/net-price-calculator"
   },
   {
     "name": "Marietta College",
@@ -938,7 +1118,11 @@
     "lng": -81.450045,
     "unitid": 203845,
     "county": "Washington",
-    "countyFips": "39167"
+    "countyFips": "39167",
+    "applyUrl": "https://www.marietta.edu/apply",
+    "admissionsUrl": "https://www.marietta.edu/future-students",
+    "aidUrl": "https://www.marietta.edu/tuition-financial-aid",
+    "netPriceUrl": "https://www.shoppingsheet.com/shopping/landing/marietta"
   },
   {
     "name": "Marion Technical College",
@@ -958,7 +1142,11 @@
     "lng": -83.089156,
     "unitid": 203881,
     "county": "Marion",
-    "countyFips": "39101"
+    "countyFips": "39101",
+    "applyUrl": "https://mtc.edu/apply.html",
+    "admissionsUrl": "https://mtc.edu/admissions/index.html",
+    "aidUrl": "https://mtc.edu/financial-aid/index.html",
+    "netPriceUrl": "https://mtc.edu/financial-aid/pdfs/NetPriceCalculator/npcalc1.htm"
   },
   {
     "name": "Mercy College of Ohio",
@@ -978,7 +1166,11 @@
     "lng": -83.552538,
     "unitid": 203960,
     "county": "Lucas",
-    "countyFips": "39095"
+    "countyFips": "39095",
+    "applyUrl": "https://www.mercycollege.edu/admissions/apply-now",
+    "admissionsUrl": "https://www.mercycollege.edu/admissions",
+    "aidUrl": "https://www.mercycollege.edu/tuition-aid/financial-aid",
+    "netPriceUrl": "https://mercycollege.edu/net-price-calculator"
   },
   {
     "name": "Miami University",
@@ -998,7 +1190,11 @@
     "lng": -84.732954,
     "unitid": 204024,
     "county": "Butler",
-    "countyFips": "39017"
+    "countyFips": "39017",
+    "applyUrl": "https://apply.commonapp.org",
+    "admissionsUrl": "https://miamioh.edu/admission",
+    "aidUrl": "https://miamioh.edu/finaid",
+    "netPriceUrl": "https://miamioh.edu/onestop/paying-for-college/costs/net-price-calculators/index.html"
   },
   {
     "name": "Mount Carmel College of Nursing",
@@ -1018,7 +1214,11 @@
     "lng": -83.021501,
     "unitid": 204176,
     "county": "Franklin",
-    "countyFips": "39049"
+    "countyFips": "39049",
+    "applyUrl": "https://www.mccn.edu/admissions/apply",
+    "admissionsUrl": "https://www.mccn.edu/admissions",
+    "aidUrl": "https://www.mccn.edu/tuition-and-financial-aid",
+    "netPriceUrl": "https://carmelink.mccn.edu/ICS/Admissions/Financial_Services.jnz"
   },
   {
     "name": "Mount St. Joseph University",
@@ -1038,7 +1238,11 @@
     "lng": -84.639453,
     "unitid": 204200,
     "county": "Hamilton",
-    "countyFips": "39061"
+    "countyFips": "39061",
+    "applyUrl": "https://www.msj.edu/apply/index.html",
+    "admissionsUrl": "https://www.msj.edu/admission",
+    "aidUrl": "https://www.msj.edu/tuition-aid/financial-aid-grants-loans-scholarships",
+    "netPriceUrl": "https://www.msj.edu/tuition-aid/financial-aid-grants-loans-scholarships/net-price-calculator/index.html"
   },
   {
     "name": "Mount Vernon Nazarene University",
@@ -1058,7 +1262,11 @@
     "lng": -82.471074,
     "unitid": 204194,
     "county": "Knox",
-    "countyFips": "39083"
+    "countyFips": "39083",
+    "applyUrl": "https://mvnu.edu/apply",
+    "admissionsUrl": "https://mvnu.edu/admissions",
+    "aidUrl": "https://mvnu.edu/admissions/on-campus/financial-aid",
+    "netPriceUrl": "https://calculator.mvnu.edu"
   },
   {
     "name": "Muskingum University",
@@ -1078,7 +1286,11 @@
     "lng": -81.737127,
     "unitid": 204264,
     "county": "Muskingum",
-    "countyFips": "39119"
+    "countyFips": "39119",
+    "applyUrl": "https://www.muskingum.edu/admission/apply",
+    "admissionsUrl": "https://www.muskingum.edu/admission",
+    "aidUrl": "https://www.muskingum.edu/financial-aid",
+    "netPriceUrl": "https://www.muskingum.edu/financial-aid/cost-calculator"
   },
   {
     "name": "North Central State College",
@@ -1098,7 +1310,11 @@
     "lng": -82.581582,
     "unitid": 204422,
     "county": "Richland",
-    "countyFips": "39139"
+    "countyFips": "39139",
+    "applyUrl": "https://ncstatecollege.edu/admissions",
+    "admissionsUrl": "https://ncstatecollege.edu/admissions",
+    "aidUrl": "https://ncstatecollege.edu/admissions-and-aid/financial-aid",
+    "netPriceUrl": "https://ncstatecollege.edu/admissions-and-aid/financial-aid/net-price-calculator"
   },
   {
     "name": "Northeast Ohio Medical University",
@@ -1118,7 +1334,11 @@
     "lng": -81.245302,
     "unitid": 204477,
     "county": "Portage",
-    "countyFips": "39133"
+    "countyFips": "39133",
+    "applyUrl": "https://www.neomed.edu/admissions/apply",
+    "admissionsUrl": "https://www.neomed.edu/admissions",
+    "aidUrl": "https://www.neomed.edu/financialaid",
+    "netPriceUrl": "https://www.neomed.edu/financialaid/cost-of-attendance"
   },
   {
     "name": "Northwest State Community College",
@@ -1138,7 +1358,11 @@
     "lng": -84.297855,
     "unitid": 204440,
     "county": "Henry",
-    "countyFips": "39069"
+    "countyFips": "39069",
+    "applyUrl": "https://northweststate.edu/apply-now",
+    "admissionsUrl": "https://northweststate.edu/admissions",
+    "aidUrl": "https://northweststate.edu/financial-aid",
+    "netPriceUrl": "https://northweststate.edu/wp-content/uploads/calc"
   },
   {
     "name": "Oberlin College",
@@ -1158,7 +1382,11 @@
     "lng": -82.216795,
     "unitid": 204501,
     "county": "Lorain",
-    "countyFips": "39093"
+    "countyFips": "39093",
+    "applyUrl": "https://connect.oberlin.edu/apply",
+    "admissionsUrl": "https://www.oberlin.edu/admissions-and-aid",
+    "aidUrl": "https://www.oberlin.edu/financial-aid",
+    "netPriceUrl": "https://collegepricecalculator.com/Oberlin"
   },
   {
     "name": "Ohio Christian University",
@@ -1178,7 +1406,11 @@
     "lng": -82.904885,
     "unitid": 201964,
     "county": "Pickaway",
-    "countyFips": "39129"
+    "countyFips": "39129",
+    "applyUrl": "https://www.ohiochristian.edu/lp/fastapp",
+    "admissionsUrl": "https://www.ohiochristian.edu/campus-degrees/admissions",
+    "aidUrl": "https://www.ohiochristian.edu/online-college/financial-aid-for-adult-undergraduate-graduate-programs",
+    "netPriceUrl": "https://www.ohiochristian.edu/university/about-ocu/net-price-calculator"
   },
   {
     "name": "Ohio Dominican University",
@@ -1198,7 +1430,11 @@
     "lng": -82.940689,
     "unitid": 204617,
     "county": "Franklin",
-    "countyFips": "39049"
+    "countyFips": "39049",
+    "applyUrl": "https://www.ohiodominican.edu/admissions/undergraduate/how-to-apply",
+    "admissionsUrl": "https://www.ohiodominican.edu/admissions",
+    "aidUrl": "https://www.ohiodominican.edu/financial-aid",
+    "netPriceUrl": "https://www.ohiodominican.edu/financial-aid/undergraduate"
   },
   {
     "name": "Ohio Northern University",
@@ -1218,7 +1454,11 @@
     "lng": -83.827441,
     "unitid": 204635,
     "county": "Hardin",
-    "countyFips": "39065"
+    "countyFips": "39065",
+    "applyUrl": "https://connect.onu.edu/apply",
+    "admissionsUrl": "https://www.onu.edu/admissions-aid",
+    "aidUrl": "https://www.onu.edu/admissions-aid/financial-aid",
+    "netPriceUrl": "https://www.onu.edu/admissions-aid/financial-aid/scholarship-and-cost-calculator"
   },
   {
     "name": "Ohio State University",
@@ -1238,7 +1478,11 @@
     "lng": -83.007525,
     "unitid": 204796,
     "county": "Franklin",
-    "countyFips": "39049"
+    "countyFips": "39049",
+    "applyUrl": "https://undergrad.osu.edu/apply",
+    "admissionsUrl": "https://undergrad.osu.edu",
+    "aidUrl": "https://undergrad.osu.edu/cost-and-aid/financial-aid",
+    "netPriceUrl": "https://sfa.osu.edu/incoming-freshmen/about-aid/net-price-calculator"
   },
   {
     "name": "Ohio Technical College",
@@ -1258,7 +1502,11 @@
     "lng": -81.656868,
     "unitid": 204608,
     "county": "Cuyahoga",
-    "countyFips": "39035"
+    "countyFips": "39035",
+    "applyUrl": "https://www.ohiotech.edu/files/u1/OTC-PSI_2013_Application_for_Admission.pdf",
+    "admissionsUrl": "https://www.ohiotech.edu/apply",
+    "aidUrl": "https://ohiotech.edu/financial-aid",
+    "netPriceUrl": "https://ohiotech.edu/npcalc/npcalc.htm"
   },
   {
     "name": "Ohio University",
@@ -1278,7 +1526,11 @@
     "lng": -82.100985,
     "unitid": 204857,
     "county": "Athens",
-    "countyFips": "39009"
+    "countyFips": "39009",
+    "applyUrl": "https://www.ohio.edu/admissions/apply",
+    "admissionsUrl": "https://www.ohio.edu/admissions",
+    "aidUrl": "https://www.ohio.edu/financial-aid",
+    "netPriceUrl": "https://npc.collegeboard.org/app/ohio"
   },
   {
     "name": "Ohio Wesleyan University",
@@ -1298,7 +1550,11 @@
     "lng": -83.069757,
     "unitid": 204909,
     "county": "Delaware",
-    "countyFips": "39041"
+    "countyFips": "39041",
+    "applyUrl": "https://owu.edu/admission/apply",
+    "admissionsUrl": "https://admission.owu.edu",
+    "aidUrl": "https://finaid.owu.edu",
+    "netPriceUrl": "https://owu.edu/admission/financial-aid-scholarships-tuition/net-price-calculator-npc"
   },
   {
     "name": "Otterbein University",
@@ -1318,7 +1574,11 @@
     "lng": -82.936444,
     "unitid": 204936,
     "county": "Franklin",
-    "countyFips": "39049"
+    "countyFips": "39049",
+    "applyUrl": "https://www.otterbein.edu/apply",
+    "admissionsUrl": "https://www.otterbein.edu/future-students",
+    "aidUrl": "https://www.otterbein.edu/financial-aid",
+    "netPriceUrl": "https://www.otterbein.edu/financial-aid/financial-aid-estimator"
   },
   {
     "name": "Owens Community College",
@@ -1338,7 +1598,11 @@
     "lng": -83.538634,
     "unitid": 204945,
     "county": "Wood",
-    "countyFips": "39173"
+    "countyFips": "39173",
+    "applyUrl": "https://bannerssb.owens.edu/prod/bwskalog.P_disploginnon",
+    "admissionsUrl": "https://www.owens.edu/admissions",
+    "aidUrl": "https://www.owens.edu/tuitionaid",
+    "netPriceUrl": "https://www.owens.edu/calculator/npcalc.htm"
   },
   {
     "name": "Pontifical College Josephinum",
@@ -1358,7 +1622,11 @@
     "lng": -83.018829,
     "unitid": 205027,
     "county": "Franklin",
-    "countyFips": "39049"
+    "countyFips": "39049",
+    "applyUrl": "https://www.pcj.edu",
+    "admissionsUrl": "https://www.pcj.edu",
+    "aidUrl": "https://www.pcj.edu/financialaid",
+    "netPriceUrl": "https://www.pcj.edu/college/financial_aid.html"
   },
   {
     "name": "Shawnee State University",
@@ -1378,7 +1646,11 @@
     "lng": -82.993769,
     "unitid": 205443,
     "county": "Scioto",
-    "countyFips": "39145"
+    "countyFips": "39145",
+    "applyUrl": "https://admissions.shawnee.edu/apply",
+    "admissionsUrl": "https://www.shawnee.edu/admission-and-financial-aid",
+    "aidUrl": "https://www.shawnee.edu/admission-and-financial-aid/financial-aid",
+    "netPriceUrl": "https://www.shawnee.edu/net-price-calculator"
   },
   {
     "name": "Sinclair Community College",
@@ -1398,7 +1670,11 @@
     "lng": -84.200628,
     "unitid": 205470,
     "county": "Montgomery",
-    "countyFips": "39113"
+    "countyFips": "39113",
+    "applyUrl": "https://apply.sinclair.edu",
+    "admissionsUrl": "https://www.sinclair.edu/admissions",
+    "aidUrl": "https://www.sinclair.edu/services/welcome-center/finaid",
+    "netPriceUrl": "https://www.sinclair.edu/services/welcome-center/finaid/net-price-calculator"
   },
   {
     "name": "Southern State Community College",
@@ -1418,7 +1694,11 @@
     "lng": -83.614085,
     "unitid": 205966,
     "county": "Highland",
-    "countyFips": "39071"
+    "countyFips": "39071",
+    "applyUrl": "https://www.sscc.edu/admissions/apply.shtml",
+    "admissionsUrl": "https://www.sscc.edu/admissions/index.shtml",
+    "aidUrl": "https://www.sscc.edu/financialaid/index.shtml",
+    "netPriceUrl": "https://www.sscc.edu/_private/npcalc.htm"
   },
   {
     "name": "Stark State College",
@@ -1438,7 +1718,11 @@
     "lng": -81.439017,
     "unitid": 205841,
     "county": "Stark",
-    "countyFips": "39151"
+    "countyFips": "39151",
+    "applyUrl": "https://admissions.starkstate.edu/register",
+    "admissionsUrl": "https://www.starkstate.edu/admissions",
+    "aidUrl": "https://www.starkstate.edu/admissions/finaid",
+    "netPriceUrl": "https://www.starkstate.edu/admissions/finaid/npcalculator"
   },
   {
     "name": "Terra State Community College",
@@ -1458,7 +1742,11 @@
     "lng": -83.157799,
     "unitid": 206011,
     "county": "Sandusky",
-    "countyFips": "39143"
+    "countyFips": "39143",
+    "applyUrl": "https://terra.edu/apply_aid/how_to_apply/index.php",
+    "admissionsUrl": "https://catalog.terra.edu/content.php?catoid=13&navoid=459",
+    "aidUrl": "https://terra.edu/apply_aid/paying_for_college/financial_aid_office.php",
+    "netPriceUrl": "https://www.terra.edu/apply_aid/paying_for_college/net_price_calculator"
   },
   {
     "name": "The College of Wooster",
@@ -1478,7 +1766,11 @@
     "lng": -81.934674,
     "unitid": 206589,
     "county": "Wayne",
-    "countyFips": "39169"
+    "countyFips": "39169",
+    "applyUrl": "https://wooster.edu/admissions/apply",
+    "admissionsUrl": "https://wooster.edu/admissions",
+    "aidUrl": "https://wooster.edu/admissions/afford/financial-aid",
+    "netPriceUrl": "https://wooster.edu/admissions/afford/net-price-calculator"
   },
   {
     "name": "Tiffin University",
@@ -1498,7 +1790,11 @@
     "lng": -83.184197,
     "unitid": 206048,
     "county": "Seneca",
-    "countyFips": "39147"
+    "countyFips": "39147",
+    "applyUrl": "https://www.tiffin.edu/apply",
+    "admissionsUrl": "https://www.tiffin.edu/admissions",
+    "aidUrl": "https://www.tiffin.edu/finaid",
+    "netPriceUrl": "https://www.tiffin.edu/forms/netprice"
   },
   {
     "name": "University of Akron",
@@ -1518,7 +1814,11 @@
     "lng": -81.511167,
     "unitid": 200800,
     "county": "Summit",
-    "countyFips": "39153"
+    "countyFips": "39153",
+    "applyUrl": "https://www.uakron.edu/admissions/apply.dot",
+    "admissionsUrl": "https://www.uakron.edu/admissions",
+    "aidUrl": "https://www.uakron.edu/finaid",
+    "netPriceUrl": "https://www.uakron.edu/finaid/net-price-calculator"
   },
   {
     "name": "University of Akron - Wayne College",
@@ -1538,7 +1838,11 @@
     "lng": -81.789979,
     "unitid": 200846,
     "county": "Wayne",
-    "countyFips": "39169"
+    "countyFips": "39169",
+    "applyUrl": "https://wayne.uakron.edu/admissions",
+    "admissionsUrl": "https://wayne.uakron.edu/admissions",
+    "aidUrl": "https://wayne.uakron.edu/admissions/financial-aid",
+    "netPriceUrl": "https://www.uakron.edu/finaid/net-price-calculator"
   },
   {
     "name": "University of Cincinnati",
@@ -1558,7 +1862,11 @@
     "lng": -84.51428,
     "unitid": 201885,
     "county": "Hamilton",
-    "countyFips": "39061"
+    "countyFips": "39061",
+    "applyUrl": "https://admissions.uc.edu/apply.html",
+    "admissionsUrl": "https://admissions.uc.edu",
+    "aidUrl": "https://www.uc.edu/about/financial-aid.html",
+    "netPriceUrl": "https://uc.studentaidcalculator.com/survey.aspx"
   },
   {
     "name": "University of Cincinnati - Blue Ash",
@@ -1578,7 +1886,11 @@
     "enrYear": 2024,
     "unitid": 201955,
     "county": "Hamilton",
-    "countyFips": "39061"
+    "countyFips": "39061",
+    "applyUrl": "https://www.ucblueash.edu/admissions/steps/apply-now.html",
+    "admissionsUrl": "https://www.ucblueash.edu/admissions/index.html",
+    "aidUrl": "https://www.ucblueash.edu/admissions/financial/aid.html",
+    "netPriceUrl": "https://uc.studentaidcalculator.com/survey.aspx"
   },
   {
     "name": "University of Cincinnati - Clermont",
@@ -1598,7 +1910,11 @@
     "enrYear": 2024,
     "unitid": 201946,
     "county": "Clermont",
-    "countyFips": "39025"
+    "countyFips": "39025",
+    "applyUrl": "https://www.ucclermont.edu/admissions/apply.html",
+    "admissionsUrl": "https://www.ucclermont.edu/admissions.html",
+    "aidUrl": "https://ucclermont.edu/admissions/financial-aid.html",
+    "netPriceUrl": "https://uc.studentaidcalculator.com/survey.aspx"
   },
   {
     "name": "University of Dayton",
@@ -1618,7 +1934,11 @@
     "lng": -84.176113,
     "unitid": 202480,
     "county": "Montgomery",
-    "countyFips": "39113"
+    "countyFips": "39113",
+    "applyUrl": "https://udayton.edu/apply/undergraduate",
+    "admissionsUrl": "https://udayton.edu/apply",
+    "aidUrl": "https://udayton.edu/affordability",
+    "netPriceUrl": "https://udayton.edu/netprice"
   },
   {
     "name": "University of Findlay",
@@ -1638,7 +1958,11 @@
     "lng": -83.652313,
     "unitid": 202763,
     "county": "Hancock",
-    "countyFips": "39063"
+    "countyFips": "39063",
+    "applyUrl": "https://apply.findlay.edu/portal/apply-now",
+    "admissionsUrl": "https://www.findlay.edu/admissions",
+    "aidUrl": "https://www.findlay.edu/financial-aid",
+    "netPriceUrl": "https://app.meadowfi.com/findlay"
   },
   {
     "name": "University of Mount Union",
@@ -1658,7 +1982,11 @@
     "lng": -81.111029,
     "unitid": 204185,
     "county": "Stark",
-    "countyFips": "39151"
+    "countyFips": "39151",
+    "applyUrl": "https://admission.mountunion.edu/apply",
+    "admissionsUrl": "https://www.mountunion.edu/admission",
+    "aidUrl": "https://www.mountunion.edu/applying-for-financial-aid",
+    "netPriceUrl": "https://www.shoppingsheet.com/shopping/landing/204185"
   },
   {
     "name": "University of Northwestern Ohio",
@@ -1678,7 +2006,11 @@
     "lng": -84.157004,
     "unitid": 204486,
     "county": "Allen",
-    "countyFips": "39003"
+    "countyFips": "39003",
+    "applyUrl": "https://app.unoh.edu/apply",
+    "admissionsUrl": "https://www.unoh.edu/future-students",
+    "aidUrl": "https://www.unoh.edu/offices/financial-aid",
+    "netPriceUrl": "https://unoh.clearcostcalculator.com/student/default/netpricecalculator/survey"
   },
   {
     "name": "University of Rio Grande",
@@ -1698,7 +2030,11 @@
     "lng": -82.378852,
     "unitid": 205203,
     "county": "Gallia",
-    "countyFips": "39053"
+    "countyFips": "39053",
+    "applyUrl": "https://hope.rio.edu/admissapp",
+    "admissionsUrl": "https://www.rio.edu/admissions/index.cfm",
+    "aidUrl": "https://www.rio.edu/financial-aid/index.cfm",
+    "netPriceUrl": "https://hope.rio.edu/NetPriceCalculator/npcalc.htm"
   },
   {
     "name": "University of Toledo",
@@ -1718,7 +2054,11 @@
     "lng": -83.614714,
     "unitid": 206084,
     "county": "Lucas",
-    "countyFips": "39095"
+    "countyFips": "39095",
+    "applyUrl": "https://www.utoledo.edu/admission/apply/index.html",
+    "admissionsUrl": "https://www.utoledo.edu/admission",
+    "aidUrl": "https://www.financialaid.utoledo.edu",
+    "netPriceUrl": "https://www.utoledo.edu/financialaid/netpricecalculator.html"
   },
   {
     "name": "Ursuline College",
@@ -1738,7 +2078,11 @@
     "lng": -81.465118,
     "unitid": 206349,
     "county": "Cuyahoga",
-    "countyFips": "39035"
+    "countyFips": "39035",
+    "applyUrl": "https://apply.ursuline.edu/apply",
+    "admissionsUrl": "https://www.ursuline.edu/admission",
+    "aidUrl": "https://www.ursuline.edu/admission/cost-aid",
+    "netPriceUrl": "https://www.ursuline.edu/inc/net-price-calculator.html"
   },
   {
     "name": "Walsh University",
@@ -1758,7 +2102,11 @@
     "lng": -81.369931,
     "unitid": 206437,
     "county": "Stark",
-    "countyFips": "39151"
+    "countyFips": "39151",
+    "applyUrl": "https://www.walsh.edu/undergraduate-application",
+    "admissionsUrl": "https://www.walsh.edu/undergraduate-admission-procedures",
+    "aidUrl": "https://www.walsh.edu/financial-aid-welcome",
+    "netPriceUrl": "https://www.walsh.edu/net-price-calculator.html"
   },
   {
     "name": "Washington State Community College",
@@ -1778,7 +2126,11 @@
     "lng": -81.43392,
     "unitid": 206446,
     "county": "Washington",
-    "countyFips": "39167"
+    "countyFips": "39167",
+    "applyUrl": "https://www.wsco.edu/admissions/apply-now.html",
+    "admissionsUrl": "https://www.wsco.edu/future/admissions",
+    "aidUrl": "https://www.wsco.edu/current/financial-aid",
+    "netPriceUrl": "https://www.wsco.edu/current/financial-aid/net-price-calculator-tool"
   },
   {
     "name": "Wilberforce University",
@@ -1799,7 +2151,11 @@
     "unitid": 206491,
     "county": "Greene",
     "countyFips": "39057",
-    "hbcu": true
+    "hbcu": true,
+    "applyUrl": "https://apply.wilberforce.edu/apply",
+    "admissionsUrl": "https://www.wilberforce.edu/admissions",
+    "aidUrl": "https://www.wilberforce.edu/financial-aid",
+    "netPriceUrl": "https://npc.collegeboard.org/student/app/wilberforce"
   },
   {
     "name": "Wilmington College",
@@ -1819,7 +2175,11 @@
     "lng": -83.818342,
     "unitid": 206507,
     "county": "Clinton",
-    "countyFips": "39027"
+    "countyFips": "39027",
+    "applyUrl": "https://www.wilmington.edu/admission/apply",
+    "admissionsUrl": "https://www.wilmington.edu/admission",
+    "aidUrl": "https://www.wilmington.edu/financial-aid",
+    "netPriceUrl": "https://www.wilmington.edu/financial-aid/calculate-tuition-costs"
   },
   {
     "name": "Wittenberg University",
@@ -1839,7 +2199,11 @@
     "lng": -83.815445,
     "unitid": 206525,
     "county": "Clark",
-    "countyFips": "39023"
+    "countyFips": "39023",
+    "applyUrl": "https://apply.wittenberg.edu/portal/ug_app",
+    "admissionsUrl": "https://www.wittenberg.edu/admission",
+    "aidUrl": "https://www.wittenberg.edu/admission/financials",
+    "netPriceUrl": "https://www.wittenberg.edu/admission/net-price-calculator"
   },
   {
     "name": "Wright State University",
@@ -1859,7 +2223,11 @@
     "lng": -84.064881,
     "unitid": 206604,
     "county": "Greene",
-    "countyFips": "39057"
+    "countyFips": "39057",
+    "applyUrl": "https://go.wright.edu/portal/applytoday",
+    "admissionsUrl": "https://www.wright.edu/admissions",
+    "aidUrl": "https://www.wright.edu/enrollment-services/financial-aid",
+    "netPriceUrl": "https://www.wright.edu/enrollment-services/forms-and-resources/cost-estimator"
   },
   {
     "name": "Xavier University",
@@ -1879,7 +2247,11 @@
     "lng": -84.47465,
     "unitid": 206622,
     "county": "Hamilton",
-    "countyFips": "39061"
+    "countyFips": "39061",
+    "applyUrl": "https://www.xavier.edu/admission/apply.cfm",
+    "admissionsUrl": "https://www.xavier.edu/admission",
+    "aidUrl": "https://www.xavier.edu/financial-aid",
+    "netPriceUrl": "https://www.xavier.edu/net-price-calculator"
   },
   {
     "name": "Youngstown State University",
@@ -1899,7 +2271,11 @@
     "lng": -80.64659,
     "unitid": 206695,
     "county": "Mahoning",
-    "countyFips": "39099"
+    "countyFips": "39099",
+    "applyUrl": "https://ysu.edu/admissions/apply-to-ysu",
+    "admissionsUrl": "https://ysu.edu/admissions",
+    "aidUrl": "https://ysu.edu/node/32",
+    "netPriceUrl": "https://cfweb.cc.ysu.edu/finaid/estimator/est_estimator.cfm"
   },
   {
     "name": "Zane State College",
@@ -1919,7 +2295,11 @@
     "lng": -82.031198,
     "unitid": 204255,
     "county": "Muskingum",
-    "countyFips": "39119"
+    "countyFips": "39119",
+    "applyUrl": "https://www.zanestate.edu/apply",
+    "admissionsUrl": "https://www.zanestate.edu/admissions",
+    "aidUrl": "https://www.zanestate.edu/admissions/pay",
+    "netPriceUrl": "https://www.zanestate.edu/calculator.html"
   },
   {
     "name": "Kent State - Ashtabula",
@@ -1940,7 +2320,11 @@
     "sector": "4-Year",
     "unitid": 203447,
     "county": "Ashtabula",
-    "countyFips": "39007"
+    "countyFips": "39007",
+    "applyUrl": "https://www.kent.edu/ashtabula/apply-now",
+    "admissionsUrl": "https://www.kent.edu/ashtabula/admissions",
+    "aidUrl": "https://www.kent.edu/ashtabula/aid",
+    "netPriceUrl": "https://www.kent.edu/fbe-center/calculator"
   },
   {
     "name": "Kent State - East Liverpool",
@@ -1961,7 +2345,11 @@
     "sector": "4-Year",
     "unitid": 203456,
     "county": "Columbiana",
-    "countyFips": "39029"
+    "countyFips": "39029",
+    "applyUrl": "https://www.kent.edu/columbiana/apply-now",
+    "admissionsUrl": "https://www.kent.edu/columbiana/admissions-tuition-aid",
+    "aidUrl": "https://www.kent.edu/columbiana/financial-aid",
+    "netPriceUrl": "https://www.kent.edu/fbe-center/calculator"
   },
   {
     "name": "Kent State - Geauga",
@@ -1982,7 +2370,11 @@
     "sector": "4-Year",
     "unitid": 203526,
     "county": "Geauga",
-    "countyFips": "39055"
+    "countyFips": "39055",
+    "applyUrl": "https://www.kent.edu/geauga/apply-now",
+    "admissionsUrl": "https://www.kent.edu/geauga/admissions",
+    "aidUrl": "https://www.kent.edu/geauga/financial-aid",
+    "netPriceUrl": "https://www.kent.edu/fbe-center/calculator"
   },
   {
     "name": "Kent State - Salem",
@@ -2003,7 +2395,11 @@
     "sector": "4-Year",
     "unitid": 203492,
     "county": "Columbiana",
-    "countyFips": "39029"
+    "countyFips": "39029",
+    "applyUrl": "https://www.kent.edu/columbiana/apply-now",
+    "admissionsUrl": "https://www.kent.edu/columbiana/admissions-tuition-aid",
+    "aidUrl": "https://www.kent.edu/columbiana/financial-aid",
+    "netPriceUrl": "https://www.kent.edu/fbe-center/calculator"
   },
   {
     "name": "Kent State - Stark",
@@ -2024,7 +2420,11 @@
     "sector": "4-Year",
     "unitid": 203465,
     "county": "Stark",
-    "countyFips": "39151"
+    "countyFips": "39151",
+    "applyUrl": "https://www.kent.edu/stark/apply-now",
+    "admissionsUrl": "https://www.kent.edu/stark/admissions",
+    "aidUrl": "https://www.kent.edu/stark/financial-aid",
+    "netPriceUrl": "https://www.kent.edu/fbe-center/calculator"
   },
   {
     "name": "Kent State - Trumbull",
@@ -2045,7 +2445,11 @@
     "sector": "4-Year",
     "unitid": 203474,
     "county": "Trumbull",
-    "countyFips": "39155"
+    "countyFips": "39155",
+    "applyUrl": "https://www.kent.edu/trumbull/apply",
+    "admissionsUrl": "https://www.kent.edu/trumbull/admissions-tuition-aid",
+    "aidUrl": "https://www.kent.edu/trumbull/financial-aid",
+    "netPriceUrl": "https://www.kent.edu/fbe-center/calculator"
   },
   {
     "name": "Kent State - Tuscarawas",
@@ -2066,7 +2470,11 @@
     "sector": "4-Year",
     "unitid": 203483,
     "county": "Tuscarawas",
-    "countyFips": "39157"
+    "countyFips": "39157",
+    "applyUrl": "https://www.kent.edu/tusc/apply",
+    "admissionsUrl": "https://www.kent.edu/tusc/admissions-financial-aid",
+    "aidUrl": "https://www.kent.edu/tusc/financial-aid",
+    "netPriceUrl": "https://www.kent.edu/fbe-center/calculator"
   },
   {
     "name": "Miami University - Hamilton",
@@ -2087,7 +2495,11 @@
     "sector": "4-Year",
     "unitid": 204006,
     "county": "Butler",
-    "countyFips": "39017"
+    "countyFips": "39017",
+    "applyUrl": "https://miamioh.edu/regionals/admission",
+    "admissionsUrl": "https://miamioh.edu/regionals/admission",
+    "aidUrl": "https://miamioh.edu/regionals/tuition-financial-aid/index.html#",
+    "netPriceUrl": "https://miamioh.edu/onestop/paying-for-college/costs/net-price-calculators/index.html"
   },
   {
     "name": "Miami University - Middletown",
@@ -2108,7 +2520,11 @@
     "sector": "4-Year",
     "unitid": 204015,
     "county": "Butler",
-    "countyFips": "39017"
+    "countyFips": "39017",
+    "applyUrl": "https://miamioh.edu/regionals/admission",
+    "admissionsUrl": "https://miamioh.edu/regionals/admission",
+    "aidUrl": "https://miamioh.edu/regionals/tuition-financial-aid/index.html#",
+    "netPriceUrl": "https://miamioh.edu/onestop/paying-for-college/costs/net-price-calculators/index.html"
   },
   {
     "name": "Miami University - West Chester (VOA)",
@@ -2148,7 +2564,11 @@
     "sector": "2-Year",
     "unitid": 204662,
     "county": "Wayne",
-    "countyFips": "39169"
+    "countyFips": "39169",
+    "applyUrl": "https://ati.osu.edu/futurestudents/future-freshmen/applying-ati",
+    "admissionsUrl": "https://ati.osu.edu/futurestudents/future-freshmen",
+    "aidUrl": "https://ati.osu.edu/financial_aid",
+    "netPriceUrl": "https://sfa.osu.edu/incoming-freshmen/about-aid/net-price-calculator"
   },
   {
     "name": "Ohio State - Lima",
@@ -2169,7 +2589,11 @@
     "sector": "4-Year",
     "unitid": 204671,
     "county": "Allen",
-    "countyFips": "39003"
+    "countyFips": "39003",
+    "applyUrl": "https://lima.osu.edu/future-students/apply",
+    "admissionsUrl": "https://lima.osu.edu/future-students/admissions",
+    "aidUrl": "https://lima.osu.edu/future-students/financial-aid",
+    "netPriceUrl": "https://sfa.osu.edu/incoming-freshmen/about-aid/net-price-calculator"
   },
   {
     "name": "Ohio State - Mansfield",
@@ -2190,7 +2614,11 @@
     "sector": "4-Year",
     "unitid": 204680,
     "county": "Richland",
-    "countyFips": "39139"
+    "countyFips": "39139",
+    "applyUrl": "https://mansfield.osu.edu/future-students/apply-now/new-student",
+    "admissionsUrl": "https://mansfield.osu.edu/future-students/admissions",
+    "aidUrl": "https://mansfield.osu.edu/future-students/financial-aid",
+    "netPriceUrl": "https://sfa.osu.edu/incoming-freshmen/about-aid/net-price-calculator"
   },
   {
     "name": "Ohio State - Marion",
@@ -2211,7 +2639,11 @@
     "sector": "4-Year",
     "unitid": 204699,
     "county": "Marion",
-    "countyFips": "39101"
+    "countyFips": "39101",
+    "applyUrl": "https://undergrad.osu.edu/apply",
+    "admissionsUrl": "https://osumarion.osu.edu/future-students",
+    "aidUrl": "https://osumarion.osu.edu/future-students/financial-aid",
+    "netPriceUrl": "https://sfa.osu.edu/incoming-freshmen/about-aid/net-price-calculator"
   },
   {
     "name": "Ohio State - Newark",
@@ -2232,7 +2664,11 @@
     "sector": "4-Year",
     "unitid": 204705,
     "county": "Licking",
-    "countyFips": "39089"
+    "countyFips": "39089",
+    "applyUrl": "https://newark.osu.edu/future-students/apply",
+    "admissionsUrl": "https://newark.osu.edu/future-students/admissions",
+    "aidUrl": "https://newark.osu.edu/paying-college/student-financial-services",
+    "netPriceUrl": "https://sfa.osu.edu/incoming-freshmen/about-aid/net-price-calculator"
   },
   {
     "name": "Ohio University - Chillicothe",
@@ -2253,7 +2689,11 @@
     "sector": "4-Year",
     "unitid": 204820,
     "county": "Ross",
-    "countyFips": "39141"
+    "countyFips": "39141",
+    "applyUrl": "https://admissions.ohio.edu/portal/application",
+    "admissionsUrl": "https://www.ohio.edu/chillicothe/admissions",
+    "aidUrl": "https://www.ohio.edu/financialaid",
+    "netPriceUrl": "https://npc.collegeboard.org/app/ohio"
   },
   {
     "name": "Ohio University - Eastern",
@@ -2274,7 +2714,11 @@
     "sector": "4-Year",
     "unitid": 204802,
     "county": "Belmont",
-    "countyFips": "39013"
+    "countyFips": "39013",
+    "applyUrl": "https://admissions.ohio.edu/portal/application",
+    "admissionsUrl": "https://www.ohio.edu/eastern/admissions",
+    "aidUrl": "https://www.ohio.edu/financial-aid",
+    "netPriceUrl": "https://npc.collegeboard.org/app/ohio"
   },
   {
     "name": "Ohio University - Lancaster",
@@ -2295,7 +2739,11 @@
     "sector": "4-Year",
     "unitid": 204848,
     "county": "Fairfield",
-    "countyFips": "39045"
+    "countyFips": "39045",
+    "applyUrl": "https://admissions.ohio.edu/portal/application",
+    "admissionsUrl": "https://www.ohio.edu/lancaster/admissions",
+    "aidUrl": "https://www.ohio.edu/financial-aid",
+    "netPriceUrl": "https://npc.collegeboard.org/app/ohio"
   },
   {
     "name": "Ohio University - Southern",
@@ -2316,7 +2764,11 @@
     "sector": "4-Year",
     "unitid": 204839,
     "county": "Lawrence",
-    "countyFips": "39087"
+    "countyFips": "39087",
+    "applyUrl": "https://admissions.ohio.edu/portal/application",
+    "admissionsUrl": "https://www.ohio.edu/southern/admissions",
+    "aidUrl": "https://www.ohio.edu/financial-aid",
+    "netPriceUrl": "https://npc.collegeboard.org/app/ohio"
   },
   {
     "name": "Ohio University - Zanesville",
@@ -2337,7 +2789,11 @@
     "sector": "4-Year",
     "unitid": 204866,
     "county": "Muskingum",
-    "countyFips": "39119"
+    "countyFips": "39119",
+    "applyUrl": "https://admissions.ohio.edu/portal/application",
+    "admissionsUrl": "https://www.ohio.edu/zanesville/admissions",
+    "aidUrl": "https://www.ohio.edu/financial-aid",
+    "netPriceUrl": "https://npc.collegeboard.org/app/ohio"
   },
   {
     "name": "Wright State - Lake Campus",
@@ -2358,6 +2814,10 @@
     "sector": "4-Year",
     "unitid": 206613,
     "county": "Mercer",
-    "countyFips": "39107"
+    "countyFips": "39107",
+    "applyUrl": "https://go.wright.edu/portal/applytoday",
+    "admissionsUrl": "https://lake.wright.edu/admissions",
+    "aidUrl": "https://lake.wright.edu/tuition-and-aid",
+    "netPriceUrl": "https://www.wright.edu/enrollment-services/forms-and-resources/cost-estimator"
   }
 ]

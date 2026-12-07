@@ -62,8 +62,8 @@ From `C:\projects\Statehouse\design\how-this-fleet-goes-wrong.md`:
 
 - `react-app/src/data/institutions.json` is hand-kept for **which** institutions exist and their
   name, type, control, sector, address and website. `tools/build-data.py` owns `lat`, `lng`,
-  `unitid`, `county`, `countyFips`, `hbcu` (newest IPEDS directory file) and `enrollment`, `enrYear`
-  (newest IPEDS fall enrollment file). Never hand-edit those eight; change `tools/ipeds-crosswalk.csv` (institution -> UNITID) and re-run.
+  `unitid`, `county`, `countyFips`, `hbcu`, `applyUrl`, `admissionsUrl`, `aidUrl`, `netPriceUrl` (newest IPEDS directory file) and `enrollment`, `enrYear`
+  (newest IPEDS fall enrollment file). Never hand-edit those; change `tools/ipeds-crosswalk.csv` (institution -> UNITID) and re-run.
 - Data refresh: `python tools\fetch-ipeds.py` (downloads to the git-ignored
   `SourceData/ipeds/raw/`; run it on lvp-01, the session shell may not reach nces.ed.gov), then
   `python tools\build-data.py` (report), then `--apply`. To add an institution: add its row to

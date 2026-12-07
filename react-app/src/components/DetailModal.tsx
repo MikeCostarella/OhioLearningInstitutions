@@ -172,6 +172,34 @@ export default function DetailModal({ institution, onClose, onGoToMap, programs,
             </div>
           )}
 
+          {(inst.applyUrl || inst.admissionsUrl || inst.aidUrl || inst.netPriceUrl) && (
+            <div className="next-steps">
+              <div className="modal-field-label">Next steps (the school&rsquo;s own pages)</div>
+              <div className="modal-actions">
+                {inst.applyUrl && (
+                  <a href={inst.applyUrl} target="_blank" rel="noopener" className="modal-link-btn btn-goto" title="Open this school’s online application (new tab)">
+                    Apply
+                  </a>
+                )}
+                {inst.admissionsUrl && (
+                  <a href={inst.admissionsUrl} target="_blank" rel="noopener" className="modal-link-btn btn-primary" title="Open this school’s admissions page: requirements, deadlines, visits (new tab)">
+                    Admissions
+                  </a>
+                )}
+                {inst.aidUrl && (
+                  <a href={inst.aidUrl} target="_blank" rel="noopener" className="modal-link-btn btn-primary" title="Open this school’s financial aid page (new tab)">
+                    Financial aid
+                  </a>
+                )}
+                {inst.netPriceUrl && (
+                  <a href={inst.netPriceUrl} target="_blank" rel="noopener" className="modal-link-btn btn-primary" title="Open this school’s net price calculator: an estimate of what you would pay, from your own family’s numbers (new tab)">
+                    Your price estimate
+                  </a>
+                )}
+              </div>
+            </div>
+          )}
+
           <hr className="modal-divider" />
           <div className="modal-actions">
             {inst.website && (

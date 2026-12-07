@@ -74,7 +74,9 @@ STATE = "OH"
 LEVEL = {"1": "4-Year", "2": "2-Year", "3": "Less than 2-Year"}   # ICLEVEL
 CONTROL = {"1": "Public", "2": "Private", "3": "Private"}          # CONTROL (3 = for-profit)
 # Fields this script owns; they go right after lng, in this order.
-ADDED = ["unitid", "county", "countyFips", "hbcu"]
+ADDED = ["unitid", "county", "countyFips", "hbcu", "applyUrl", "admissionsUrl", "aidUrl", "netPriceUrl"]
+# The school's own pages for a prospective student, as it reported them to IPEDS (directory file).
+LINKS = {"applyUrl": "APPLURL", "admissionsUrl": "ADMINURL", "aidUrl": "FAIDURL", "netPriceUrl": "NPRICURL"}
 
 
 def newest_hd() -> tuple[int, Path]:
@@ -446,6 +448,7 @@ def web(addr: str) -> str:
     addr = addr.strip().rstrip("/")
     if not addr:
         return ""
+    addr = addr.replace(" ", "%20")
     return addr if addr.lower().startswith("http") else "https://" + addr
 
 
@@ -575,6 +578,10 @@ def main() -> None:
         counties.add(new["countyFips"])
         if rec["HBCU"].strip() == "1":
             new["hbcu"] = True
+        for key, col in LINKS.items():
+            url = web(rec.get(col, ""))
+            if url:
+                new[key] = url
         level = LEVEL.get(rec["ICLEVEL"].strip(), "")
         if not new.get("sector") and level:
             new["sector"] = level
