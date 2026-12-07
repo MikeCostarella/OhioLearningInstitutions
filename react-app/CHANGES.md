@@ -357,3 +357,6 @@ the results, a school's dialog, Filters, the map and two reports.
 - **Search boxes use 16px type on a phone** so iOS does not zoom the page.
 - **Field search results** put the school and award counts under the name.
 - **Report tables** keep their first column in view while scrolling sideways.
+- **Legend and Totals follow the window:** they collapse when it is narrowed
+  past the phone width and open again when widened (they used to keep
+  whatever state the page loaded with).
