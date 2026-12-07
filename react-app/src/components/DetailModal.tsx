@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { UPDATE_RECIPIENT_EMAIL } from '../config/contact';
 import EnrollmentTrend from './EnrollmentTrend';
+import ProgramsSection from './ProgramsSection';
+import type { FieldChoice, Programs } from '../data/programs';
 import type { FeatureCollection } from 'geojson';
 import type { Institution } from '../types';
 import { TYPE_BADGE_COLOR, CONTROL_COLOR } from '../utils/icons';
@@ -11,9 +13,12 @@ interface DetailModalProps {
   institution: Institution | null;
   onClose: () => void;
   onGoToMap: (inst: Institution) => void;
+  programs: Programs | null;
+  field: FieldChoice | null;
+  level: number | null;
 }
 
-export default function DetailModal({ institution, onClose, onGoToMap }: DetailModalProps) {
+export default function DetailModal({ institution, onClose, onGoToMap, programs, field, level }: DetailModalProps) {
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.key === 'Escape') onClose();
@@ -131,6 +136,7 @@ export default function DetailModal({ institution, onClose, onGoToMap }: DetailM
             </div>
           )}
           <EnrollmentTrend inst={inst} />
+          <ProgramsSection key={inst.name} inst={inst} programs={programs} field={field} level={level} />
           {inst.parentUniversity && (
             <div className="modal-row">
               <div className="modal-field">

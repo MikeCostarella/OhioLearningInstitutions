@@ -72,6 +72,12 @@ From `C:\projects\Statehouse\design\how-this-fleet-goes-wrong.md`:
   chart and the Enrollment change report) is written entirely by `tools/build-data.py` from every
   `EF<year>A.zip` on disk. To start a school's series later than the first year, add a row to
   `tools/enrollment-history-notes.csv` with the reason; never edit the JSON.
+- `react-app/src/data/programs.json` (awards by field of study and level, for the Field of study
+  filter, the dialog's programs section and the Fields of study report) is written entirely by
+  `tools/build-data.py` from the newest IPEDS Completions file (`C<year>_A.zip`, first majors only,
+  CIP 99 totals left out); field names come from that file's dictionary. Never edit the JSON. It is
+  loaded with a dynamic import (`src/data/programs.ts`), so it stays out of the first bundle. A count
+  is awards made that year, not proof a program exists or not: say "awards", never "offers".
 - `react-app/src/data/neighbors.json` (out-of-state schools within 25 miles of Ohio) is written
   entirely by `tools/build-data.py`; never edit it. To drop a school, add its UNITID to
   `tools/neighbors-exclude.csv`. Neighbors are context only: keep them out of every Ohio count.

@@ -9,6 +9,7 @@ import { findJurisdiction } from '../utils/geo';
 import { exportRowsCSV } from '../utils/csv';
 import { REPORTS, type ReportId } from '../routes';
 import SortableTable, { type Column } from './SortableTable';
+import { fieldOptions, type FieldChoice, type FieldOption, type Programs } from '../data/programs';
 
 interface ReportsViewProps {
   /** The institutions passing the menu's filters. */
@@ -22,6 +23,13 @@ interface ReportsViewProps {
   /** Whether the map's out-of-state layer is on, and its switch. */
   showNeighbors: boolean;
   onToggleNeighbors: () => void;
+  /** Fields of study by school; null until loaded. */
+  programs: Programs | null;
+  /** The filtered schools before any field-of-study filter. */
+  fieldInstitutions: Institution[];
+  level: number | null;
+  /** A field was clicked in the Fields of study report. */
+  onPickField: (choice: FieldChoice) => void;
 }
 
 interface CountyRow {
@@ -66,6 +74,10 @@ export default function ReportsView({
   onSelectNeighbor,
   showNeighbors,
   onToggleNeighbors,
+  programs,
+  fieldInstitutions,
+  level,
+  onPickField,
 }: ReportsViewProps) {
   const meta = REPORTS.find((r) => r.id === report) ?? REPORTS[0];
 
@@ -210,6 +222,18 @@ export default function ReportsView({
     },
   ];
 
+  // ── Fields of study ──
+  const fieldRows = useMemo<FieldOption[]>(
+    () => (programs ? fieldOptions(programs, fieldInstitutions, level).filter((o) => o.kind === 'field') : []),
+    [programs, fieldInstitutions, level]
+  );
+  const fieldColumns: Column<FieldOption>[] = [
+    { key: 'label', label: 'Field of study', value: (o) => o.label },
+    { key: 'area', label: 'Area', value: (o) => o.area },
+    { key: 'schools', label: 'Schools', value: (o) => o.schools, numeric: true },
+    { key: 'awards', label: programs ? `Awards ${programs.year}` : 'Awards', value: (o) => o.awards, numeric: true },
+  ];
+
   // ── Near Ohio (out of state) ── (not affected by the Ohio filters)
   const neighborColumns: Column<Neighbor>[] = [
     { key: 'name', label: 'Institution', value: (n) => n.name },
@@ -233,7 +257,7 @@ export default function ReportsView({
     return [...counts.entries()].sort((a, b) => b[1] - a[1]);
   }, []);
 
-  const filtered = meta.id !== 'neighbors' && institutions.length !== totalCount;
+  const filtered = meta.id !== 'neighbors' && meta.id !== 'fields' && institutions.length !== totalCount;
 
   return (
     <div id="reports-view">
@@ -263,7 +287,7 @@ export default function ReportsView({
             type="button"
             className="report-export"
             title="Download this report as a CSV file that opens in Excel"
-            disabled={meta.id === 'counties' && !countyData}
+            disabled={(meta.id === 'counties' && !countyData) || (meta.id === 'fields' && !programs)}
             onClick={() => {
               if (meta.id === 'counties' && countyData) {
                 toCsv('ohio-learning-institutions-by-county.csv', countyColumns, countyData.list);
@@ -273,6 +297,8 @@ export default function ReportsView({
                 toCsv('ohio-learning-institutions-by-enrollment.csv', rankColumns, rankRows);
               } else if (meta.id === 'change') {
                 toCsv('ohio-learning-institutions-enrollment-change.csv', changeColumns, changeData.rows);
+              } else if (meta.id === 'fields') {
+                toCsv('ohio-fields-of-study.csv', fieldColumns, fieldRows);
               } else if (meta.id === 'neighbors') {
                 toCsv('colleges-near-ohio-out-of-state.csv', neighborColumns, neighbors);
               }
@@ -359,6 +385,31 @@ export default function ReportsView({
             </p>
           </>
         )}
+
+        {meta.id === 'fields' &&
+          (programs ? (
+            <>
+              <p className="report-summary">
+                <strong>{fieldRows.length}</strong> fields of study and{' '}
+                <strong>{fieldRows.reduce((s, o) => s + o.awards, 0).toLocaleString()}</strong>{' '}
+                {level !== null ? `${programs.levels[level]} ` : ''}awards in {programs.year}, across{' '}
+                {fieldInstitutions.length} institutions
+                {fieldInstitutions.length !== totalCount ? ' (the other filters are on)' : ''}. Click a field to
+                list the schools that award it.
+              </p>
+              <SortableTable
+                caption={`Fields of study by awards, ${programs.year}`}
+                columns={fieldColumns}
+                rows={fieldRows}
+                rowKey={(o) => o.code}
+                initialSort={{ key: 'awards', dir: 'desc' }}
+                onRowClick={(o) => onPickField({ code: o.code, label: o.label })}
+                rowHint={(o) => `List the ${o.schools} schools that award ${o.label}`}
+              />
+            </>
+          ) : (
+            <p className="report-note">Loading fields of study&hellip;</p>
+          ))}
 
         {meta.id === 'neighbors' && (
           <>

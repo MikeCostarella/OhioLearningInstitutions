@@ -120,3 +120,15 @@ To update to a newer Census vintage, re-fetch the `cb_YYYY_39_*` files, re-run
 the same simplify + normalize steps, and replace the files in
 `public/boundaries/`. The property schema must stay `name` / `type` /
 `labelLat` / `labelLon` for the app and jurisdiction lookup to keep working.
+
+## Fields of study (IPEDS Completions)
+
+- **Source:** NCES IPEDS Completions, file `C2025_A` (awards conferred July 1 2024 to June 30 2025),
+  with `C2025_A_Dict` for the field (CIP) names. Fetched by `tools/fetch-ipeds.py`.
+- **Built by:** `tools/build-data.py` into `react-app/src/data/programs.json`.
+- **Rules:** first majors only (`MAJORNUM` 1); the CIP 99 grand-total rows are left out; award
+  levels are grouped into six (Certificate, Associate, Bachelor's, Master's, Doctoral, Graduate
+  certificate).
+- **Limits:** a count is awards made, not enrollment and not a list of programs offered. A new or
+  small program can show none. Miami University - West Chester has no IPEDS record, so no programs.
+- **Refresh:** yearly, when NCES posts the next Completions file (fall).

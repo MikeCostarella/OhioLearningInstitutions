@@ -14,6 +14,7 @@ import YouAreHereDetail from './components/YouAreHereDetail';
 import { TABS, parseHash, routeHash, type AppView, type ReportId, type Route } from './routes';
 import Footer from './components/Footer';
 import { institutions, neighbors } from './data';
+import { loadPrograms, awardsAt, type Programs } from './data/programs';
 import { exportInstitutionsCSV } from './utils/csv';
 import { findJurisdiction } from './utils/geo';
 import { loadBoundary, BOUNDARY_LAYERS } from './data/boundaries';
@@ -26,6 +27,8 @@ function defaultFilters(): Filters {
     types: new Set(ALL_TYPES),
     controls: new Set(ALL_CONTROLS),
     county: null,
+    field: null,
+    level: null,
   };
 }
 
@@ -89,7 +92,37 @@ export default function App() {
     typeof window !== 'undefined' &&
     window.matchMedia('(max-width: 760px)').matches;
 
+  // Fields of study by school: a large file, fetched once after first paint.
+  const [programs, setPrograms] = useState<Programs | null>(null);
+  useEffect(() => {
+    let alive = true;
+    loadPrograms()
+      .then((p) => {
+        if (alive) setPrograms(p);
+      })
+      .catch(() => {
+        /* offline with no cached copy: the field-of-study filter stays disabled */
+      });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const studyOn = filters.field !== null || filters.level !== null;
   const visible = useMemo(
+    () =>
+      institutions.filter(
+        (i) =>
+          filters.types.has(i.type) &&
+          filters.controls.has(i.control) &&
+          (filters.county === null || i.county === filters.county) &&
+          (!studyOn || (programs !== null && awardsAt(programs, i, filters.field, filters.level) > 0))
+      ),
+    [filters, programs, studyOn]
+  );
+  // The same schools before the field-of-study filter: what the Fields of
+  // study report ranks, so picking a field there does not empty the report.
+  const visibleAnyField = useMemo(
     () =>
       institutions.filter(
         (i) =>
@@ -206,6 +239,7 @@ export default function App() {
         onReset={() => setFilters(defaultFilters())}
         shown={visible.length}
         total={institutions.length}
+        programs={programs}
       />
 
       <div id="content">
@@ -235,6 +269,9 @@ export default function App() {
             institutions={visible}
             onSelect={setSelected}
             onExport={exportInstitutionsCSV}
+            programs={programs}
+            field={filters.field}
+            level={filters.level}
           />
         )}
         {view === 'reports' && (
@@ -247,6 +284,13 @@ export default function App() {
             onSelectNeighbor={setSelectedNeighbor}
             showNeighbors={showNeighbors}
             onToggleNeighbors={() => setShowNeighbors((s) => !s)}
+            programs={programs}
+            fieldInstitutions={visibleAnyField}
+            level={filters.level}
+            onPickField={(choice) => {
+              setFilters({ ...filters, field: choice });
+              setView('list');
+            }}
           />
         )}
 
@@ -319,6 +363,9 @@ export default function App() {
         institution={selected}
         onClose={() => setSelected(null)}
         onGoToMap={handleGoToMap}
+        programs={programs}
+        field={filters.field}
+        level={filters.level}
       />
 
       <YouAreHereDetail

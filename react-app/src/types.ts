@@ -62,6 +62,10 @@ export interface Filters {
   controls: Set<Control>;
   /** One county by name, or null for all of Ohio. */
   county: string | null;
+  /** A field of study (or whole area) the school must award in, or null. */
+  field: { code: string; label: string } | null;
+  /** Index into the programs file's `levels` (Associate, Bachelor's, ...), or null for any. */
+  level: number | null;
 }
 
 export const ALL_TYPES: InstitutionType[] = [

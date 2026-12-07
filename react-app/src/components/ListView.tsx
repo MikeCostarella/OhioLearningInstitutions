@@ -2,12 +2,17 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Institution } from '../types';
 import { TYPE_BADGE_COLOR, CONTROL_COLOR } from '../utils/icons';
 import SortableTable, { type Column } from './SortableTable';
+import { awardsAt, type FieldChoice, type Programs } from '../data/programs';
 
 interface ListViewProps {
   institutions: Institution[];
   onSelect: (inst: Institution) => void;
   /** Download the rows now listed (after the filters and the search) as CSV. */
   onExport: (rows: Institution[]) => void;
+  /** Fields of study by school, and the field/level filter that is on (if any). */
+  programs: Programs | null;
+  field: FieldChoice | null;
+  level: number | null;
 }
 
 // Same breakpoint as the CSS: above it the list is a sortable table, at or
@@ -64,9 +69,22 @@ const COLUMNS: Column<Institution>[] = [
   },
 ];
 
-export default function ListView({ institutions, onSelect, onExport }: ListViewProps) {
+export default function ListView({ institutions, onSelect, onExport, programs, field, level }: ListViewProps) {
   const [query, setQuery] = useState('');
   const wide = useIsWide();
+
+  // With a field of study or level picked, show how many awards each school
+  // made in it and rank by that: the answer to "where can I study this?".
+  const studyOn = programs !== null && (field !== null || level !== null);
+  const awardsOf = (i: Institution) => (programs ? awardsAt(programs, i, field, level) : 0);
+  const awardsLabel = programs ? `Awards ${programs.year}` : 'Awards';
+  const columns: Column<Institution>[] = studyOn
+    ? [
+        COLUMNS[0],
+        { key: 'awards', label: awardsLabel, value: awardsOf, numeric: true },
+        ...COLUMNS.slice(1),
+      ]
+    : COLUMNS;
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -106,11 +124,12 @@ export default function ListView({ institutions, onSelect, onExport }: ListViewP
       {wide ? (
         <div className="list-table-card">
           <SortableTable
+            key={studyOn ? 'by-awards' : 'by-name'}
             caption="Ohio learning institutions"
-            columns={COLUMNS}
+            columns={columns}
             rows={filtered}
             rowKey={(i) => i.name}
-            initialSort={{ key: 'name', dir: 'asc' }}
+            initialSort={studyOn ? { key: 'awards', dir: 'desc' } : { key: 'name', dir: 'asc' }}
             onRowClick={onSelect}
             rowHint={(i) => `Open details for ${i.name}`}
           />
@@ -128,6 +147,7 @@ export default function ListView({ institutions, onSelect, onExport }: ListViewP
             <div className="meta-line">
               {inst.city}, {inst.state} {inst.zip}
               {inst.enrollment ? ` • ${inst.enrollment.toLocaleString()} students` : ''}
+              {studyOn ? ` • ${awardsOf(inst).toLocaleString()} awards` : ''}
             </div>
             <div className="badges">
               <span className="badge" style={{ background: TYPE_BADGE_COLOR[inst.type] }}>

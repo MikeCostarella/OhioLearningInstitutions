@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { ALL_TYPES, ALL_CONTROLS } from '../types';
 import type { Filters, InstitutionType, Control } from '../types';
 import { TYPE_BADGE_COLOR, CONTROL_COLOR } from '../utils/icons';
-import { COUNTIES } from '../data';
+import { COUNTIES, institutions } from '../data';
+import type { Programs } from '../data/programs';
+import FieldPicker from './FieldPicker';
 
 interface FilterBarProps {
   filters: Filters;
@@ -10,6 +12,8 @@ interface FilterBarProps {
   onReset: () => void;
   shown: number;
   total: number;
+  /** Fields of study by school; null until the file has loaded. */
+  programs: Programs | null;
 }
 
 /**
@@ -18,13 +22,15 @@ interface FilterBarProps {
  * one off; Clear all turns them all off. The Legend's check boxes on the Map
  * tab change the same filters.
  */
-export default function FilterBar({ filters, onChange, onReset, shown, total }: FilterBarProps) {
+export default function FilterBar({ filters, onChange, onReset, shown, total, programs }: FilterBarProps) {
   const [open, setOpen] = useState(false);
 
   const typesOn = filters.types.size < ALL_TYPES.length;
   const controlsOn = filters.controls.size < ALL_CONTROLS.length;
   const countyOn = filters.county !== null;
-  const anyOn = typesOn || controlsOn || countyOn;
+  const fieldOn = filters.field !== null;
+  const levelOn = filters.level !== null;
+  const anyOn = typesOn || controlsOn || countyOn || fieldOn || levelOn;
 
   function toggleType(t: InstitutionType) {
     const types = new Set(filters.types);
@@ -49,7 +55,8 @@ export default function FilterBar({ filters, onChange, onReset, shown, total }: 
     onChange({ ...filters, controls: controls.size ? controls : new Set(ALL_CONTROLS) });
   }
 
-  const onCount = (typesOn ? 1 : 0) + (controlsOn ? 1 : 0) + (countyOn ? 1 : 0);
+  const onCount =
+    (typesOn ? 1 : 0) + (controlsOn ? 1 : 0) + (countyOn ? 1 : 0) + (fieldOn ? 1 : 0) + (levelOn ? 1 : 0);
 
   return (
     <div className="filter-bar">
@@ -59,7 +66,7 @@ export default function FilterBar({ filters, onChange, onReset, shown, total }: 
           className={`filter-toggle ${open ? 'open' : ''}`}
           aria-expanded={open}
           aria-controls="filter-panel"
-          title={open ? 'Hide the filter choices' : 'Show the filter choices: county, institution type and control'}
+          title={open ? 'Hide the filter choices' : 'Show the filter choices: field of study, degree level, county, institution type and control'}
           onClick={() => setOpen((o) => !o)}
         >
           <span className="filter-chevron" aria-hidden="true">&#9656;</span>
@@ -92,6 +99,32 @@ export default function FilterBar({ filters, onChange, onReset, shown, total }: 
                 </button>
               </span>
             ))}
+          {fieldOn && (
+            <span className="filter-chip">
+              Studying: {filters.field!.code.length === 2 ? `All ${filters.field!.label}` : filters.field!.label}
+              <button
+                type="button"
+                aria-label="Remove the field of study"
+                title="Show schools whatever they teach"
+                onClick={() => onChange({ ...filters, field: null })}
+              >
+                &#10005;
+              </button>
+            </span>
+          )}
+          {levelOn && (
+            <span className="filter-chip">
+              Level: {programs?.levels[filters.level!] ?? ''}
+              <button
+                type="button"
+                aria-label="Remove the degree level"
+                title="Show every degree level"
+                onClick={() => onChange({ ...filters, level: null })}
+              >
+                &#10005;
+              </button>
+            </span>
+          )}
           {countyOn && (
             <span className="filter-chip">
               {filters.county} County
@@ -119,6 +152,37 @@ export default function FilterBar({ filters, onChange, onReset, shown, total }: 
 
       {open && (
         <div className="filter-panel" id="filter-panel">
+          <div className="filter-group filter-group-wide">
+            <label className="filter-group-title" htmlFor="filter-field">
+              Field of study
+            </label>
+            <FieldPicker
+              programs={programs}
+              institutions={institutions}
+              level={filters.level}
+              onPick={(choice) => onChange({ ...filters, field: { code: choice.code, label: choice.label } })}
+            />
+          </div>
+          <div className="filter-group">
+            <label className="filter-group-title" htmlFor="filter-level">
+              Degree level
+            </label>
+            <select
+              id="filter-level"
+              className="filter-select"
+              title="Show only schools that awarded this level of degree or certificate"
+              disabled={!programs}
+              value={filters.level ?? ''}
+              onChange={(e) => onChange({ ...filters, level: e.target.value === '' ? null : Number(e.target.value) })}
+            >
+              <option value="">Any level</option>
+              {(programs?.levels ?? []).map((name, i) => (
+                <option key={name} value={i}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </div>
           <div className="filter-group">
             <label className="filter-group-title" htmlFor="filter-county">
               County

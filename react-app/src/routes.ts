@@ -1,9 +1,9 @@
 // URL routes (fleet standard): every tab and report is reachable by URL.
 //   #/view/map   #/view/list   #/view/reports
-//   #/report/counties   #/report/types   #/report/largest   #/report/change   #/report/neighbors
+//   #/report/counties   #/report/types   #/report/largest   #/report/change   #/report/fields   #/report/neighbors
 
 export type AppView = 'map' | 'list' | 'reports';
-export type ReportId = 'counties' | 'types' | 'largest' | 'change' | 'neighbors';
+export type ReportId = 'counties' | 'types' | 'largest' | 'change' | 'fields' | 'neighbors';
 
 export interface Route {
   view: AppView;
@@ -37,6 +37,12 @@ export const REPORTS: { id: ReportId; label: string; blurb: string }[] = [
     label: 'Enrollment change',
     blurb:
       'Fall enrollment at each institution in the first and latest years on file, with the change. Click a row for its details and year-by-year chart.',
+  },
+  {
+    id: 'fields',
+    label: 'Fields of study',
+    blurb:
+      'Every field Ohio\u2019s institutions awarded degrees or certificates in last year, with how many schools and how many awards. Click a field to list the schools.',
   },
   {
     id: 'neighbors',

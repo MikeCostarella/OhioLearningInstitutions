@@ -248,3 +248,24 @@ Brought the app up to the required checks in `FleetStandards/STANDARDS.md`.
   from every `EF<year>A` file on disk. `tools/enrollment-history-notes.csv` is
   the hand-kept list of series that must start late (Antioch University: IPEDS
   shows 14 students in 2019 and no 2020 row, so its series starts in 2021).
+
+## Fields of Study (Dec 6 2026)
+
+- **Field of study filter:** a search box at the top of Filters ("nursing",
+  "welding", "comput") lists matching fields with how many schools award them
+  and how many awards; a whole area ("All Computer and Information Sciences")
+  can be picked too. Picking one filters the Map, List and Reports to the
+  schools that awarded in it. A **Degree level** select narrows to
+  Certificate, Associate, Bachelor's, Master's, Doctoral or Graduate
+  certificate. Both show as chips.
+- **List:** with a field or level picked, an "Awards 2024-25" column appears
+  and the table opens sorted by it, largest first.
+- **Institution dialog:** total awards for the year, the answer for the picked
+  field (by level), the six largest fields, and "Show all".
+- **New report "Fields of study"** (`#/report/fields`): every field with its
+  area, number of schools and awards; sortable, CSV export; a row filters the
+  List to that field.
+- **Data:** `tools/build-data.py` writes `src/data/programs.json` from the
+  IPEDS Completions file (`C2025_A`, awards July 2024 to June 2025, first
+  majors only). 116 institutions, 933 fields, 7,402 field-and-level rows,
+  148,344 awards. The file is loaded on demand, not in the first bundle.

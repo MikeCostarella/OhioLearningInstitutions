@@ -33,6 +33,10 @@ fall headcount for every EF<year>A file on disk (the trend chart and the
 Enrollment change report). tools/enrollment-history-notes.csv is the hand-kept
 list of series to start later than the first year, with the reason.
 
+And react-app/src/data/programs.json: the degrees and certificates each
+institution awarded, by field of study and level, from the newest completions
+file (C<year>_A) and its dictionary (for the field names).
+
 It reads the newest HD<year>.zip in SourceData\\ipeds\\raw\\ (fetch it first with
 tools\\fetch-ipeds.py). Standard library only.
 """
@@ -44,6 +48,7 @@ import json
 import math
 import re
 import sys
+import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
@@ -53,6 +58,7 @@ CROSSWALK = ROOT / "tools" / "ipeds-crosswalk.csv"
 INSTITUTIONS = ROOT / "react-app" / "src" / "data" / "institutions.json"
 NEIGHBORS = ROOT / "react-app" / "src" / "data" / "neighbors.json"
 NEIGHBORS_EXCLUDE = ROOT / "tools" / "neighbors-exclude.csv"
+PROGRAMS = ROOT / "react-app" / "src" / "data" / "programs.json"
 HISTORY = ROOT / "react-app" / "src" / "data" / "enrollment-history.json"
 HISTORY_NOTES = ROOT / "tools" / "enrollment-history-notes.csv"
 BOUNDARIES = ROOT / "react-app" / "public" / "boundaries"
@@ -114,6 +120,135 @@ def newest_fall_enrollment() -> tuple[int, dict[str, int]]:
         if r["EFALEVEL"].strip() == "1" and r["EFTOTLT"].strip():
             totals[r["UNITID"].strip()] = int(r["EFTOTLT"])
     return year, totals
+
+
+# Award levels (AWLEVEL) grouped the way a prospective student thinks of them.
+# Index in LEVELS is what programs.json stores.
+LEVELS = ["Certificate", "Associate", "Bachelor's", "Master's", "Doctoral", "Graduate certificate"]
+LEVEL_OF = {
+    "20": 0, "21": 0, "2": 0, "4": 0,   # undergraduate certificates of any length
+    "3": 1,                             # associate's degree
+    "5": 2,                             # bachelor's degree
+    "7": 3,                             # master's degree
+    "17": 4, "18": 4, "19": 4,          # doctor's degrees
+    "6": 5, "8": 5,                     # postbaccalaureate and post-master's certificates
+}
+
+# CIP 2020 two-digit series. The dictionary names the six-digit fields but not
+# the series, so the series titles are kept here (shortened for display).
+CIP_FAMILIES = {
+    "01": "Agriculture", "03": "Natural Resources and Conservation", "04": "Architecture",
+    "05": "Area, Ethnic, Cultural and Gender Studies", "09": "Communication and Journalism",
+    "10": "Communications Technologies", "11": "Computer and Information Sciences",
+    "12": "Culinary, Entertainment and Personal Services", "13": "Education", "14": "Engineering",
+    "15": "Engineering Technologies", "16": "Foreign Languages and Linguistics",
+    "19": "Family and Consumer Sciences", "22": "Legal Professions and Studies",
+    "23": "English Language and Literature", "24": "Liberal Arts and General Studies",
+    "25": "Library Science", "26": "Biological and Biomedical Sciences", "27": "Mathematics and Statistics",
+    "28": "Military Science and Leadership", "29": "Military Technologies",
+    "30": "Multi/Interdisciplinary Studies", "31": "Parks, Recreation, Fitness and Kinesiology",
+    "38": "Philosophy and Religious Studies", "39": "Theology and Religious Vocations",
+    "40": "Physical Sciences", "41": "Science Technologies", "42": "Psychology",
+    "43": "Law Enforcement, Firefighting and Protective Services",
+    "44": "Public Administration and Social Services", "45": "Social Sciences", "46": "Construction Trades",
+    "47": "Mechanic and Repair Technologies", "48": "Precision Production",
+    "49": "Transportation and Materials Moving", "50": "Visual and Performing Arts",
+    "51": "Health Professions", "52": "Business, Management and Marketing", "54": "History",
+    "60": "Health Professions Residency Programs", "61": "Medical Residency Programs",
+}
+
+
+def read_dictionary_labels(dict_zip: Path, varname: str) -> dict[str, str]:
+    """CodeValue -> label for one variable, from the Frequencies sheet of an
+    IPEDS dictionary workbook (an .xlsx inside the _Dict.zip). Standard library
+    only: an .xlsx is a zip of XML."""
+    ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    with zipfile.ZipFile(dict_zip) as outer:
+        xlsx = next(n for n in outer.namelist() if n.lower().endswith(".xlsx"))
+        book = zipfile.ZipFile(io.BytesIO(outer.read(xlsx)))
+    strings = ["".join(t.text or "" for t in si.iter(ns + "t")) for si in ET.fromstring(book.read("xl/sharedStrings.xml"))]
+    labels: dict[str, str] = {}
+    for name in sorted(n for n in book.namelist() if n.startswith("xl/worksheets/sheet")):
+        rows = []
+        for row in ET.fromstring(book.read(name)).iter(ns + "row"):
+            cells = []
+            for c in row:
+                v = c.find(ns + "v")
+                if c.get("t") == "s" and v is not None:
+                    cells.append(strings[int(v.text)])
+                elif c.get("t") == "inlineStr":
+                    cells.append("".join(t.text or "" for t in c.iter(ns + "t")))
+                else:
+                    cells.append(v.text if v is not None else "")
+            rows.append(cells)
+        if not rows:
+            continue
+        head = [c.lower() for c in rows[0]]
+        if "codevalue" in head and "valuelabel" in head and "varname" in head:
+            vi, ci, li = head.index("varname"), head.index("codevalue"), head.index("valuelabel")
+            for r in rows[1:]:
+                if len(r) > max(vi, ci, li) and r[vi] == varname:
+                    labels[r[ci].strip()] = r[li].strip()
+    return labels
+
+
+def build_programs(unitids: list[str]) -> dict | None:
+    """Awards by field of study (six-digit CIP) and level for each institution,
+    from the newest C<year>_A.zip. First majors only, so a graduate is counted
+    once. None when no completions file has been fetched."""
+    found = []
+    for p in RAW.glob("C*_A.zip"):
+        m = re.fullmatch(r"C(\d{4})_A\.zip", p.name)
+        if m:
+            found.append((int(m.group(1)), p))
+    if not found:
+        return None
+    year, path = max(found)
+    wanted = set(unitids)
+    sums: dict[str, dict[tuple[str, int], int]] = {u: {} for u in unitids}
+    for r in read_zip_csv(path):
+        u = r["UNITID"].strip()
+        if u not in wanted or r["MAJORNUM"].strip() != "1":
+            continue
+        cip, level = r["CIPCODE"].strip(), LEVEL_OF.get(r["AWLEVEL"].strip())
+        n = int(r["CTOTALT"] or 0)
+        if cip.startswith("99") or level is None or n <= 0:
+            continue
+        key = (cip, level)
+        sums[u][key] = sums[u].get(key, 0) + n
+    names = read_dictionary_labels(RAW / f"C{year}_A_Dict.zip", "CIPCODE")
+    used = sorted({cip for s in sums.values() for cip, _ in s})
+    fields = {cip: names.get(cip, f"Field {cip}") for cip in used}
+    families = {f: CIP_FAMILIES.get(f, f"Series {f}") for f in sorted({c[:2] for c in used})}
+    by = {u: [[cip, level, n] for (cip, level), n in sorted(s.items(), key=lambda kv: (-kv[1], kv[0]))]
+          for u, s in sums.items() if s}
+    return {
+        "source": f"IPEDS completions (C{year}_A): awards conferred July 1, {year - 1} to June 30, {year}, first majors",
+        "year": f"{year - 1}-{str(year)[2:]}",
+        "levels": LEVELS,
+        "families": families,
+        "fields": fields,
+        "byUnitid": by,
+    }
+
+
+def programs_json(p: dict) -> str:
+    """Compact but diffable: one line per field name and per institution."""
+    lines = ["{"]
+    for k in ("source", "year", "levels"):
+        lines.append(f'  "{k}": {json.dumps(p[k], ensure_ascii=False)},')
+    for k in ("families", "fields"):
+        lines.append(f'  "{k}": {{')
+        items = list(p[k].items())
+        lines += [f'    {json.dumps(a)}: {json.dumps(b, ensure_ascii=False)}' + ("," if i < len(items) - 1 else "")
+                  for i, (a, b) in enumerate(items)]
+        lines.append("  },")
+    lines.append('  "byUnitid": {')
+    ids = sorted(p["byUnitid"], key=int)
+    lines += [f'    "{u}": {json.dumps(p["byUnitid"][u], separators=(",", ":"))}' + ("," if i < len(ids) - 1 else "")
+              for i, u in enumerate(ids)]
+    lines += ["  }", "}"]
+    return "\n".join(lines) + "\n"
 
 
 def fall_enrollment_history(unitids: list[str]) -> dict:
@@ -380,7 +515,20 @@ def main() -> None:
         print(f"Enrollment history: {years[0]}-{years[-1]} for {len(history['byUnitid'])} institutions; "
               f"{gaps} with a missing or withheld year; {len(history['notes'])} hand-noted")
 
+    programs = build_programs([str(o["unitid"]) for o in out if o.get("unitid")])
+    if programs:
+        rows = sum(len(v) for v in programs["byUnitid"].values())
+        awards = sum(n for v in programs["byUnitid"].values() for _, _, n in v)
+        unnamed = [c for c, t in programs["fields"].items() if t.startswith("Field ")]
+        print(f"Programs {programs['year']}: {len(programs['byUnitid'])} institutions, {len(programs['fields'])} fields, "
+              f"{rows:,} field-and-level rows, {awards:,} awards; fields with no name in the dictionary: {len(unnamed)}")
+    else:
+        print("No C<year>_A.zip fetched: programs.json not written.")
+
     if apply:
+        if programs:
+            PROGRAMS.write_text(programs_json(programs), encoding="utf-8")
+            print(f"wrote {PROGRAMS}")
         HISTORY.write_text(history_json(history), encoding="utf-8")
         INSTITUTIONS.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"\nwrote {INSTITUTIONS}")
@@ -388,7 +536,7 @@ def main() -> None:
         print(f"wrote {NEIGHBORS}")
         print(f"wrote {HISTORY}")
     else:
-        print("\nReport only. Nothing was written. Add --apply to write institutions.json, neighbors.json and enrollment-history.json.")
+        print("\nReport only. Nothing was written. Add --apply to write institutions.json, neighbors.json, enrollment-history.json and programs.json.")
 
 
 if __name__ == "__main__":
