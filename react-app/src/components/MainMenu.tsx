@@ -4,7 +4,7 @@ import BaseMapPicker from '../vendor/basemaps/BaseMapPicker';
 import type { BaseMapId } from '../vendor/basemaps/basemaps';
 import { TABS, type AppView } from '../routes';
 
-type SectionId = 'views' | 'layers' | 'links';
+type SectionId = 'views' | 'layers' | 'pages' | 'links';
 
 const GITHUB_REPO_URL = 'https://github.com/MikeCostarella/OhioLearningInstitutions';
 
@@ -15,6 +15,30 @@ const HUB_LINKS: { label: string; url: string; hint: string }[] = [
   { label: 'Statehouse Home', url: 'https://mikecostarella.github.io/StatehouseHome/', hint: 'Open Statehouse Home (new tab)' },
   { label: 'GitHub Repository', url: GITHUB_REPO_URL, hint: 'Open this app\u2019s source code on GitHub (new tab)' },
   { label: 'GitHub Actions', url: `${GITHUB_REPO_URL}/actions`, hint: 'Open this app\u2019s build and deploy history on GitHub (new tab)' },
+];
+
+// Statewide "State of Ohio" apps, the same list in every fleet app's My Ohio Pages section.
+const OHIO_PAGES: { label: string; url: string }[] = [
+  { label: 'Ambulance Services', url: 'https://mikecostarella.github.io/OhioAmbulanceServices/' },
+  { label: 'Brownfields', url: 'https://mikecostarella.github.io/OhioBrownfields/' },
+  { label: 'Cannabis Licenses', url: 'https://mikecostarella.github.io/OhioCannabisLicenses/' },
+  { label: 'Corrections', url: 'https://mikecostarella.github.io/OhioCorrections/' },
+  { label: 'Counties Hub', url: 'https://mikecostarella.github.io/OhioCounties/' },
+  { label: 'Courts', url: 'https://mikecostarella.github.io/OhioCourts/' },
+  { label: 'Data Centers', url: 'https://mikecostarella.github.io/OhioDataCenters/' },
+  { label: 'Elections (ballots)', url: 'https://mikecostarella.github.io/OhioElections/' },
+  { label: 'Health Insurers', url: 'https://mikecostarella.github.io/OhioHealthInsurers/' },
+  { label: 'Hospitals', url: 'https://mikecostarella.github.io/OhioHospitals/' },
+  { label: 'Income Tax Map', url: 'https://mikecostarella.github.io/OhioIncomeTaxes/' },
+  { label: 'Jurisdictions', url: 'https://mikecostarella.github.io/OhioJurisdictions/' },
+  { label: 'Learning Institutions', url: 'https://mikecostarella.github.io/OhioLearningInstitutions/' },
+  { label: 'Liquor Permits', url: 'https://mikecostarella.github.io/OhioLiquorPermits/' },
+  { label: 'Public Libraries', url: 'https://mikecostarella.github.io/OhioLibraries/' },
+  { label: 'Public Water Systems', url: 'https://mikecostarella.github.io/OhioPublicWaterSystems/' },
+  { label: 'School Districts', url: 'https://mikecostarella.github.io/OhioSchoolDistricts/' },
+  { label: 'Schools', url: 'https://mikecostarella.github.io/OhioSchools/' },
+  { label: 'Sports Venues', url: 'https://mikecostarella.github.io/OhioSportsVenues/' },
+  { label: 'State Vendors', url: 'https://mikecostarella.github.io/OhioStateVendors/' },
 ];
 
 interface MainMenuProps {
@@ -152,6 +176,18 @@ export default function MainMenu({
           <button className="menu-btn" title="Show where you are on the map (your browser will ask permission)" onClick={onLocate}>
             &#128205; Locate Me
           </button>
+        </div>
+      )}
+
+      {/* ── MY OHIO PAGES ── */}
+      {sec('pages', 'My Ohio Pages')}
+      {expanded.has('pages') && (
+        <div className="accordion-body">
+          {OHIO_PAGES.map((l) => (
+            <a className="menu-link" key={l.url} href={l.url} target="_blank" rel="noopener" title={`Open ${l.label} (new tab)`}>
+              {l.label} <span aria-hidden="true">&#8599;</span>
+            </a>
+          ))}
         </div>
       )}
 
