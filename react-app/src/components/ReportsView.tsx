@@ -12,6 +12,7 @@ import SortableTable, { type Column } from './SortableTable';
 import { COST_COLUMNS } from './ListView';
 import { money, outcomesOf } from '../data/outcomes';
 import { levelName, fieldOptions, type FieldChoice, type FieldOption, type Programs } from '../data/programs';
+import CsvGate from "./CsvGate";
 
 interface ReportsViewProps {
   /** The institutions passing the menu's filters. */
@@ -305,31 +306,33 @@ export default function ReportsView({
             <h2>{meta.label}</h2>
             <p>{meta.blurb}</p>
           </div>
-          <button
-            type="button"
-            className="report-export"
-            title="Download this report as a CSV file that opens in Excel"
-            disabled={(meta.id === 'counties' && !countyData) || (meta.id === 'fields' && !programs)}
-            onClick={() => {
-              if (meta.id === 'counties' && countyData) {
-                toCsv('ohio-learning-institutions-by-county.csv', countyColumns, countyData.list);
-              } else if (meta.id === 'types') {
-                toCsv('ohio-learning-institutions-by-type.csv', typeColumns, [...typeRows.rows, typeRows.totalRow]);
-              } else if (meta.id === 'largest') {
-                toCsv('ohio-learning-institutions-by-enrollment.csv', rankColumns, rankRows);
-              } else if (meta.id === 'change') {
-                toCsv('ohio-learning-institutions-enrollment-change.csv', changeColumns, changeData.rows);
-              } else if (meta.id === 'fields') {
-                toCsv('ohio-fields-of-study.csv', fieldColumns, fieldRows);
-              } else if (meta.id === 'cost') {
-                toCsv('ohio-learning-institutions-cost-and-outcomes.csv', costColumns, costRows);
-              } else if (meta.id === 'neighbors') {
-                toCsv('colleges-near-ohio-out-of-state.csv', neighborColumns, neighbors);
-              }
-            }}
-          >
-            &#11015; Export CSV
-          </button>
+          <CsvGate>
+            <button
+              type="button"
+              className="report-export"
+              title="Download this report as a CSV file that opens in Excel"
+              disabled={(meta.id === 'counties' && !countyData) || (meta.id === 'fields' && !programs)}
+              onClick={() => {
+                if (meta.id === 'counties' && countyData) {
+                  toCsv('ohio-learning-institutions-by-county.csv', countyColumns, countyData.list);
+                } else if (meta.id === 'types') {
+                  toCsv('ohio-learning-institutions-by-type.csv', typeColumns, [...typeRows.rows, typeRows.totalRow]);
+                } else if (meta.id === 'largest') {
+                  toCsv('ohio-learning-institutions-by-enrollment.csv', rankColumns, rankRows);
+                } else if (meta.id === 'change') {
+                  toCsv('ohio-learning-institutions-enrollment-change.csv', changeColumns, changeData.rows);
+                } else if (meta.id === 'fields') {
+                  toCsv('ohio-fields-of-study.csv', fieldColumns, fieldRows);
+                } else if (meta.id === 'cost') {
+                  toCsv('ohio-learning-institutions-cost-and-outcomes.csv', costColumns, costRows);
+                } else if (meta.id === 'neighbors') {
+                  toCsv('colleges-near-ohio-out-of-state.csv', neighborColumns, neighbors);
+                }
+              }}
+            >
+              &#11015; Export CSV
+            </button>
+          </CsvGate>
         </div>
 
         {filtered && (

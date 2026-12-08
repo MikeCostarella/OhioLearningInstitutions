@@ -1,6 +1,7 @@
 import Panel from './Panel';
 import { ALL_TYPES, ALL_CONTROLS } from '../types';
 import type { Filters, InstitutionType, Control } from '../types';
+import CsvGate from "./CsvGate";
 
 interface FilterPanelProps {
   filters: Filters;
@@ -59,9 +60,11 @@ export default function FilterPanel({
       <button className="filter-btn" onClick={onReset}>
         Reset All
       </button>
-      <button className="filter-btn secondary" onClick={onExport}>
-        &#11015; Export CSV
-      </button>
+      <CsvGate>
+        <button className="filter-btn secondary" onClick={onExport}>
+          &#11015; Export CSV
+        </button>
+      </CsvGate>
     </Panel>
   );
 }

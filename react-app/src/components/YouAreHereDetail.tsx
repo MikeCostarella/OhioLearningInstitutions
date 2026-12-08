@@ -6,6 +6,7 @@ import { loadBoundary } from '../data/boundaries';
 import { findJurisdiction, milesBetween, compassFrom, milesToBoundary } from '../utils/geo';
 import { exportRowsCSV } from '../utils/csv';
 import SortableTable, { type Column } from './SortableTable';
+import CsvGate from "./CsvGate";
 
 /** A spot to describe: the visitor's own fix, or a pin they dropped. */
 export interface PlacePoint {
@@ -299,21 +300,23 @@ export default function YouAreHereDetail({
                 ))}
               </select>
             </h3>
-            <button
-              type="button"
-              className="report-export"
-              title="Download this list as a CSV file that opens in Excel"
-              disabled={within.length === 0}
-              onClick={() =>
-                exportRowsCSV(
-                  `schools-within-${radius}-miles.csv`,
-                  columns.map((c) => c.label),
-                  within.map((r) => columns.map((c) => (c.key === 'miles' ? r.miles.toFixed(1) : c.value(r))))
-                )
-              }
-            >
-              &#11015; Export CSV
-            </button>
+            <CsvGate>
+              <button
+                type="button"
+                className="report-export"
+                title="Download this list as a CSV file that opens in Excel"
+                disabled={within.length === 0}
+                onClick={() =>
+                  exportRowsCSV(
+                    `schools-within-${radius}-miles.csv`,
+                    columns.map((c) => c.label),
+                    within.map((r) => columns.map((c) => (c.key === 'miles' ? r.miles.toFixed(1) : c.value(r))))
+                  )
+                }
+              >
+                &#11015; Export CSV
+              </button>
+            </CsvGate>
           </div>
           {within.length > 0 ? (
             <SortableTable

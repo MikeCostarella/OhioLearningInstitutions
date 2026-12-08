@@ -5,6 +5,7 @@ import { TYPE_BADGE_COLOR, CONTROL_COLOR } from '../utils/icons';
 import SortableTable, { type Column } from './SortableTable';
 import { awardsAt, type FieldChoice, type Programs } from '../data/programs';
 import { admitRate, money, outcomesOf, OUTCOME_YEARS } from '../data/outcomes';
+import CsvGate from "./CsvGate";
 
 interface ListViewProps {
   institutions: Institution[];
@@ -205,15 +206,17 @@ export default function ListView({
           </button>
         </div>
         <span className="list-count" title="Institutions matching the filters and the search">{filtered.length} shown</span>
-        <button
-          type="button"
-          className="report-export"
-          title="Download the institutions listed here as a CSV file that opens in Excel"
-          disabled={filtered.length === 0}
-          onClick={() => onExport(filtered)}
-        >
-          &#11015; Export CSV
-        </button>
+        <CsvGate>
+          <button
+            type="button"
+            className="report-export"
+            title="Download the institutions listed here as a CSV file that opens in Excel"
+            disabled={filtered.length === 0}
+            onClick={() => onExport(filtered)}
+          >
+            &#11015; Export CSV
+          </button>
+        </CsvGate>
       </div>
 
       {wide ? (
