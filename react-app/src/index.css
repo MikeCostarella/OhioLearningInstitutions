@@ -492,6 +492,10 @@ body {
   font-size: 13px; color: #222; background: #eef3fb; border-radius: 6px; padding: 6px 10px; margin: 4px 0 6px;
 }
 .programs .report-inline-btn { font-size: 12px; margin-top: 5px; }
+/* "elsewhere": the same field in Ohio College Majors, which lists every school
+   that awards it and what a year costs there. */
+.elsewhere-link { font-size: 11px; color: #1a56c4; text-decoration: none; white-space: nowrap; opacity: 0.85; }
+.elsewhere-link:hover { text-decoration: underline; opacity: 1; }
 .programs-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 2px; }
 .programs-table th {
   text-align: left; font-size: 10px; font-weight: 700; color: #888; text-transform: uppercase;

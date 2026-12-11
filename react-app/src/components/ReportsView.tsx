@@ -68,6 +68,9 @@ function toCsv<T>(filename: string, columns: Column<T>[], rows: T[]) {
   );
 }
 
+/** The companion app: the same federal awards data, seen major-first. */
+const MAJORS_APP = 'https://mikecostarella.github.io/OhioCollegeMajors/';
+
 export default function ReportsView({
   institutions,
   totalCount,
@@ -235,6 +238,31 @@ export default function ReportsView({
     { key: 'area', label: 'Area', value: (o) => o.area },
     { key: 'schools', label: 'Schools', value: (o) => o.schools, numeric: true },
     { key: 'awards', label: programs ? `Awards ${programs.year}` : 'Awards', value: (o) => o.awards, numeric: true },
+    {
+      // The companion app is major-first: it lists every school that awards a
+      // field, with what a year costs there. A six-digit CIP code opens it
+      // directly; a two-digit area has no page of its own, so it searches.
+      key: 'majorsApp',
+      label: 'College Majors',
+      // The CSV gets the link itself, so a downloaded report still leads there.
+      value: (o) => (o.code.length === 2 ? `${MAJORS_APP}#/?area=${o.code}` : `${MAJORS_APP}#/major/${o.code}`),
+      render: (o) => (
+        <a
+          className="report-inline-btn"
+          href={
+            o.code.length === 2
+              ? `${MAJORS_APP}#/?area=${o.code}`
+              : `${MAJORS_APP}#/major/${o.code}`
+          }
+          target="_blank"
+          rel="noopener"
+          title={`Open ${o.label} in Ohio College Majors: every school that awards it, at what level and what a year costs there (new tab)`}
+          onClick={(e) => e.stopPropagation()}
+        >
+          Where to study it <span aria-hidden="true">&#8599;</span>
+        </a>
+      ),
+    },
   ];
 
   // ── Cost and outcomes ──

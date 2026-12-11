@@ -12,6 +12,9 @@ interface ProgramsSectionProps {
 
 const TOP = 6;
 
+/** The companion app: the same federal awards data, seen major-first. */
+const MAJORS_APP = 'https://mikecostarella.github.io/OhioCollegeMajors/';
+
 /**
  * What this school awarded last year: the answer to the field the visitor
  * picked (if any), then its largest programs, then all of them on request.
@@ -102,7 +105,18 @@ export default function ProgramsSection({ inst, programs, field, level }: Progra
         <tbody>
           {shown.map(([cip, lvl, n]) => (
             <tr key={cip + '-' + lvl}>
-              <td>{programs.fields[cip] ?? cip}</td>
+              <td>
+                {programs.fields[cip] ?? cip}{' '}
+                <a
+                  className="elsewhere-link"
+                  href={`${MAJORS_APP}#/major/${cip}`}
+                  target="_blank"
+                  rel="noopener"
+                  title={`Where else in Ohio is ${programs.fields[cip] ?? cip} awarded, and what does a year cost there? (new tab)`}
+                >
+                  elsewhere <span aria-hidden="true">&#8599;</span>
+                </a>
+              </td>
               <td>{programs.levels[lvl]}</td>
               <td className="num">{n.toLocaleString()}</td>
             </tr>
