@@ -22,6 +22,7 @@ const OHIO_PAGES: { label: string; url: string }[] = [
   { label: 'Ambulance Services', url: 'https://mikecostarella.github.io/OhioAmbulanceServices/' },
   { label: 'Brownfields', url: 'https://mikecostarella.github.io/OhioBrownfields/' },
   { label: 'Cannabis Licenses', url: 'https://mikecostarella.github.io/OhioCannabisLicenses/' },
+  { label: 'College Majors', url: 'https://mikecostarella.github.io/OhioCollegeMajors/' },
   { label: 'Corrections', url: 'https://mikecostarella.github.io/OhioCorrections/' },
   { label: 'Counties Hub', url: 'https://mikecostarella.github.io/OhioCounties/' },
   { label: 'Courts', url: 'https://mikecostarella.github.io/OhioCourts/' },
