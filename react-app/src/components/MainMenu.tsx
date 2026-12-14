@@ -20,6 +20,7 @@ const HUB_LINKS: { label: string; url: string; hint: string }[] = [
 // Statewide "State of Ohio" apps, the same list in every fleet app's My Ohio Pages section.
 const OHIO_PAGES: { label: string; url: string }[] = [
   { label: 'Ambulance Services', url: 'https://mikecostarella.github.io/OhioAmbulanceServices/' },
+  { label: 'Animal Facilities', url: 'https://mikecostarella.github.io/OhioAnimalFacilities/' },
   { label: 'Brownfields', url: 'https://mikecostarella.github.io/OhioBrownfields/' },
   { label: 'Cannabis Licenses', url: 'https://mikecostarella.github.io/OhioCannabisLicenses/' },
   { label: 'College Majors', url: 'https://mikecostarella.github.io/OhioCollegeMajors/' },
@@ -41,6 +42,7 @@ const OHIO_PAGES: { label: string; url: string }[] = [
   { label: 'Schools', url: 'https://mikecostarella.github.io/OhioSchools/' },
   { label: 'Sports Venues', url: 'https://mikecostarella.github.io/OhioSportsVenues/' },
   { label: 'State Vendors', url: 'https://mikecostarella.github.io/OhioStateVendors/' },
+  { label: 'Townships', url: 'https://mikecostarella.github.io/OhioTownships/' },
 ];
 
 interface MainMenuProps {
