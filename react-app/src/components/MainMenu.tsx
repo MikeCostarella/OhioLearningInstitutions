@@ -4,7 +4,7 @@ import BaseMapPicker from '../vendor/basemaps/BaseMapPicker';
 import type { BaseMapId } from '../vendor/basemaps/basemaps';
 import { TABS, type AppView } from '../routes';
 
-type SectionId = 'views' | 'layers' | 'pages' | 'links';
+type SectionId = 'views' | 'layers' | 'education' | 'pages' | 'links';
 
 const GITHUB_REPO_URL = 'https://github.com/MikeCostarella/OhioLearningInstitutions';
 
@@ -15,6 +15,16 @@ const HUB_LINKS: { label: string; url: string; hint: string }[] = [
   { label: 'Statehouse Home', url: 'https://mikecostarella.github.io/StatehouseHome/', hint: 'Open Statehouse Home (new tab)' },
   { label: 'GitHub Repository', url: GITHUB_REPO_URL, hint: 'Open this app\u2019s source code on GitHub (new tab)' },
   { label: 'GitHub Actions', url: `${GITHUB_REPO_URL}/actions`, hint: 'Open this app\u2019s build and deploy history on GitHub (new tab)' },
+];
+
+// The fleet's other education apps: the higher-education companions and the two
+// K-12 apps. Not part of the fleet-wide My Ohio Pages list; it is the short list
+// of apps that go with this one.
+const EDUCATION_APPS: { label: string; url: string; hint: string }[] = [
+  { label: 'College Majors', url: 'https://mikecostarella.github.io/OhioCollegeMajors/', hint: 'Open College Majors: which majors can be earned where, built on federal IPEDS completions (new tab)' },
+  { label: 'IR Reporting Sandbox', url: 'https://mikecostarella.github.io/IR_ReportingSandbox/', hint: 'Open IR Reporting Sandbox: how college records become IPEDS and Ohio HEI files, on synthetic data (new tab)' },
+  { label: 'School Districts', url: 'https://mikecostarella.github.io/OhioSchoolDistricts/', hint: 'Open School Districts: Ohio K-12 districts, with boundaries, report cards, spending and revenue (new tab)' },
+  { label: 'Schools', url: 'https://mikecostarella.github.io/OhioSchools/', hint: 'Open Schools: every Ohio K-12 school, public and private, with enrollment and ratings (new tab)' },
 ];
 
 // Statewide "State of Ohio" apps, the same list in every fleet app's My Ohio Pages section.
@@ -180,6 +190,18 @@ export default function MainMenu({
           <button className="menu-btn" title="Show where you are on the map (your browser will ask permission)" onClick={onLocate}>
             &#128205; Locate Me
           </button>
+        </div>
+      )}
+
+      {/* ── EDUCATION APPS ── */}
+      {sec('education', 'Education Apps')}
+      {expanded.has('education') && (
+        <div className="accordion-body">
+          {EDUCATION_APPS.map((l) => (
+            <a className="menu-link" key={l.url} href={l.url} target="_blank" rel="noopener" title={l.hint}>
+              {l.label} <span aria-hidden="true">&#8599;</span>
+            </a>
+          ))}
         </div>
       )}
 
