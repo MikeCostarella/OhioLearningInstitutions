@@ -39,6 +39,7 @@ const OHIO_PAGES: { label: string; url: string }[] = [
   { label: 'Courts', url: 'https://mikecostarella.github.io/OhioCourts/' },
   { label: 'Data Centers', url: 'https://mikecostarella.github.io/OhioDataCenters/' },
   { label: 'Elections (ballots)', url: 'https://mikecostarella.github.io/OhioElections/' },
+  { label: 'Farmland', url: 'https://mikecostarella.github.io/OhioFarmland/' },
   { label: 'Health Insurers', url: 'https://mikecostarella.github.io/OhioHealthInsurers/' },
   { label: 'Hospitals', url: 'https://mikecostarella.github.io/OhioHospitals/' },
   { label: 'Income Tax Map', url: 'https://mikecostarella.github.io/OhioIncomeTaxes/' },
