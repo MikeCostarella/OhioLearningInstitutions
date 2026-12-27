@@ -12,7 +12,6 @@ const GITHUB_REPO_URL = 'https://github.com/MikeCostarella/OhioLearningInstituti
 const HUB_LINKS: { label: string; url: string; hint: string }[] = [
   { label: 'Ohio Counties Hub', url: 'https://mikecostarella.github.io/OhioCounties/', hint: 'Open the Ohio Counties hub: every county and its apps (new tab)' },
   { label: 'MyWebSite', url: 'https://mikecostarella.github.io/MyWebSite/', hint: 'Open Mike Costarella\u2019s site, the index of all these apps (new tab)' },
-  { label: 'Statehouse Home', url: 'https://mikecostarella.github.io/StatehouseHome/', hint: 'Open Statehouse Home (new tab)' },
   { label: 'GitHub Repository', url: GITHUB_REPO_URL, hint: 'Open this app\u2019s source code on GitHub (new tab)' },
   { label: 'GitHub Actions', url: `${GITHUB_REPO_URL}/actions`, hint: 'Open this app\u2019s build and deploy history on GitHub (new tab)' },
 ];
@@ -138,6 +137,10 @@ export default function MainMenu({
 
   return (
     <div id="main-menu" ref={menuRef} role="menu">
+      {/* Statehouse Home is always the first menu item (FleetStandards: statehouse-home). */}
+      <a className="menu-link" href="https://mikecostarella.github.io/StatehouseHome/" target="_blank" rel="noopener" title="Open Statehouse Home, the home page for all the Ohio apps (new tab)">
+        Statehouse Home <span aria-hidden="true">&#8599;</span>
+      </a>
       {/* ── VIEWS ── */}
       {sec('views', 'Views')}
       {expanded.has('views') && (
