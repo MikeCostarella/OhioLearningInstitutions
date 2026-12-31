@@ -54,6 +54,7 @@ const OHIO_PAGES: { label: string; url: string }[] = [
   { label: 'Sports Venues', url: 'https://mikecostarella.github.io/OhioSportsVenues/' },
   { label: 'State Vendors', url: 'https://mikecostarella.github.io/OhioStateVendors/' },
   { label: 'Townships', url: 'https://mikecostarella.github.io/OhioTownships/' },
+  { label: 'Vehicle Registrations', url: 'https://mikecostarella.github.io/OhioVehicleRegistrations/' },
 ];
 
 interface MainMenuProps {
