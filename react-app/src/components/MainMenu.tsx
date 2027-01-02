@@ -44,6 +44,7 @@ const OHIO_PAGES: { label: string; url: string }[] = [
   { label: 'Income Tax Map', url: 'https://mikecostarella.github.io/OhioIncomeTaxes/' },
   { label: 'Jurisdictions', url: 'https://mikecostarella.github.io/OhioJurisdictions/' },
   { label: 'Learning Institutions', url: 'https://mikecostarella.github.io/OhioLearningInstitutions/' },
+  { label: 'Legislation', url: 'https://mikecostarella.github.io/OhioLegislation/' },
   { label: 'Liquor Permits', url: 'https://mikecostarella.github.io/OhioLiquorPermits/' },
   { label: 'Population', url: 'https://mikecostarella.github.io/OhioPopulation/' },
   { label: 'Property Taxes', url: 'https://mikecostarella.github.io/OhioPropertyTaxes/' },
